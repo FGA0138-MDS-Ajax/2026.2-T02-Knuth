@@ -21,41 +21,42 @@ describe('RodapeNavegacao', () => {
 
   const renderRodape = (ativa) => render(<RodapeNavegacao navigation={navigation} ativa={ativa} />);
 
-  it('mostra as abas Linhas e Favoritos', () => {
-    const { getByText } = renderRodape('Linhas');
+  it('mostra as quatro abas do Floating Pill Dock', () => {
+    const { getByText } = renderRodape('HomeEspacial');
 
+    expect(getByText('Início')).toBeTruthy();
+    expect(getByText('Rota')).toBeTruthy();
     expect(getByText('Linhas')).toBeTruthy();
-    expect(getByText('Favoritos')).toBeTruthy();
+    expect(getByText('Alertas')).toBeTruthy();
   });
 
-  it('marca a aba Linhas como selecionada', () => {
+  it('marca a aba selecionada corretamente', () => {
     const { getByLabelText } = renderRodape('Linhas');
 
     expect(getByLabelText('Aba Linhas').props.accessibilityState).toMatchObject({ selected: true });
-    expect(getByLabelText('Aba Favoritos').props.accessibilityState).toMatchObject({ selected: false });
+    expect(getByLabelText('Aba Início').props.accessibilityState).toMatchObject({ selected: false });
+    expect(getByLabelText('Aba Rota').props.accessibilityState).toMatchObject({ selected: false });
+    expect(getByLabelText('Aba Alertas').props.accessibilityState).toMatchObject({ selected: false });
   });
 
-  it('marca a aba Favoritos como selecionada e mostra a estrela cheia', () => {
-    const { getByLabelText, getByText } = renderRodape('Favoritos');
+  it('marca a aba Início como selecionada e mostra o ícone cheio', () => {
+    const { getByLabelText, getByText } = renderRodape('HomeEspacial');
 
-    expect(getByLabelText('Aba Favoritos').props.accessibilityState).toMatchObject({ selected: true });
-    expect(getByText('star')).toBeTruthy();
+    expect(getByLabelText('Aba Início').props.accessibilityState).toMatchObject({ selected: true });
+    expect(getByText('home')).toBeTruthy();
   });
 
-  it('abre os favoritos ao tocar na aba Favoritos', () => {
-    const { getByLabelText } = renderRodape('Linhas');
+  it('navega ao tocar em cada uma das outras abas', () => {
+    const { getByLabelText } = renderRodape('HomeEspacial');
 
-    fireEvent.press(getByLabelText('Aba Favoritos'));
-
-    expect(navigation.navigate).toHaveBeenCalledWith('Favoritos');
-  });
-
-  it('volta para as linhas ao tocar na aba Linhas', () => {
-    const { getByLabelText } = renderRodape('Favoritos');
+    fireEvent.press(getByLabelText('Aba Rota'));
+    expect(navigation.navigate).toHaveBeenCalledWith('BuscarTrajeto');
 
     fireEvent.press(getByLabelText('Aba Linhas'));
-
     expect(navigation.navigate).toHaveBeenCalledWith('Linhas');
+
+    fireEvent.press(getByLabelText('Aba Alertas'));
+    expect(navigation.navigate).toHaveBeenCalledWith('Alertas');
   });
 
   it('não navega ao tocar na aba que já está aberta e chama onPressAtiva quando informado', () => {

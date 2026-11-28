@@ -4,13 +4,15 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useFocusEffect } from '@react-navigation/native';
 import { getLinhas, excluirLinha, buscarParadasAdmin, obterParadaAdmin, excluirParada } from '../services/api';
 import { mostrarAviso, confirmarAcao } from '../utils/dialogos';
+import { useTema } from '../theme';
 
 const ABAS = [
   { rotulo: 'Linhas', valor: 'LINHAS' },
-  { rotulo: 'Paradas', valor: 'PARADAS' }
+  { rotulo: 'Paradas', valor: 'PARADAS' },
 ];
 
 export default function ManterLinhasParadasScreen({ navigation }) {
+  const { tema } = useTema();
   const [aba, setAba] = useState('LINHAS');
   const [busca, setBusca] = useState('');
   const [linhas, setLinhas] = useState([]);
@@ -34,7 +36,6 @@ export default function ManterLinhasParadasScreen({ navigation }) {
     }, [])
   );
 
-  // Paradas: busca no servidor a partir de 2 letras (como no NovoAlerta), refeita ao voltar para a tela
   useFocusEffect(
     useCallback(() => {
       const texto = busca.trim();
@@ -88,7 +89,6 @@ export default function ManterLinhasParadasScreen({ navigation }) {
     );
   };
 
-  // A busca traz só id, código e nome; a edição precisa da parada completa
   const abrirParada = async (parada) => {
     try {
       const token = await AsyncStorage.getItem('@rotasdf_token');
@@ -117,35 +117,79 @@ export default function ManterLinhasParadasScreen({ navigation }) {
   };
 
   const renderLinha = ({ item }) => (
-    <View style={styles.item}>
-      <Text style={styles.titulo}>
+    <View
+      style={[
+        styles.item,
+        { backgroundColor: tema.cores.superficie, borderColor: tema.cores.borda },
+      ]}
+    >
+      <Text style={[styles.titulo, { color: tema.cores.textoPrincipal }]}>
         {item.codigo} - {item.nome}
       </Text>
-      {item.operadora ? <Text style={styles.detalhe}>{item.operadora}</Text> : null}
+      {item.operadora ? (
+        <Text style={[styles.detalhe, { color: tema.cores.textoSecundario }]}>{item.operadora}</Text>
+      ) : null}
       <View style={styles.acoes}>
-        <TouchableOpacity style={styles.botaoEditar} onPress={() => navigation.navigate('NovaLinha', { linha: item })}>
-          <Text style={styles.botaoEditarTexto}>Editar</Text>
+        <TouchableOpacity
+          style={[
+            styles.botaoEditar,
+            { backgroundColor: tema.cores.primariaSuave, borderColor: tema.cores.primaria },
+          ]}
+          onPress={() => navigation.navigate('NovaLinha', { linha: item })}
+        >
+          <Text style={[styles.botaoEditarTexto, { color: tema.cores.primariaSuaveTexto }]}>Editar</Text>
         </TouchableOpacity>
-        <TouchableOpacity style={styles.botaoEditar} onPress={() => navigation.navigate('ManterHorarios', { linha: item })}>
-          <Text style={styles.botaoEditarTexto}>Horários</Text>
+        <TouchableOpacity
+          style={[
+            styles.botaoEditar,
+            { backgroundColor: tema.cores.primariaSuave, borderColor: tema.cores.primaria },
+          ]}
+          onPress={() => navigation.navigate('ManterHorarios', { linha: item })}
+        >
+          <Text style={[styles.botaoEditarTexto, { color: tema.cores.primariaSuaveTexto }]}>Horários</Text>
         </TouchableOpacity>
-        <TouchableOpacity style={styles.botaoExcluir} onPress={() => confirmarExclusaoLinha(item)}>
-          <Text style={styles.botaoExcluirTexto}>Excluir</Text>
+        <TouchableOpacity
+          style={[
+            styles.botaoExcluir,
+            { backgroundColor: tema.cores.perigoFundo, borderColor: tema.cores.perigoBorda },
+          ]}
+          onPress={() => confirmarExclusaoLinha(item)}
+        >
+          <Text style={[styles.botaoExcluirTexto, { color: tema.cores.perigoTexto }]}>Excluir</Text>
         </TouchableOpacity>
       </View>
     </View>
   );
 
   const renderParada = ({ item }) => (
-    <View style={styles.item}>
-      <Text style={styles.titulo}>{item.nome}</Text>
-      <Text style={styles.detalhe}>Código {item.codigo || item.id}</Text>
+    <View
+      style={[
+        styles.item,
+        { backgroundColor: tema.cores.superficie, borderColor: tema.cores.borda },
+      ]}
+    >
+      <Text style={[styles.titulo, { color: tema.cores.textoPrincipal }]}>{item.nome}</Text>
+      <Text style={[styles.detalhe, { color: tema.cores.textoSecundario }]}>
+        Código {item.codigo || item.id}
+      </Text>
       <View style={styles.acoes}>
-        <TouchableOpacity style={styles.botaoEditar} onPress={() => abrirParada(item)}>
-          <Text style={styles.botaoEditarTexto}>Editar</Text>
+        <TouchableOpacity
+          style={[
+            styles.botaoEditar,
+            { backgroundColor: tema.cores.primariaSuave, borderColor: tema.cores.primaria },
+          ]}
+          onPress={() => abrirParada(item)}
+        >
+          <Text style={[styles.botaoEditarTexto, { color: tema.cores.primariaSuaveTexto }]}>Editar</Text>
         </TouchableOpacity>
-        <TouchableOpacity style={styles.botaoExcluir} onPress={() => confirmarExclusaoParada(item)}>
-          <Text style={styles.botaoExcluirTexto}>Excluir</Text>
+        <TouchableOpacity
+          style={[
+            styles.botaoExcluir,
+            { backgroundColor: tema.cores.perigoFundo, borderColor: tema.cores.perigoBorda },
+          ]}
+          onPress={() => confirmarExclusaoParada(item)}
+        >
+          <Text style={[styles.botaoExcluirTexto, { color: tema.cores.perigoTexto }]}>Excluir</Text>
         </TouchableOpacity>
       </View>
     </View>
@@ -154,48 +198,82 @@ export default function ManterLinhasParadasScreen({ navigation }) {
   const emLinhas = aba === 'LINHAS';
   let mensagemVazia = 'Nenhuma linha encontrada.';
   if (!emLinhas) {
-    mensagemVazia = busca.trim().length < 2
-      ? 'Digite ao menos 2 letras para buscar paradas.'
-      : 'Nenhuma parada encontrada.';
+    mensagemVazia =
+      busca.trim().length < 2
+        ? 'Digite ao menos 2 letras para buscar paradas.'
+        : 'Nenhuma parada encontrada.';
   }
 
   return (
-    <View style={styles.container}>
+    <View style={[styles.container, { backgroundColor: tema.cores.fundo }]}>
       <View style={styles.abas}>
-        {ABAS.map((a) => (
-          <TouchableOpacity
-            key={a.valor}
-            style={[styles.aba, aba === a.valor && styles.abaAtiva]}
-            onPress={() => trocarAba(a.valor)}
-          >
-            <Text style={[styles.abaTexto, aba === a.valor && styles.abaTextoAtivo]}>{a.rotulo}</Text>
-          </TouchableOpacity>
-        ))}
+        {ABAS.map((a) => {
+          const ativa = aba === a.valor;
+          return (
+            <TouchableOpacity
+              key={a.valor}
+              style={[
+                styles.aba,
+                {
+                  backgroundColor: ativa ? tema.cores.primaria : tema.cores.pill,
+                  borderColor: ativa ? tema.cores.primaria : tema.cores.borda,
+                },
+              ]}
+              onPress={() => trocarAba(a.valor)}
+            >
+              <Text
+                style={[
+                  styles.abaTexto,
+                  { color: ativa ? tema.cores.primariaTextoNoBotao : tema.cores.textoSecundario },
+                  ativa && { fontWeight: '700' },
+                ]}
+              >
+                {a.rotulo}
+              </Text>
+            </TouchableOpacity>
+          );
+        })}
       </View>
 
       <TouchableOpacity
-        style={styles.botaoNovo}
+        style={[styles.botaoNovo, { backgroundColor: tema.cores.primaria }]}
         onPress={() => navigation.navigate(emLinhas ? 'NovaLinha' : 'NovaParada')}
       >
-        <Text style={styles.botaoNovoTexto}>{emLinhas ? 'Nova linha' : 'Nova parada'}</Text>
+        <Text style={[styles.botaoNovoTexto, { color: tema.cores.primariaTextoNoBotao }]}>
+          {emLinhas ? 'Nova linha' : 'Nova parada'}
+        </Text>
       </TouchableOpacity>
 
       <TextInput
-        style={styles.input}
+        style={[
+          styles.input,
+          {
+            backgroundColor: tema.cores.superficieInput,
+            borderColor: tema.cores.borda,
+            color: tema.cores.textoPrincipal,
+          },
+        ]}
         value={busca}
         onChangeText={setBusca}
-        placeholder={emLinhas ? 'Buscar linha por número ou nome' : 'Buscar parada por nome ou código (mín. 2 letras)'}
+        placeholder={
+          emLinhas
+            ? 'Buscar linha por número ou nome'
+            : 'Buscar parada por nome ou código (mín. 2 letras)'
+        }
+        placeholderTextColor={tema.cores.textoSecundario}
       />
 
       {emLinhas && carregando ? (
-        <ActivityIndicator size="large" color="#006666" style={{ marginTop: 40 }} />
+        <ActivityIndicator size="large" color={tema.cores.primariaViva} style={{ marginTop: 40 }} />
       ) : (
         <FlatList
           key={aba}
           data={emLinhas ? linhasEncontradas : paradas}
           keyExtractor={(item) => String(item.id)}
           renderItem={emLinhas ? renderLinha : renderParada}
-          ListEmptyComponent={<Text style={styles.vazio}>{mensagemVazia}</Text>}
+          ListEmptyComponent={
+            <Text style={[styles.vazio, { color: tema.cores.textoSecundario }]}>{mensagemVazia}</Text>
+          }
           contentContainerStyle={{ padding: 16 }}
           keyboardShouldPersistTaps="handled"
         />
@@ -205,22 +283,20 @@ export default function ManterLinhasParadasScreen({ navigation }) {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#F5F5F5' },
-  abas: { flexDirection: 'row', paddingHorizontal: 16, paddingTop: 16 },
-  aba: { paddingVertical: 8, paddingHorizontal: 14, borderRadius: 20, backgroundColor: '#FFF', borderWidth: 1, borderColor: '#DDD', marginRight: 8 },
-  abaAtiva: { backgroundColor: '#006666', borderColor: '#006666' },
-  abaTexto: { color: '#333', fontSize: 14 },
-  abaTextoAtivo: { color: '#FFF', fontWeight: 'bold' },
-  botaoNovo: { backgroundColor: '#006666', borderRadius: 8, padding: 14, alignItems: 'center', margin: 16, marginBottom: 12 },
-  botaoNovoTexto: { color: '#FFF', fontSize: 16, fontWeight: 'bold' },
-  input: { backgroundColor: '#FFF', borderRadius: 8, borderWidth: 1, borderColor: '#DDD', padding: 12, fontSize: 16, marginHorizontal: 16 },
-  item: { backgroundColor: '#FFF', borderRadius: 12, padding: 16, marginBottom: 12, elevation: 2 },
-  titulo: { fontSize: 16, fontWeight: 'bold', color: '#333' },
-  detalhe: { fontSize: 13, color: '#666', marginTop: 4 },
-  acoes: { flexDirection: 'row', marginTop: 12 },
-  botaoEditar: { flex: 1, borderRadius: 8, borderWidth: 1, borderColor: '#006666', padding: 10, alignItems: 'center', marginRight: 8 },
-  botaoEditarTexto: { color: '#006666', fontWeight: 'bold' },
-  botaoExcluir: { flex: 1, borderRadius: 8, borderWidth: 1, borderColor: '#C62828', padding: 10, alignItems: 'center' },
-  botaoExcluirTexto: { color: '#C62828', fontWeight: 'bold' },
-  vazio: { textAlign: 'center', color: '#666', marginTop: 40, fontSize: 16 },
+  container: { flex: 1 },
+  abas: { flexDirection: 'row', paddingHorizontal: 16, paddingTop: 16, gap: 8 },
+  aba: { paddingVertical: 8, paddingHorizontal: 16, borderRadius: 999, borderWidth: 1 },
+  abaTexto: { fontSize: 13, fontWeight: '600' },
+  botaoNovo: { borderRadius: 12, padding: 14, alignItems: 'center', margin: 16, marginBottom: 12 },
+  botaoNovoTexto: { fontSize: 15, fontWeight: '700' },
+  input: { borderRadius: 12, borderWidth: 1, padding: 13, fontSize: 15, marginHorizontal: 16 },
+  item: { borderRadius: 16, borderWidth: 1, padding: 16, marginBottom: 12 },
+  titulo: { fontSize: 15, fontWeight: '700' },
+  detalhe: { fontSize: 13, marginTop: 4 },
+  acoes: { flexDirection: 'row', marginTop: 12, gap: 8 },
+  botaoEditar: { flex: 1, borderRadius: 10, borderWidth: 1, padding: 10, alignItems: 'center' },
+  botaoEditarTexto: { fontWeight: '700', fontSize: 13 },
+  botaoExcluir: { flex: 1, borderRadius: 10, borderWidth: 1, padding: 10, alignItems: 'center' },
+  botaoExcluirTexto: { fontWeight: '700', fontSize: 13 },
+  vazio: { textAlign: 'center', marginTop: 40, fontSize: 15 },
 });

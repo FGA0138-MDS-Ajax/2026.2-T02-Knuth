@@ -16,11 +16,13 @@ import FavoritosCarregador from '../components/FavoritosCarregador';
 import FavoritosSecao from '../components/FavoritosSecao';
 import FavoritoEstrela from '../components/FavoritoEstrela';
 import RodapeNavegacao from '../components/RodapeNavegacao';
+import { useTema } from '../theme';
 
 export default function LinhasScreen({ navigation }) {
+  const { tema } = useTema();
   const listaRef = useRef(null);
   const [busca, setBusca] = useState('');
-  const [linhas, setLinhas] = useState([]); 
+  const [linhas, setLinhas] = useState([]);
   const [linhasRecentes, setLinhasRecentes] = useState([]);
   const [carregando, setCarregando] = useState(true);
 
@@ -29,15 +31,15 @@ export default function LinhasScreen({ navigation }) {
       headerRight: () => (
         <View style={{ flexDirection: 'row', alignItems: 'center' }}>
           <TouchableOpacity onPress={() => navigation.navigate('Alertas')} style={{ marginRight: 16 }}>
-            <Ionicons name="warning-outline" size={24} color="#FFF" />
+            <Ionicons name="warning-outline" size={24} color={tema.cores.textoPrincipal} />
           </TouchableOpacity>
           <TouchableOpacity onPress={() => navigation.navigate('Configuracoes')} style={{ marginRight: 16 }}>
-            <Ionicons name="settings-outline" size={24} color="#FFF" />
+            <Ionicons name="settings-outline" size={24} color={tema.cores.textoPrincipal} />
           </TouchableOpacity>
         </View>
       ),
     });
-  }, [navigation]);
+  }, [navigation, tema]);
 
   useEffect(() => {
     const carregarRecentes = () => {
@@ -51,7 +53,7 @@ export default function LinhasScreen({ navigation }) {
 
     async function carregarLinhas() {
       try {
-        const dados = await getLinhas(); 
+        const dados = await getLinhas();
         setLinhas(dados);
       } catch (error) {
         console.error(error);
@@ -96,56 +98,72 @@ export default function LinhasScreen({ navigation }) {
     }
   };
 
-  const linhasFiltradas = linhas.filter(item => 
-    item.codigo.toLowerCase().includes(busca.toLowerCase()) ||
-    item.nome.toLowerCase().includes(busca.toLowerCase())
+  const linhasFiltradas = linhas.filter(
+    (item) =>
+      item.codigo.toLowerCase().includes(busca.toLowerCase()) ||
+      item.nome.toLowerCase().includes(busca.toLowerCase())
   );
 
   if (carregando) {
     return (
-      <View style={styles.containerCentered}>
-        <ActivityIndicator size="large" color="#006666" />
-        <Text style={{ marginTop: 10, color: '#666' }}>Carregando linhas...</Text>
+      <View style={[styles.containerCentered, { backgroundColor: tema.cores.fundo }]}>
+        <ActivityIndicator size="large" color={tema.cores.primariaViva} />
+        <Text style={{ marginTop: 10, color: tema.cores.textoSecundario }}>
+          Carregando linhas...
+        </Text>
       </View>
     );
   }
 
   return (
-    <View style={styles.container}>
+    <View style={[styles.container, { backgroundColor: tema.cores.fundo }]}>
       <FlatList
         ref={listaRef}
         data={linhasFiltradas}
-        keyExtractor={item => item.id.toString()}
+        keyExtractor={(item) => item.id.toString()}
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.listaConteudo}
         ListHeaderComponent={
           <View>
             <FavoritosCarregador navigation={navigation} />
             <FavoritosSecao navigation={navigation} />
+
             <View style={styles.botoesAcaoContainer}>
-              <TouchableOpacity 
-                style={styles.botaoTrajeto}
+              <TouchableOpacity
+                style={[styles.botaoTrajeto, { backgroundColor: tema.cores.primaria }]}
                 onPress={() => navigation.navigate('BuscarTrajeto')}
               >
-                <Ionicons name="navigate-outline" size={18} color="#FFF" style={{ marginRight: 6 }} />
-                <Text style={styles.botaoTrajetoTexto}>Planejar Viagem</Text>
+                <Ionicons name="navigate-outline" size={18} color={tema.cores.primariaTextoNoBotao} style={{ marginRight: 6 }} />
+                <Text style={[styles.botaoTrajetoTexto, { color: tema.cores.primariaTextoNoBotao }]}>
+                  Planejar Viagem
+                </Text>
               </TouchableOpacity>
 
-              <TouchableOpacity 
-                style={styles.botaoAlertas}
+              <TouchableOpacity
+                style={[
+                  styles.botaoAlertas,
+                  { backgroundColor: tema.cores.ambarFundo, borderColor: tema.cores.ambarDestaque },
+                ]}
                 onPress={() => navigation.navigate('Alertas')}
               >
-                <Ionicons name="warning-outline" size={18} color="#FFF" style={{ marginRight: 6 }} />
-                <Text style={styles.botaoAlertasTexto}>Alertas</Text>
+                <Ionicons name="warning-outline" size={18} color={tema.cores.ambarDestaque} style={{ marginRight: 6 }} />
+                <Text style={[styles.botaoAlertasTexto, { color: tema.cores.ambarDestaque }]}>
+                  Alertas
+                </Text>
               </TouchableOpacity>
             </View>
 
-            <View style={styles.searchContainer}>
-              <Ionicons name="search-outline" size={20} color="#888" style={styles.searchIcon} />
+            <View
+              style={[
+                styles.searchContainer,
+                { backgroundColor: tema.cores.superficieInput, borderColor: tema.cores.borda },
+              ]}
+            >
+              <Ionicons name="search-outline" size={20} color={tema.cores.textoSecundario} style={styles.searchIcon} />
               <TextInput
-                style={styles.searchInput}
+                style={[styles.searchInput, { color: tema.cores.textoPrincipal }]}
                 placeholder="Pesquisar por número ou nome..."
-                placeholderTextColor="#888"
+                placeholderTextColor={tema.cores.textoSecundario}
                 value={busca}
                 onChangeText={setBusca}
                 onSubmitEditing={registrarTermoPesquisado}
@@ -153,22 +171,27 @@ export default function LinhasScreen({ navigation }) {
               />
               {busca.length > 0 && (
                 <TouchableOpacity onPress={() => setBusca('')} style={styles.clearIcon}>
-                  <Ionicons name="close-circle" size={20} color="#888" />
+                  <Ionicons name="close-circle" size={20} color={tema.cores.textoSecundario} />
                 </TouchableOpacity>
               )}
             </View>
 
             {busca.length === 0 && linhasRecentes.length > 0 ? (
               <View style={styles.recentesContainer}>
-                <Text style={styles.recentesTitulo}>Buscas recentes</Text>
+                <Text style={[styles.recentesTitulo, { color: tema.cores.textoSecundario }]}>
+                  Buscas recentes
+                </Text>
                 <View style={styles.recentesChips}>
                   {linhasRecentes.map((item, idx) => (
                     <TouchableOpacity
                       key={`${item.linhaId || item.termo}-${idx}`}
-                      style={styles.recenteChip}
+                      style={[
+                        styles.recenteChip,
+                        { backgroundColor: tema.cores.pill, borderColor: tema.cores.borda },
+                      ]}
                       onPress={() => selecionarLinhaRecente(item)}
                     >
-                      <Text style={styles.recenteChipTexto} numberOfLines={1}>
+                      <Text style={[styles.recenteChipTexto, { color: tema.cores.primariaSuaveTexto }]} numberOfLines={1}>
                         {item.codigo ? `${item.codigo}${item.nome ? ` · ${item.nome}` : ''}` : item.termo}
                       </Text>
                     </TouchableOpacity>
@@ -180,36 +203,54 @@ export default function LinhasScreen({ navigation }) {
         }
         ListEmptyComponent={
           <View style={styles.containerCentered}>
-            <Ionicons name="bus-outline" size={50} color="#CCC" />
-            <Text style={styles.textoVazio}>Nenhuma linha encontrada para "{busca}"</Text>
+            <Ionicons name="bus-outline" size={50} color={tema.cores.textoDesabilitado} />
+            <Text style={[styles.textoVazio, { color: tema.cores.textoSecundario }]}>
+              Nenhuma linha encontrada para "{busca}"
+            </Text>
           </View>
         }
-        renderItem={({ item }) => {
+        renderItem={({ item, index }) => {
           const temAlerta = Boolean(
             item.afetadaPorAlerta || (Array.isArray(item.alertas) && item.alertas.length > 0)
           );
-          const corBadge = obterCorLinha(item.cor);
+          const corBarra = obterCorLinha(item.cor);
           const tarifaFormatada = formatarTarifa(item.tarifa);
           const operadoraFormatada = formatarOperadora(item.operadora);
+          const ultima = index === linhasFiltradas.length - 1;
+
           return (
-            <TouchableOpacity 
-              style={[styles.card, temAlerta && styles.cardComAlerta]}
-              onPress={() => abrirLinha(item)}>
-              <View style={[styles.badge, { backgroundColor: corBadge }]}>
-                <Text style={styles.badgeText}>{item.codigo}</Text>
-              </View>
+            <TouchableOpacity
+              style={[
+                styles.linhaItem,
+                !ultima && { borderBottomWidth: 1, borderBottomColor: tema.cores.divisor },
+                temAlerta && {
+                  backgroundColor: tema.alertas.DESVIO.fundo,
+                  borderRadius: 12,
+                  paddingHorizontal: 10,
+                },
+              ]}
+              onPress={() => abrirLinha(item)}
+            >
+              <View style={[styles.filete, { backgroundColor: corBarra }]} />
+              <Text style={[styles.codigoGrande, { color: tema.cores.textoPrincipal }]}>
+                {item.codigo}
+              </Text>
               <View style={styles.infoContainer}>
-                <Text style={styles.nomeLinha} numberOfLines={2}>{item.nome}</Text>
+                <Text style={[styles.nomeLinha, { color: tema.cores.textoPrincipal }]} numberOfLines={2}>
+                  {item.nome}
+                </Text>
                 {tarifaFormatada || operadoraFormatada ? (
-                  <Text style={styles.metadadosLinha} numberOfLines={1}>
+                  <Text style={[styles.metadadosLinha, { color: tema.cores.primariaSuaveTexto }]} numberOfLines={1}>
                     {[tarifaFormatada, operadoraFormatada].filter(Boolean).join(' • ')}
                   </Text>
                 ) : null}
-                <Text style={styles.toqueDetalhes}>Toque para ver horários</Text>
+                <Text style={[styles.toqueDetalhes, { color: tema.cores.textoSecundario }]}>
+                  Toque para ver horários
+                </Text>
                 <AlertaBadge alertas={item.alertas} afetadaPorAlerta={item.afetadaPorAlerta} />
               </View>
               <FavoritoEstrela item={{ tipo: 'LINHA', linhaId: item.id }} />
-              <Ionicons name="chevron-forward" size={20} color="#CCC" />
+              <Ionicons name="chevron-forward" size={18} color={tema.cores.textoDesabilitado} style={{ marginLeft: 4 }} />
             </TouchableOpacity>
           );
         }}
@@ -224,38 +265,74 @@ export default function LinhasScreen({ navigation }) {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#F5F5F5' },
-  listaConteudo: { paddingHorizontal: 16, paddingTop: 16, paddingBottom: 8 },
+  container: { flex: 1 },
+  listaConteudo: { paddingHorizontal: 16, paddingTop: 14, paddingBottom: 8 },
   containerCentered: { flex: 1, justifyContent: 'center', alignItems: 'center', padding: 20 },
-  botoesAcaoContainer: { flexDirection: 'row', gap: 10, marginBottom: 16 },
-  botaoTrajeto: { flex: 1, flexDirection: 'row', backgroundColor: '#004C4C', padding: 14, borderRadius: 8, alignItems: 'center', justifyContent: 'center' },
-  botaoTrajetoTexto: { color: '#FFF', fontSize: 15, fontWeight: 'bold' },
-  botaoAlertas: { flexDirection: 'row', backgroundColor: '#D97706', padding: 14, borderRadius: 8, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 16 },
-  botaoAlertasTexto: { color: '#FFF', fontSize: 15, fontWeight: 'bold' },
-  searchContainer: { flexDirection: 'row', alignItems: 'center', backgroundColor: '#FFF', borderRadius: 8, borderWidth: 1, borderColor: '#DDD', marginBottom: 16, paddingHorizontal: 12 },
+  botoesAcaoContainer: { flexDirection: 'row', gap: 10, marginBottom: 14 },
+  botaoTrajeto: {
+    flex: 1,
+    flexDirection: 'row',
+    padding: 13,
+    borderRadius: 12,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  botaoTrajetoTexto: { fontSize: 15, fontWeight: '700' },
+  botaoAlertas: {
+    flexDirection: 'row',
+    padding: 13,
+    borderRadius: 12,
+    borderWidth: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: 16,
+  },
+  botaoAlertasTexto: { fontSize: 15, fontWeight: '700' },
+  searchContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    borderRadius: 12,
+    borderWidth: 1,
+    marginBottom: 14,
+    paddingHorizontal: 12,
+  },
   searchIcon: { marginRight: 8 },
-  searchInput: { flex: 1, paddingVertical: 14, fontSize: 16, color: '#333' },
+  searchInput: { flex: 1, paddingVertical: 13, fontSize: 15 },
   clearIcon: { padding: 4 },
-  recentesContainer: { marginBottom: 14 },
-  recentesTitulo: { fontSize: 13, fontWeight: 'bold', color: '#006666', marginBottom: 8 },
+  recentesContainer: { marginBottom: 12 },
+  recentesTitulo: { fontSize: 12, fontWeight: '700', marginBottom: 8 },
   recentesChips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   recenteChip: {
-    backgroundColor: '#E0F2F1',
     borderWidth: 1,
-    borderColor: '#B2DFDB',
-    borderRadius: 16,
+    borderRadius: 999,
     paddingHorizontal: 12,
     paddingVertical: 6,
     maxWidth: '100%',
   },
-  recenteChipTexto: { fontSize: 12, color: '#004D4D', fontWeight: '600' },
-  textoVazio: { fontSize: 16, color: '#888', textAlign: 'center', marginTop: 12 },
-  card: { flexDirection: 'row', backgroundColor: '#FFF', padding: 16, borderRadius: 8, marginBottom: 12, alignItems: 'center', elevation: 1 },
-  cardComAlerta: { backgroundColor: '#FFFBEB', borderLeftWidth: 4, borderLeftColor: '#D97706' },
-  badge: { backgroundColor: '#006666', paddingVertical: 8, paddingHorizontal: 12, borderRadius: 6, marginRight: 16 },
-  badgeText: { color: '#FFF', fontWeight: 'bold', fontSize: 16 },
-  infoContainer: { flex: 1 },
-  nomeLinha: { fontSize: 15, fontWeight: '600', color: '#333', marginBottom: 3 },
-  metadadosLinha: { fontSize: 12, color: '#0F766E', fontWeight: '600', marginBottom: 2 },
-  toqueDetalhes: { fontSize: 12, color: '#666' }
+  recenteChipTexto: { fontSize: 12, fontWeight: '600' },
+  textoVazio: { fontSize: 15, textAlign: 'center', marginTop: 12 },
+  linhaItem: {
+    flexDirection: 'row',
+    paddingVertical: 14,
+    paddingHorizontal: 4,
+    alignItems: 'center',
+  },
+  filete: {
+    width: 5,
+    alignSelf: 'stretch',
+    minHeight: 34,
+    borderRadius: 3,
+    marginRight: 12,
+  },
+  codigoGrande: {
+    fontWeight: '700',
+    fontSize: 20,
+    marginRight: 12,
+    minWidth: 56,
+    fontVariant: ['tabular-nums'],
+  },
+  infoContainer: { flex: 1, marginRight: 6 },
+  nomeLinha: { fontSize: 15, fontWeight: '600', marginBottom: 3 },
+  metadadosLinha: { fontSize: 12, fontWeight: '600', marginBottom: 2 },
+  toqueDetalhes: { fontSize: 12 },
 });

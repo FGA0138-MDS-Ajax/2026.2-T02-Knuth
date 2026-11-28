@@ -1,57 +1,28 @@
 import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import { TEMA_CLARO, useTema } from '../theme';
 
 export const TIPO_ALERTA_CONFIG = {
-  DESVIO: {
-    rotulo: 'Desvio',
-    cor: '#B45309',
-    borda: '#F59E0B',
-    fundo: '#FFFBEB',
-    badgeFundo: '#FEF3C7',
-  },
-  SUSPENSAO: {
-    rotulo: 'Suspensão',
-    cor: '#B91C1C',
-    borda: '#EF4444',
-    fundo: '#FEF2F2',
-    badgeFundo: '#FEE2E2',
-  },
-  PARALISACAO: {
-    rotulo: 'Paralisação',
-    cor: '#6D28D9',
-    borda: '#8B5CF6',
-    fundo: '#F5F3FF',
-    badgeFundo: '#EDE9FE',
-  },
-  ALTERACAO_HORARIO: {
-    rotulo: 'Alteração de Horário',
-    cor: '#1D4ED8',
-    borda: '#3B82F6',
-    fundo: '#EFF6FF',
-    badgeFundo: '#DBEAFE',
-  },
+  DESVIO: TEMA_CLARO.alertas.DESVIO,
+  SUSPENSAO: TEMA_CLARO.alertas.SUSPENSAO,
+  PARALISACAO: TEMA_CLARO.alertas.PARALISACAO,
+  ALTERACAO_HORARIO: TEMA_CLARO.alertas.ALTERACAO_HORARIO,
 };
 
-const CONFIG_PADRAO = {
-  rotulo: 'Alerta',
-  cor: '#B45309',
-  borda: '#F59E0B',
-  fundo: '#FFFBEB',
-  badgeFundo: '#FEF3C7',
-};
-
-export function obterConfigAlerta(tipo) {
-  return TIPO_ALERTA_CONFIG[tipo] || CONFIG_PADRAO;
+export function obterConfigAlerta(tipo, alertasTema = null) {
+  const mapa = alertasTema || TIPO_ALERTA_CONFIG;
+  return mapa[tipo] || mapa.PADRAO || TEMA_CLARO.alertas.PADRAO;
 }
 
 export function AlertaBadge({ alertas = [], afetadaPorAlerta = false, textoPadrao = 'Alerta ativo' }) {
+  const { tema } = useTema();
   const lista = Array.isArray(alertas) ? alertas : [];
   if (!afetadaPorAlerta && lista.length === 0) {
     return null;
   }
 
   const principal = lista[0];
-  const config = obterConfigAlerta(principal?.tipo);
+  const config = obterConfigAlerta(principal?.tipo, tema.alertas);
 
   let texto = textoPadrao;
   if (lista.length === 1) {
@@ -77,13 +48,14 @@ export default function AlertaBanner({
   compacto = false,
   onPress,
 }) {
+  const { tema } = useTema();
   const lista = Array.isArray(alertas) ? alertas : [];
   if (!afetadaPorAlerta && lista.length === 0) {
     return null;
   }
 
   const principal = lista[0];
-  const config = obterConfigAlerta(principal?.tipo);
+  const config = obterConfigAlerta(principal?.tipo, tema.alertas);
   const cabecalhoTexto =
     titulo ||
     (lista.length > 1 ? `${lista.length} alertas vigentes` : 'Alerta vigente');
@@ -106,7 +78,7 @@ export default function AlertaBanner({
 
       {lista.length > 0 ? (
         lista.map((alerta, idx) => {
-          const itemConfig = obterConfigAlerta(alerta.tipo);
+          const itemConfig = obterConfigAlerta(alerta.tipo, tema.alertas);
           return (
             <View key={alerta.id !== undefined ? String(alerta.id) : String(idx)} style={styles.alertaItem}>
               <Text style={[styles.itemTipo, { color: itemConfig.cor }]}>
@@ -114,7 +86,10 @@ export default function AlertaBanner({
                 {alerta.titulo ? ` — ${alerta.titulo}` : ''}
               </Text>
               {alerta.descricao ? (
-                <Text style={styles.itemDescricao} numberOfLines={compacto ? 2 : 4}>
+                <Text
+                  style={[styles.itemDescricao, { color: tema.cores.textoSecundario }]}
+                  numberOfLines={compacto ? 2 : 4}
+                >
                   {alerta.descricao}
                 </Text>
               ) : null}
@@ -122,7 +97,7 @@ export default function AlertaBanner({
           );
         })
       ) : (
-        <Text style={styles.itemDescricao}>
+        <Text style={[styles.itemDescricao, { color: tema.cores.textoSecundario }]}>
           Este item possui alertas vigentes no serviço. Consulte a área de alertas para mais detalhes.
         </Text>
       )}
@@ -142,7 +117,7 @@ export default function AlertaBanner({
 
 const styles = StyleSheet.create({
   banner: {
-    borderRadius: 10,
+    borderRadius: 12,
     borderWidth: 1,
     borderLeftWidth: 4,
     padding: 12,
@@ -176,13 +151,12 @@ const styles = StyleSheet.create({
   },
   itemDescricao: {
     fontSize: 13,
-    color: '#374151',
     marginTop: 2,
     lineHeight: 18,
   },
   badge: {
     alignSelf: 'flex-start',
-    borderRadius: 6,
+    borderRadius: 999,
     borderWidth: 1,
     paddingVertical: 2,
     paddingHorizontal: 8,

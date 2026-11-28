@@ -2,12 +2,13 @@ import React, { useState, useEffect } from 'react';
 import { View, Text, TextInput, TouchableOpacity, StyleSheet, ScrollView, Alert } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { criarAlerta, editarAlerta, getLinhas, buscarParadasAdmin } from '../services/api';
+import { useTema } from '../theme';
 
 const TIPOS = [
   { rotulo: 'Desvio', valor: 'DESVIO' },
   { rotulo: 'Suspensão', valor: 'SUSPENSAO' },
   { rotulo: 'Alteração de horário', valor: 'ALTERACAO_HORARIO' },
-  { rotulo: 'Paralisação', valor: 'PARALISACAO' }
+  { rotulo: 'Paralisação', valor: 'PARALISACAO' },
 ];
 
 const doisDigitos = (n) => String(n).padStart(2, '0');
@@ -15,7 +16,6 @@ const doisDigitos = (n) => String(n).padStart(2, '0');
 const dataParaTexto = (d) =>
   `${doisDigitos(d.getDate())}/${doisDigitos(d.getMonth() + 1)}/${d.getFullYear()} ${doisDigitos(d.getHours())}:${doisDigitos(d.getMinutes())}`;
 
-// Converte "DD/MM/AAAA HH:MM" em Date (horário local). Retorna null se inválido.
 const textoParaData = (texto) => {
   const m = /^(\d{2})\/(\d{2})\/(\d{4}) (\d{2}):(\d{2})$/.exec(texto.trim());
   if (!m) return null;
@@ -26,6 +26,7 @@ const textoParaData = (texto) => {
 };
 
 export default function NovoAlertaScreen({ navigation, route }) {
+  const { tema } = useTema();
   const alertaEdicao = route?.params?.alerta;
   const agora = new Date();
   const amanha = new Date(agora.getTime() + 24 * 60 * 60 * 1000);
@@ -120,7 +121,7 @@ export default function NovoAlertaScreen({ navigation, route }) {
         data_inicio: dataInicio.toISOString(),
         data_fim: dataFim.toISOString(),
         linhas: selecionadas,
-        paradas: paradasSelecionadas.map((p) => p.id)
+        paradas: paradasSelecionadas.map((p) => p.id),
       };
       if (alertaEdicao) {
         await editarAlerta(token, alertaEdicao.id, dados);
@@ -136,82 +137,143 @@ export default function NovoAlertaScreen({ navigation, route }) {
     }
   };
 
+  const estiloInput = [
+    styles.input,
+    {
+      backgroundColor: tema.cores.superficieInput,
+      borderColor: tema.cores.borda,
+      color: tema.cores.textoPrincipal,
+    },
+  ];
+
   return (
-    <ScrollView style={styles.container} contentContainerStyle={{ padding: 20 }} keyboardShouldPersistTaps="handled">
-      <Text style={styles.label}>Tipo</Text>
+    <ScrollView
+      style={[styles.container, { backgroundColor: tema.cores.fundo }]}
+      contentContainerStyle={{ padding: 20 }}
+      keyboardShouldPersistTaps="handled"
+    >
+      <Text style={[styles.label, { color: tema.cores.textoSecundario }]}>Tipo</Text>
       <View style={styles.chips}>
-        {TIPOS.map((t) => (
-          <TouchableOpacity
-            key={t.valor}
-            style={[styles.chip, tipo === t.valor && styles.chipAtivo]}
-            onPress={() => setTipo(t.valor)}
-          >
-            <Text style={[styles.chipTexto, tipo === t.valor && styles.chipTextoAtivo]}>{t.rotulo}</Text>
-          </TouchableOpacity>
-        ))}
+        {TIPOS.map((t) => {
+          const ativo = tipo === t.valor;
+          return (
+            <TouchableOpacity
+              key={t.valor}
+              style={[
+                styles.chip,
+                {
+                  backgroundColor: ativo ? tema.cores.primaria : tema.cores.pill,
+                  borderColor: ativo ? tema.cores.primaria : tema.cores.borda,
+                },
+              ]}
+              onPress={() => setTipo(t.valor)}
+            >
+              <Text
+                style={[
+                  styles.chipTexto,
+                  { color: ativo ? tema.cores.primariaTextoNoBotao : tema.cores.textoSecundario },
+                  ativo && { fontWeight: '700' },
+                ]}
+              >
+                {t.rotulo}
+              </Text>
+            </TouchableOpacity>
+          );
+        })}
       </View>
 
-      <Text style={styles.label}>Descrição</Text>
+      <Text style={[styles.label, { color: tema.cores.textoSecundario }]}>Descrição</Text>
       <TextInput
-        style={[styles.input, { height: 90, textAlignVertical: 'top' }]}
+        style={[...estiloInput, { height: 90, textAlignVertical: 'top' }]}
         value={descricao}
         onChangeText={setDescricao}
         multiline
         placeholder="O que os passageiros precisam saber?"
+        placeholderTextColor={tema.cores.textoSecundario}
       />
 
-      <Text style={styles.label}>Início (DD/MM/AAAA HH:MM)</Text>
-      <TextInput style={styles.input} value={inicio} onChangeText={setInicio} />
+      <Text style={[styles.label, { color: tema.cores.textoSecundario }]}>Início (DD/MM/AAAA HH:MM)</Text>
+      <TextInput style={estiloInput} value={inicio} onChangeText={setInicio} />
 
-      <Text style={styles.label}>Fim (DD/MM/AAAA HH:MM)</Text>
-      <TextInput style={styles.input} value={fim} onChangeText={setFim} />
+      <Text style={[styles.label, { color: tema.cores.textoSecundario }]}>Fim (DD/MM/AAAA HH:MM)</Text>
+      <TextInput style={estiloInput} value={fim} onChangeText={setFim} />
 
-      <Text style={styles.label}>Linhas afetadas</Text>
+      <Text style={[styles.label, { color: tema.cores.textoSecundario }]}>Linhas afetadas</Text>
       <View style={styles.chips}>
         {selecionadas.map((id) => (
-          <TouchableOpacity key={id} style={[styles.chip, styles.chipAtivo]} onPress={() => removerLinha(id)}>
-            <Text style={styles.chipTextoAtivo}>{id}  ✕</Text>
+          <TouchableOpacity
+            key={id}
+            style={[styles.chip, { backgroundColor: tema.cores.primaria, borderColor: tema.cores.primaria }]}
+            onPress={() => removerLinha(id)}
+          >
+            <Text style={{ color: tema.cores.primariaTextoNoBotao, fontWeight: '700' }}>{id}  ✕</Text>
           </TouchableOpacity>
         ))}
       </View>
       <TextInput
-        style={styles.input}
+        style={estiloInput}
         value={busca}
         onChangeText={setBusca}
         placeholder="Buscar linha por número ou nome"
+        placeholderTextColor={tema.cores.textoSecundario}
       />
       {resultados.map((linha) => (
-        <TouchableOpacity key={linha.id} style={styles.resultado} onPress={() => adicionarLinha(linha)}>
-          <Text style={styles.resultadoTexto}>
+        <TouchableOpacity
+          key={linha.id}
+          style={[
+            styles.resultado,
+            { backgroundColor: tema.cores.superficie, borderBottomColor: tema.cores.divisor },
+          ]}
+          onPress={() => adicionarLinha(linha)}
+        >
+          <Text style={[styles.resultadoTexto, { color: tema.cores.textoPrincipal }]}>
             {linha.codigo} - {linha.nome}
           </Text>
         </TouchableOpacity>
       ))}
 
-      <Text style={styles.label}>Paradas afetadas</Text>
+      <Text style={[styles.label, { color: tema.cores.textoSecundario }]}>Paradas afetadas</Text>
       <View style={styles.chips}>
         {paradasSelecionadas.map((p) => (
-          <TouchableOpacity key={p.id} style={[styles.chip, styles.chipAtivo]} onPress={() => removerParada(p.id)}>
-            <Text style={styles.chipTextoAtivo} numberOfLines={1}>
+          <TouchableOpacity
+            key={p.id}
+            style={[styles.chip, { backgroundColor: tema.cores.primaria, borderColor: tema.cores.primaria }]}
+            onPress={() => removerParada(p.id)}
+          >
+            <Text style={{ color: tema.cores.primariaTextoNoBotao, fontWeight: '700' }} numberOfLines={1}>
               {p.nome}  ✕
             </Text>
           </TouchableOpacity>
         ))}
       </View>
       <TextInput
-        style={styles.input}
+        style={estiloInput}
         value={buscaParada}
         onChangeText={setBuscaParada}
         placeholder="Buscar parada pelo nome (mín. 2 letras)"
+        placeholderTextColor={tema.cores.textoSecundario}
       />
       {paradasEncontradas.map((parada) => (
-        <TouchableOpacity key={parada.id} style={styles.resultado} onPress={() => adicionarParada(parada)}>
-          <Text style={styles.resultadoTexto}>{parada.nome}</Text>
+        <TouchableOpacity
+          key={parada.id}
+          style={[
+            styles.resultado,
+            { backgroundColor: tema.cores.superficie, borderBottomColor: tema.cores.divisor },
+          ]}
+          onPress={() => adicionarParada(parada)}
+        >
+          <Text style={[styles.resultadoTexto, { color: tema.cores.textoPrincipal }]}>
+            {parada.nome}
+          </Text>
         </TouchableOpacity>
       ))}
 
-      <TouchableOpacity style={styles.botaoSalvar} onPress={salvar} disabled={salvando}>
-        <Text style={styles.botaoSalvarTexto}>
+      <TouchableOpacity
+        style={[styles.botaoSalvar, { backgroundColor: tema.cores.primaria }]}
+        onPress={salvar}
+        disabled={salvando}
+      >
+        <Text style={[styles.botaoSalvarTexto, { color: tema.cores.primariaTextoNoBotao }]}>
           {salvando ? 'Salvando...' : alertaEdicao ? 'Salvar alterações' : 'Criar alerta'}
         </Text>
       </TouchableOpacity>
@@ -220,16 +282,14 @@ export default function NovoAlertaScreen({ navigation, route }) {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#F5F5F5' },
-  label: { fontSize: 14, fontWeight: 'bold', color: '#333', marginBottom: 6, marginTop: 16 },
-  input: { backgroundColor: '#FFF', borderRadius: 8, borderWidth: 1, borderColor: '#DDD', padding: 12, fontSize: 16 },
+  container: { flex: 1 },
+  label: { fontSize: 13, fontWeight: '700', marginBottom: 6, marginTop: 16 },
+  input: { borderRadius: 12, borderWidth: 1, padding: 13, fontSize: 15 },
   chips: { flexDirection: 'row', flexWrap: 'wrap' },
-  chip: { paddingVertical: 8, paddingHorizontal: 14, borderRadius: 20, backgroundColor: '#FFF', borderWidth: 1, borderColor: '#DDD', marginRight: 8, marginBottom: 8, maxWidth: '100%' },
-  chipAtivo: { backgroundColor: '#006666', borderColor: '#006666' },
-  chipTexto: { color: '#333', fontSize: 14 },
-  chipTextoAtivo: { color: '#FFF', fontWeight: 'bold' },
-  resultado: { backgroundColor: '#FFF', padding: 12, borderBottomWidth: 1, borderBottomColor: '#EEE' },
-  resultadoTexto: { color: '#333', fontSize: 14 },
-  botaoSalvar: { backgroundColor: '#006666', borderRadius: 8, padding: 14, alignItems: 'center', marginTop: 28 },
-  botaoSalvarTexto: { color: '#FFF', fontSize: 16, fontWeight: 'bold' }
+  chip: { paddingVertical: 8, paddingHorizontal: 14, borderRadius: 999, borderWidth: 1, marginRight: 8, marginBottom: 8, maxWidth: '100%' },
+  chipTexto: { fontSize: 13, fontWeight: '600' },
+  resultado: { padding: 12, borderBottomWidth: 1 },
+  resultadoTexto: { fontSize: 14 },
+  botaoSalvar: { borderRadius: 12, padding: 15, alignItems: 'center', marginTop: 28 },
+  botaoSalvarTexto: { fontSize: 16, fontWeight: '700' },
 });

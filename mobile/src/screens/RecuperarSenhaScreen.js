@@ -2,15 +2,16 @@ import React, { useState } from 'react';
 import { View, Text, TextInput, TouchableOpacity, StyleSheet, ActivityIndicator, ScrollView } from 'react-native';
 import { solicitarRecuperacaoSenha, redefinirSenha } from '../services/api';
 import { mostrarAviso } from '../utils/dialogos';
+import { useTema } from '../theme';
 
 const EMAIL_VALIDO = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const CODIGO_VALIDO = /^\d{6}$/;
 const TAMANHO_MINIMO_SENHA = 6;
 const MSG_CODIGO_ENVIADO = 'Se o e-mail estiver cadastrado, você receberá um código de recuperação.';
 
-// RF16 - Recuperação de senha do passageiro em duas etapas:
-// 1) informar o e-mail e receber o código; 2) informar o código e a nova senha.
+// RF16 - Recuperação de senha do passageiro em duas etapas
 export default function RecuperarSenhaScreen({ navigation, route }) {
+  const { tema } = useTema();
   const [etapa, setEtapa] = useState('email');
   const [email, setEmail] = useState(route?.params?.email || '');
   const [codigo, setCodigo] = useState('');
@@ -89,84 +90,146 @@ export default function RecuperarSenhaScreen({ navigation, route }) {
     setEtapa('email');
   };
 
+  const estiloInput = [
+    styles.input,
+    {
+      backgroundColor: tema.cores.superficieInput,
+      borderColor: tema.cores.borda,
+      color: tema.cores.textoPrincipal,
+    },
+  ];
+
   if (etapa === 'email') {
     return (
-      <ScrollView contentContainerStyle={styles.container} keyboardShouldPersistTaps="handled">
-        <Text style={styles.titulo}>Recuperar senha</Text>
-        <Text style={styles.texto}>
-          Informe o e-mail da sua conta. Enviaremos um código para você criar uma nova senha.
-        </Text>
+      <ScrollView
+        style={{ backgroundColor: tema.cores.fundo }}
+        contentContainerStyle={[styles.container, { backgroundColor: tema.cores.fundo }]}
+        keyboardShouldPersistTaps="handled"
+      >
+        <View
+          style={[
+            styles.card,
+            { backgroundColor: tema.cores.superficie, borderColor: tema.cores.borda },
+          ]}
+        >
+          <Text style={[styles.titulo, { color: tema.cores.textoPrincipal }]}>Recuperar senha</Text>
+          <Text style={[styles.texto, { color: tema.cores.textoSecundario }]}>
+            Informe o e-mail da sua conta. Enviaremos um código para você criar uma nova senha.
+          </Text>
 
-        <TextInput
-          style={styles.input}
-          placeholder="E-mail"
-          value={email}
-          onChangeText={setEmail}
-          keyboardType="email-address"
-          autoCapitalize="none"
-        />
+          <TextInput
+            style={estiloInput}
+            placeholder="E-mail"
+            placeholderTextColor={tema.cores.textoSecundario}
+            value={email}
+            onChangeText={setEmail}
+            keyboardType="email-address"
+            autoCapitalize="none"
+          />
 
-        <TouchableOpacity style={styles.botao} onPress={enviarCodigo} disabled={carregando}>
-          {carregando ? <ActivityIndicator color="#FFF" /> : <Text style={styles.botaoTexto}>Enviar código</Text>}
-        </TouchableOpacity>
+          <TouchableOpacity
+            style={[styles.botao, { backgroundColor: tema.cores.primaria }]}
+            onPress={enviarCodigo}
+            disabled={carregando}
+          >
+            {carregando ? (
+              <ActivityIndicator color={tema.cores.primariaTextoNoBotao} />
+            ) : (
+              <Text style={[styles.botaoTexto, { color: tema.cores.primariaTextoNoBotao }]}>
+                Enviar código
+              </Text>
+            )}
+          </TouchableOpacity>
 
-        <TouchableOpacity onPress={() => navigation.navigate('Login')}>
-          <Text style={styles.link}>Voltar para o login</Text>
-        </TouchableOpacity>
+          <TouchableOpacity onPress={() => navigation.navigate('Login')}>
+            <Text style={[styles.link, { color: tema.cores.primariaSuaveTexto }]}>
+              Voltar para o login
+            </Text>
+          </TouchableOpacity>
+        </View>
       </ScrollView>
     );
   }
 
   return (
-    <ScrollView contentContainerStyle={styles.container} keyboardShouldPersistTaps="handled">
-      <Text style={styles.titulo}>Criar nova senha</Text>
-      <Text style={styles.texto}>
-        Digite o código enviado para {email} e escolha uma nova senha.
-      </Text>
+    <ScrollView
+      style={{ backgroundColor: tema.cores.fundo }}
+      contentContainerStyle={[styles.container, { backgroundColor: tema.cores.fundo }]}
+      keyboardShouldPersistTaps="handled"
+    >
+      <View
+        style={[
+          styles.card,
+          { backgroundColor: tema.cores.superficie, borderColor: tema.cores.borda },
+        ]}
+      >
+        <Text style={[styles.titulo, { color: tema.cores.textoPrincipal }]}>Criar nova senha</Text>
+        <Text style={[styles.texto, { color: tema.cores.textoSecundario }]}>
+          Digite o código enviado para {email} e escolha uma nova senha.
+        </Text>
 
-      <TextInput
-        style={styles.input}
-        placeholder="Código de 6 dígitos"
-        value={codigo}
-        onChangeText={setCodigo}
-        keyboardType="number-pad"
-        maxLength={6}
-      />
-      <TextInput
-        style={styles.input}
-        placeholder="Nova senha"
-        value={novaSenha}
-        onChangeText={setNovaSenha}
-        secureTextEntry
-      />
-      <TextInput
-        style={styles.input}
-        placeholder="Confirmar nova senha"
-        value={confirmacao}
-        onChangeText={setConfirmacao}
-        secureTextEntry
-      />
+        <TextInput
+          style={estiloInput}
+          placeholder="Código de 6 dígitos"
+          placeholderTextColor={tema.cores.textoSecundario}
+          value={codigo}
+          onChangeText={setCodigo}
+          keyboardType="number-pad"
+          maxLength={6}
+        />
+        <TextInput
+          style={estiloInput}
+          placeholder="Nova senha"
+          placeholderTextColor={tema.cores.textoSecundario}
+          value={novaSenha}
+          onChangeText={setNovaSenha}
+          secureTextEntry
+        />
+        <TextInput
+          style={estiloInput}
+          placeholder="Confirmar nova senha"
+          placeholderTextColor={tema.cores.textoSecundario}
+          value={confirmacao}
+          onChangeText={setConfirmacao}
+          secureTextEntry
+        />
 
-      <TouchableOpacity style={styles.botao} onPress={redefinir} disabled={carregando}>
-        {carregando ? <ActivityIndicator color="#FFF" /> : <Text style={styles.botaoTexto}>Redefinir senha</Text>}
-      </TouchableOpacity>
+        <TouchableOpacity
+          style={[styles.botao, { backgroundColor: tema.cores.primaria }]}
+          onPress={redefinir}
+          disabled={carregando}
+        >
+          {carregando ? (
+            <ActivityIndicator color={tema.cores.primariaTextoNoBotao} />
+          ) : (
+            <Text style={[styles.botaoTexto, { color: tema.cores.primariaTextoNoBotao }]}>
+              Redefinir senha
+            </Text>
+          )}
+        </TouchableOpacity>
 
-      <TouchableOpacity onPress={enviarCodigo} disabled={carregando}>
-        <Text style={styles.link}>Não recebeu? Reenviar código</Text>
-      </TouchableOpacity>
-      <TouchableOpacity onPress={usarOutroEmail}>
-        <Text style={styles.link}>Usar outro e-mail</Text>
-      </TouchableOpacity>
+        <TouchableOpacity onPress={enviarCodigo} disabled={carregando}>
+          <Text style={[styles.link, { color: tema.cores.primariaSuaveTexto }]}>
+            Não recebeu? Reenviar código
+          </Text>
+        </TouchableOpacity>
+        <TouchableOpacity onPress={usarOutroEmail}>
+          <Text style={[styles.link, { color: tema.cores.primariaSuaveTexto }]}>
+            Usar outro e-mail
+          </Text>
+        </TouchableOpacity>
+      </View>
     </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flexGrow: 1, backgroundColor: '#F5F5F5', padding: 24, justifyContent: 'center' },
-  titulo: { fontSize: 22, fontWeight: 'bold', color: '#333', marginBottom: 12, textAlign: 'center' },
-  texto: { fontSize: 15, color: '#555', marginBottom: 24, textAlign: 'center' },
-  input: { backgroundColor: '#FFF', padding: 15, borderRadius: 8, borderWidth: 1, borderColor: '#DDD', fontSize: 16, marginBottom: 15 },
-  botao: { backgroundColor: '#006666', padding: 18, borderRadius: 8, alignItems: 'center', marginTop: 10 },
-  botaoTexto: { color: '#FFF', fontSize: 18, fontWeight: 'bold' },
-  link: { textAlign: 'center', color: '#006666', marginTop: 20, fontSize: 15, fontWeight: '500' }
+  container: { flexGrow: 1, padding: 20, justifyContent: 'center' },
+  card: { padding: 24, borderRadius: 20, borderWidth: 1 },
+  titulo: { fontSize: 22, fontWeight: '700', marginBottom: 10, textAlign: 'center' },
+  texto: { fontSize: 14, marginBottom: 20, textAlign: 'center', lineHeight: 20 },
+  input: { padding: 14, borderRadius: 12, borderWidth: 1, fontSize: 15, marginBottom: 14 },
+  botao: { padding: 16, borderRadius: 12, alignItems: 'center', marginTop: 8 },
+  botaoTexto: { fontSize: 16, fontWeight: '700' },
+  link: { textAlign: 'center', marginTop: 18, fontSize: 14, fontWeight: '600' },
 });

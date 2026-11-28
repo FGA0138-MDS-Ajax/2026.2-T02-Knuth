@@ -3,10 +3,12 @@ import { Text, TextInput, TouchableOpacity, StyleSheet, ScrollView } from 'react
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { criarParada, editarParada } from '../services/api';
 import { mostrarAviso } from '../utils/dialogos';
+import { useTema } from '../theme';
 
 const paraTexto = (valor) => (valor === null || valor === undefined ? '' : String(valor));
 
 export default function NovaParadaScreen({ navigation, route }) {
+  const { tema } = useTema();
   const paradaEdicao = route?.params?.parada;
 
   const [codigo, setCodigo] = useState(paraTexto(paradaEdicao?.codigo || paradaEdicao?.id));
@@ -40,40 +42,69 @@ export default function NovaParadaScreen({ navigation, route }) {
     }
   };
 
+  const estiloInput = [
+    styles.input,
+    {
+      backgroundColor: tema.cores.superficieInput,
+      borderColor: tema.cores.borda,
+      color: tema.cores.textoPrincipal,
+    },
+  ];
+
+  const campos = [
+    { rotulo: 'Nome', valor: nome, set: setNome, placeholder: 'Ex.: Rodoviária do Plano Piloto' },
+    { rotulo: 'Latitude', valor: latitude, set: setLatitude, placeholder: 'Ex.: -15.7942' },
+    { rotulo: 'Longitude', valor: longitude, set: setLongitude, placeholder: 'Ex.: -47.8822' },
+    { rotulo: 'Tipo', valor: tipo, set: setTipo, placeholder: 'Ex.: Placa' },
+    { rotulo: 'Estrutura', valor: estrutura, set: setEstrutura, placeholder: 'Ex.: ACOSTAMENTO OU BAIA' },
+  ];
+
   return (
-    <ScrollView style={styles.container} contentContainerStyle={{ padding: 20 }} keyboardShouldPersistTaps="handled">
-      <Text style={styles.label}>Código</Text>
+    <ScrollView
+      style={[styles.container, { backgroundColor: tema.cores.fundo }]}
+      contentContainerStyle={{ padding: 20 }}
+      keyboardShouldPersistTaps="handled"
+    >
+      <Text style={[styles.label, { color: tema.cores.textoSecundario }]}>Código</Text>
       <TextInput
-        style={[styles.input, paradaEdicao && styles.inputBloqueado]}
+        style={[
+          ...estiloInput,
+          paradaEdicao && {
+            backgroundColor: tema.cores.pill,
+            color: tema.cores.textoSecundario,
+          },
+        ]}
         value={codigo}
         onChangeText={setCodigo}
         editable={!paradaEdicao}
         placeholder="Ex.: 3369"
+        placeholderTextColor={tema.cores.textoSecundario}
       />
-      {paradaEdicao && <Text style={styles.aviso}>O código identifica a parada e não pode ser alterado.</Text>}
+      {paradaEdicao && (
+        <Text style={[styles.aviso, { color: tema.cores.textoSecundario }]}>
+          O código identifica a parada e não pode ser alterado.
+        </Text>
+      )}
 
-      <Text style={styles.label}>Nome</Text>
-      <TextInput style={styles.input} value={nome} onChangeText={setNome} placeholder="Ex.: Rodoviária do Plano Piloto" />
+      {campos.map((campo) => (
+        <React.Fragment key={campo.rotulo}>
+          <Text style={[styles.label, { color: tema.cores.textoSecundario }]}>{campo.rotulo}</Text>
+          <TextInput
+            style={estiloInput}
+            value={campo.valor}
+            onChangeText={campo.set}
+            placeholder={campo.placeholder}
+            placeholderTextColor={tema.cores.textoSecundario}
+          />
+        </React.Fragment>
+      ))}
 
-      <Text style={styles.label}>Latitude</Text>
-      <TextInput style={styles.input} value={latitude} onChangeText={setLatitude} placeholder="Ex.: -15.7942" />
-
-      <Text style={styles.label}>Longitude</Text>
-      <TextInput style={styles.input} value={longitude} onChangeText={setLongitude} placeholder="Ex.: -47.8822" />
-
-      <Text style={styles.label}>Tipo</Text>
-      <TextInput style={styles.input} value={tipo} onChangeText={setTipo} placeholder="Ex.: Placa" />
-
-      <Text style={styles.label}>Estrutura</Text>
-      <TextInput
-        style={styles.input}
-        value={estrutura}
-        onChangeText={setEstrutura}
-        placeholder="Ex.: ACOSTAMENTO OU BAIA"
-      />
-
-      <TouchableOpacity style={styles.botaoSalvar} onPress={salvar} disabled={salvando}>
-        <Text style={styles.botaoSalvarTexto}>
+      <TouchableOpacity
+        style={[styles.botaoSalvar, { backgroundColor: tema.cores.primaria }]}
+        onPress={salvar}
+        disabled={salvando}
+      >
+        <Text style={[styles.botaoSalvarTexto, { color: tema.cores.primariaTextoNoBotao }]}>
           {salvando ? 'Salvando...' : paradaEdicao ? 'Salvar alterações' : 'Criar parada'}
         </Text>
       </TouchableOpacity>
@@ -82,11 +113,10 @@ export default function NovaParadaScreen({ navigation, route }) {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#F5F5F5' },
-  label: { fontSize: 14, fontWeight: 'bold', color: '#333', marginBottom: 6, marginTop: 16 },
-  input: { backgroundColor: '#FFF', borderRadius: 8, borderWidth: 1, borderColor: '#DDD', padding: 12, fontSize: 16 },
-  inputBloqueado: { backgroundColor: '#EEE', color: '#666' },
-  aviso: { color: '#666', fontSize: 13, marginTop: 6 },
-  botaoSalvar: { backgroundColor: '#006666', borderRadius: 8, padding: 14, alignItems: 'center', marginTop: 28 },
-  botaoSalvarTexto: { color: '#FFF', fontSize: 16, fontWeight: 'bold' }
+  container: { flex: 1 },
+  label: { fontSize: 13, fontWeight: '700', marginBottom: 6, marginTop: 14 },
+  input: { borderRadius: 12, borderWidth: 1, padding: 13, fontSize: 15 },
+  aviso: { fontSize: 12, marginTop: 6 },
+  botaoSalvar: { borderRadius: 12, padding: 15, alignItems: 'center', marginTop: 26 },
+  botaoSalvarTexto: { fontSize: 16, fontWeight: '700' },
 });

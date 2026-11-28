@@ -3,11 +3,13 @@ import { View, Text, TextInput, TouchableOpacity, StyleSheet, ActivityIndicator 
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { excluirMinhaConta } from '../services/api';
 import { mostrarAviso, confirmarAcao } from '../utils/dialogos';
+import { useTema } from '../theme';
 
 const CHAVES_SESSAO = ['@rotasdf_token', '@rotasdf_usuario', '@rotasdf_buscas_recentes'];
 
 // RF16 - Exclusão da própria conta pelo passageiro, com confirmação de senha.
 export default function ExcluirContaScreen({ navigation }) {
+  const { tema } = useTema();
   const [senha, setSenha] = useState('');
   const [carregando, setCarregando] = useState(false);
 
@@ -51,40 +53,64 @@ export default function ExcluirContaScreen({ navigation }) {
   };
 
   return (
-    <View style={styles.container}>
-      <Text style={styles.titulo}>Excluir minha conta</Text>
-      <Text style={styles.aviso}>
-        Esta ação é permanente. Seus dados de cadastro e seu histórico de buscas serão apagados e não
-        poderão ser recuperados.
-      </Text>
+    <View style={[styles.container, { backgroundColor: tema.cores.fundo }]}>
+      <View
+        style={[
+          styles.card,
+          { backgroundColor: tema.cores.superficie, borderColor: tema.cores.borda },
+        ]}
+      >
+        <Text style={[styles.titulo, { color: tema.cores.textoPrincipal }]}>
+          Excluir minha conta
+        </Text>
+        <Text style={[styles.aviso, { color: tema.cores.perigoTexto }]}>
+          Esta ação é permanente. Seus dados de cadastro e seu histórico de buscas serão apagados e não
+          poderão ser recuperados.
+        </Text>
 
-      <TextInput
-        style={styles.input}
-        placeholder="Senha atual"
-        value={senha}
-        onChangeText={setSenha}
-        secureTextEntry
-      />
+        <TextInput
+          style={[
+            styles.input,
+            {
+              backgroundColor: tema.cores.superficieInput,
+              borderColor: tema.cores.borda,
+              color: tema.cores.textoPrincipal,
+            },
+          ]}
+          placeholder="Senha atual"
+          placeholderTextColor={tema.cores.textoSecundario}
+          value={senha}
+          onChangeText={setSenha}
+          secureTextEntry
+        />
 
-      <TouchableOpacity style={styles.botaoExcluir} onPress={solicitarExclusao} disabled={carregando}>
-        {carregando
-          ? <ActivityIndicator color="#FFF" />
-          : <Text style={styles.botaoExcluirTexto}>Excluir conta definitivamente</Text>}
-      </TouchableOpacity>
+        <TouchableOpacity
+          style={[styles.botaoExcluir, { backgroundColor: tema.cores.perigo }]}
+          onPress={solicitarExclusao}
+          disabled={carregando}
+        >
+          {carregando ? (
+            <ActivityIndicator color="#FFF" />
+          ) : (
+            <Text style={styles.botaoExcluirTexto}>Excluir conta definitivamente</Text>
+          )}
+        </TouchableOpacity>
 
-      <TouchableOpacity onPress={() => navigation.goBack()} disabled={carregando}>
-        <Text style={styles.link}>Cancelar</Text>
-      </TouchableOpacity>
+        <TouchableOpacity onPress={() => navigation.goBack()} disabled={carregando}>
+          <Text style={[styles.link, { color: tema.cores.primariaSuaveTexto }]}>Cancelar</Text>
+        </TouchableOpacity>
+      </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#F5F5F5', padding: 24, justifyContent: 'center' },
-  titulo: { fontSize: 22, fontWeight: 'bold', color: '#333', marginBottom: 12, textAlign: 'center' },
-  aviso: { fontSize: 15, color: '#C62828', marginBottom: 24, textAlign: 'center' },
-  input: { backgroundColor: '#FFF', padding: 15, borderRadius: 8, borderWidth: 1, borderColor: '#DDD', fontSize: 16, marginBottom: 15 },
-  botaoExcluir: { backgroundColor: '#C62828', padding: 18, borderRadius: 8, alignItems: 'center', marginTop: 10 },
-  botaoExcluirTexto: { color: '#FFF', fontSize: 17, fontWeight: 'bold' },
-  link: { textAlign: 'center', color: '#006666', marginTop: 20, fontSize: 15, fontWeight: '500' }
+  container: { flex: 1, padding: 20, justifyContent: 'center' },
+  card: { padding: 24, borderRadius: 20, borderWidth: 1 },
+  titulo: { fontSize: 22, fontWeight: '700', marginBottom: 12, textAlign: 'center' },
+  aviso: { fontSize: 14, marginBottom: 22, textAlign: 'center', lineHeight: 20 },
+  input: { padding: 14, borderRadius: 12, borderWidth: 1, fontSize: 15, marginBottom: 14 },
+  botaoExcluir: { padding: 16, borderRadius: 12, alignItems: 'center', marginTop: 8 },
+  botaoExcluirTexto: { color: '#FFF', fontSize: 15, fontWeight: '700' },
+  link: { textAlign: 'center', marginTop: 18, fontSize: 14, fontWeight: '600' },
 });

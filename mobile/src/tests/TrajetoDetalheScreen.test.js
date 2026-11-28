@@ -2,6 +2,14 @@ import React from 'react';
 import { render, fireEvent } from '@testing-library/react-native';
 import TrajetoDetalheScreen from '../screens/TrajetoDetalheScreen';
 
+jest.mock('@expo/vector-icons', () => {
+  const React = require('react');
+  const { Text } = require('react-native');
+  return {
+    Ionicons: ({ name }) => React.createElement(Text, null, name),
+  };
+});
+
 const OPCAO = {
   duracaoMinutos: 45,
   partida: '08:00',
@@ -85,8 +93,8 @@ describe('TrajetoDetalheScreen', () => {
     it('mostra o ícone de ônibus nas etapas de ônibus e o de caminhada nas demais', () => {
       const { getAllByText } = renderTela();
 
-      expect(getAllByText('🚌')).toHaveLength(1);
-      expect(getAllByText('🚶')).toHaveLength(2);
+      expect(getAllByText('bus')).toHaveLength(1);
+      expect(getAllByText('walk')).toHaveLength(2);
     });
 
     it('trata um tipo de etapa desconhecido como caminhada', () => {
@@ -95,8 +103,8 @@ describe('TrajetoDetalheScreen', () => {
         etapas: [{ ordem: 1, tipo: 'METRO', instrucao: 'Pegue o metrô', duracaoMinutos: 20 }],
       });
 
-      expect(queryByText('🚌')).toBeNull();
-      expect(getAllByText('🚶')).toHaveLength(1);
+      expect(queryByText('bus')).toBeNull();
+      expect(getAllByText('walk')).toHaveLength(1);
     });
 
     it('mostra uma única etapa quando o trajeto só tem uma', () => {
@@ -114,8 +122,8 @@ describe('TrajetoDetalheScreen', () => {
 
       expect(getByText('45 min')).toBeTruthy();
       expect(getByText('Passo a passo:')).toBeTruthy();
-      expect(queryByText('🚌')).toBeNull();
-      expect(queryByText('🚶')).toBeNull();
+      expect(queryByText('bus')).toBeNull();
+      expect(queryByText('walk')).toBeNull();
     });
 
     it('exibe banner de alertas vigentes quando o trajeto é afetado por alerta (RF14)', () => {

@@ -185,8 +185,24 @@ export function construirDadosMapaItinerario(paradas, linhaCodigo = null, cor = 
   return { trechos, marcadores };
 }
 
-export function gerarHtmlMapaLeaflet({ trechos = [], marcadores = [] } = {}) {
-  const payloadSeguro = JSON.stringify({ trechos, marcadores }).replace(/</g, '\\u003c');
+export function gerarHtmlMapaLeaflet({
+  trechos = [],
+  marcadores = [],
+  modo = 'ESCURO',
+  pontoUsuario = null,
+} = {}) {
+  const usuarioValido = normalizarPonto(pontoUsuario);
+  const payloadSeguro = JSON.stringify({
+    trechos,
+    marcadores,
+    pontoUsuario: usuarioValido,
+  }).replace(/</g, '\\u003c');
+  const escuro = modo !== 'CLARO';
+  const tileUrl = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
+  const fundoMapa = escuro ? '#0B100E' : '#E8EFEA';
+  const filtroTiles = escuro
+    ? 'invert(100%) hue-rotate(180deg) brightness(88%) contrast(92%) saturate(65%)'
+    : 'saturate(85%) brightness(102%) contrast(96%)';
 
   return `<!DOCTYPE html>
 <html lang="pt-BR">
@@ -200,10 +216,14 @@ export function gerarHtmlMapaLeaflet({ trechos = [], marcadores = [] } = {}) {
       padding: 0;
       width: 100%;
       height: 100%;
+      background: ${fundoMapa};
       overflow: hidden;
       touch-action: none;
       overscroll-behavior: none;
       font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .leaflet-tile-pane {
+      filter: ${filtroTiles};
     }
     .marcador-pin {
       display: flex;
@@ -218,6 +238,22 @@ export function gerarHtmlMapaLeaflet({ trechos = [], marcadores = [] } = {}) {
       border: 2px solid #FFF;
       box-shadow: 0 2px 6px rgba(0,0,0,0.35);
     }
+    .usuario-halo {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(29, 158, 117, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .usuario-ponto {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #1D9E75;
+      border: 2px solid #FFFFFF;
+    }
   </style>
 </head>
 <body>
@@ -227,7 +263,7 @@ export function gerarHtmlMapaLeaflet({ trechos = [], marcadores = [] } = {}) {
     (function () {
       var dados = ${payloadSeguro};
       var map = L.map('map', {
-        zoomControl: true,
+        zoomControl: ${!usuarioValido},
         dragging: true,
         touchZoom: true,
         scrollWheelZoom: true,
@@ -235,7 +271,7 @@ export function gerarHtmlMapaLeaflet({ trechos = [], marcadores = [] } = {}) {
         tap: false
       }).setView([-15.793889, -47.882778], 12);
 
-      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      L.tileLayer('${tileUrl}', {
         maxZoom: 19,
         attribution: '&copy; OpenStreetMap'
       }).addTo(map);
@@ -249,6 +285,19 @@ export function gerarHtmlMapaLeaflet({ trechos = [], marcadores = [] } = {}) {
           .replace(/>/g, '&gt;');
       }
 
+      if (dados.pontoUsuario) {
+        limites.push([dados.pontoUsuario.latitude, dados.pontoUsuario.longitude]);
+        var iconeUsuario = L.divIcon({
+          className: '',
+          html: '<div class="usuario-halo"><div class="usuario-ponto"></div></div>',
+          iconSize: [28, 28],
+          iconAnchor: [14, 14]
+        });
+        L.marker([dados.pontoUsuario.latitude, dados.pontoUsuario.longitude], { icon: iconeUsuario })
+          .bindPopup('<strong>Você está aqui</strong>')
+          .addTo(map);
+      }
+
       (dados.trechos || []).forEach(function (trecho) {
         var coords = (trecho.pontos || []).map(function (p) {
           limites.push([p.latitude, p.longitude]);
@@ -258,9 +307,9 @@ export function gerarHtmlMapaLeaflet({ trechos = [], marcadores = [] } = {}) {
 
         var isCaminhada = trecho.tipo === 'CAMINHADA';
         var linha = L.polyline(coords, {
-          color: isCaminhada ? '#475569' : (trecho.cor || '#006666'),
+          color: isCaminhada ? '#64748B' : (trecho.cor || '#1D9E75'),
           weight: isCaminhada ? 4 : 5,
-          opacity: isCaminhada ? 0.85 : 0.92,
+          opacity: isCaminhada ? 0.85 : 0.94,
           dashArray: isCaminhada ? '8, 8' : null
         }).addTo(map);
 
@@ -273,7 +322,7 @@ export function gerarHtmlMapaLeaflet({ trechos = [], marcadores = [] } = {}) {
             if (idx === 0 || idx === trecho.pontos.length - 1) return;
             L.circleMarker([p.latitude, p.longitude], {
               radius: 4,
-              color: trecho.cor || '#006666',
+              color: trecho.cor || '#1D9E75',
               fillColor: '#FFFFFF',
               fillOpacity: 1,
               weight: 2
@@ -292,7 +341,7 @@ export function gerarHtmlMapaLeaflet({ trechos = [], marcadores = [] } = {}) {
 
       (dados.marcadores || []).forEach(function (m) {
         limites.push([m.latitude, m.longitude]);
-        var cfg = estiloMarcador[m.tipo] || { cor: '#006666', letra: 'P' };
+        var cfg = estiloMarcador[m.tipo] || { cor: '#1D9E75', letra: 'P' };
         var icone = L.divIcon({
           className: '',
           html: '<div class="marcador-pin" style="background:' + cfg.cor + ';">' + cfg.letra + '</div>',

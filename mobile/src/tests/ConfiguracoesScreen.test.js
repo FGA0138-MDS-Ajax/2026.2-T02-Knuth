@@ -4,6 +4,7 @@ import { render, fireEvent, waitFor, act } from '@testing-library/react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import ConfiguracoesScreen from '../screens/ConfiguracoesScreen';
+import { TemaProvider } from '../theme';
 
 jest.mock('@react-native-async-storage/async-storage', () => ({
   __esModule: true,
@@ -155,6 +156,27 @@ describe('ConfiguracoesScreen', () => {
       fireEvent.press(getByText('Área do administrador'));
 
       expect(navigation.navigate).toHaveBeenCalledWith('Admin');
+    });
+
+    it('"Meus favoritos" leva para a tela Favoritos', async () => {
+      const { getByText } = await renderTela();
+
+      fireEvent.press(getByText('Meus favoritos'));
+
+      expect(navigation.navigate).toHaveBeenCalledWith('Favoritos');
+    });
+
+    it('"Tema do aplicativo" alterna entre Escuro e Claro', async () => {
+      const tela = render(
+        <TemaProvider>
+          <ConfiguracoesScreen navigation={navigation} />
+        </TemaProvider>
+      );
+      await waitFor(() => expect(AsyncStorage.getItem).toHaveBeenCalledWith(USUARIO_KEY));
+
+      expect(tela.getByText('Escuro')).toBeTruthy();
+      fireEvent.press(tela.getByText('Tema do aplicativo'));
+      expect(tela.getByText('Claro')).toBeTruthy();
     });
   });
 

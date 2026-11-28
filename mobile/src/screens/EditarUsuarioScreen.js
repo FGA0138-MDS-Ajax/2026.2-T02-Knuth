@@ -2,8 +2,10 @@ import React, { useState } from 'react';
 import { View, Text, TextInput, TouchableOpacity, StyleSheet, ScrollView, Alert } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { atualizarUsuario, excluirUsuario } from '../services/api';
+import { useTema } from '../theme';
 
 export default function EditarUsuarioScreen({ route, navigation }) {
+  const { tema } = useTema();
   const { usuario, ehVoce } = route.params;
 
   const [nome, setNome] = useState(usuario.nome);
@@ -45,58 +47,105 @@ export default function EditarUsuarioScreen({ route, navigation }) {
           } catch (error) {
             Alert.alert('Erro', mensagemDeErro(error));
           }
-        }
-      }
+        },
+      },
     ]);
   };
 
-  return (
-    <ScrollView style={styles.container} contentContainerStyle={{ padding: 20 }}>
-      <Text style={styles.label}>Nome</Text>
-      <TextInput style={styles.input} value={nome} onChangeText={setNome} />
+  const estiloInput = [
+    styles.input,
+    {
+      backgroundColor: tema.cores.superficieInput,
+      borderColor: tema.cores.borda,
+      color: tema.cores.textoPrincipal,
+    },
+  ];
 
-      <Text style={styles.label}>E-mail</Text>
+  return (
+    <ScrollView
+      style={[styles.container, { backgroundColor: tema.cores.fundo }]}
+      contentContainerStyle={{ padding: 20 }}
+    >
+      <Text style={[styles.label, { color: tema.cores.textoSecundario }]}>Nome</Text>
+      <TextInput style={estiloInput} value={nome} onChangeText={setNome} />
+
+      <Text style={[styles.label, { color: tema.cores.textoSecundario }]}>E-mail</Text>
       <TextInput
-        style={styles.input}
+        style={estiloInput}
         value={email}
         onChangeText={setEmail}
         autoCapitalize="none"
         keyboardType="email-address"
       />
 
-      <Text style={styles.label}>Nova senha (opcional)</Text>
+      <Text style={[styles.label, { color: tema.cores.textoSecundario }]}>Nova senha (opcional)</Text>
       <TextInput
-        style={styles.input}
+        style={estiloInput}
         value={senha}
         onChangeText={setSenha}
         secureTextEntry
         placeholder="Deixe em branco para não alterar"
+        placeholderTextColor={tema.cores.textoSecundario}
       />
 
-      <Text style={styles.label}>Tipo</Text>
+      <Text style={[styles.label, { color: tema.cores.textoSecundario }]}>Tipo</Text>
       <View style={styles.tipos}>
-        {['PASSAGEIRO', 'ADMIN'].map((t) => (
-          <TouchableOpacity
-            key={t}
-            disabled={ehVoce}
-            style={[styles.tipo, tipo === t && styles.tipoAtivo, ehVoce && { opacity: 0.5 }]}
-            onPress={() => setTipo(t)}
-          >
-            <Text style={[styles.tipoTexto, tipo === t && styles.tipoTextoAtivo]}>
-              {t === 'ADMIN' ? 'Administrador' : 'Passageiro'}
-            </Text>
-          </TouchableOpacity>
-        ))}
+        {['PASSAGEIRO', 'ADMIN'].map((t) => {
+          const ativo = tipo === t;
+          return (
+            <TouchableOpacity
+              key={t}
+              disabled={ehVoce}
+              style={[
+                styles.tipo,
+                {
+                  backgroundColor: ativo ? tema.cores.primaria : tema.cores.pill,
+                  borderColor: ativo ? tema.cores.primaria : tema.cores.borda,
+                },
+                ehVoce && { opacity: 0.5 },
+              ]}
+              onPress={() => setTipo(t)}
+            >
+              <Text
+                style={[
+                  styles.tipoTexto,
+                  { color: ativo ? tema.cores.primariaTextoNoBotao : tema.cores.textoSecundario },
+                  ativo && { fontWeight: '700' },
+                ]}
+              >
+                {t === 'ADMIN' ? 'Administrador' : 'Passageiro'}
+              </Text>
+            </TouchableOpacity>
+          );
+        })}
       </View>
-      {ehVoce && <Text style={styles.aviso}>Esta é a sua conta: você não pode alterar seu tipo nem excluí-la.</Text>}
+      {ehVoce && (
+        <Text style={[styles.aviso, { color: tema.cores.textoSecundario }]}>
+          Esta é a sua conta: você não pode alterar seu tipo nem excluí-la.
+        </Text>
+      )}
 
-      <TouchableOpacity style={styles.botaoSalvar} onPress={salvar} disabled={salvando}>
-        <Text style={styles.botaoSalvarTexto}>{salvando ? 'Salvando...' : 'Salvar alterações'}</Text>
+      <TouchableOpacity
+        style={[styles.botaoSalvar, { backgroundColor: tema.cores.primaria }]}
+        onPress={salvar}
+        disabled={salvando}
+      >
+        <Text style={[styles.botaoSalvarTexto, { color: tema.cores.primariaTextoNoBotao }]}>
+          {salvando ? 'Salvando...' : 'Salvar alterações'}
+        </Text>
       </TouchableOpacity>
 
       {!ehVoce && (
-        <TouchableOpacity style={styles.botaoExcluir} onPress={confirmarExclusao}>
-          <Text style={styles.botaoExcluirTexto}>Excluir usuário</Text>
+        <TouchableOpacity
+          style={[
+            styles.botaoExcluir,
+            { backgroundColor: tema.cores.perigoFundo, borderColor: tema.cores.perigoBorda },
+          ]}
+          onPress={confirmarExclusao}
+        >
+          <Text style={[styles.botaoExcluirTexto, { color: tema.cores.perigoTexto }]}>
+            Excluir usuário
+          </Text>
         </TouchableOpacity>
       )}
     </ScrollView>
@@ -104,17 +153,15 @@ export default function EditarUsuarioScreen({ route, navigation }) {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#F5F5F5' },
-  label: { fontSize: 14, fontWeight: 'bold', color: '#333', marginBottom: 6, marginTop: 12 },
-  input: { backgroundColor: '#FFF', borderRadius: 8, borderWidth: 1, borderColor: '#DDD', padding: 12, fontSize: 16 },
-  tipos: { flexDirection: 'row' },
-  tipo: { paddingVertical: 10, paddingHorizontal: 16, borderRadius: 20, backgroundColor: '#FFF', borderWidth: 1, borderColor: '#DDD', marginRight: 8 },
-  tipoAtivo: { backgroundColor: '#006666', borderColor: '#006666' },
-  tipoTexto: { color: '#333', fontSize: 14 },
-  tipoTextoAtivo: { color: '#FFF', fontWeight: 'bold' },
-  aviso: { color: '#666', fontSize: 13, marginTop: 10 },
-  botaoSalvar: { backgroundColor: '#006666', borderRadius: 8, padding: 14, alignItems: 'center', marginTop: 24 },
-  botaoSalvarTexto: { color: '#FFF', fontSize: 16, fontWeight: 'bold' },
-  botaoExcluir: { borderRadius: 8, borderWidth: 1, borderColor: '#C62828', padding: 14, alignItems: 'center', marginTop: 12 },
-  botaoExcluirTexto: { color: '#C62828', fontSize: 16, fontWeight: 'bold' }
+  container: { flex: 1 },
+  label: { fontSize: 13, fontWeight: '700', marginBottom: 6, marginTop: 14 },
+  input: { borderRadius: 12, borderWidth: 1, padding: 13, fontSize: 15 },
+  tipos: { flexDirection: 'row', gap: 8 },
+  tipo: { paddingVertical: 9, paddingHorizontal: 16, borderRadius: 999, borderWidth: 1 },
+  tipoTexto: { fontSize: 13, fontWeight: '600' },
+  aviso: { fontSize: 13, marginTop: 10 },
+  botaoSalvar: { borderRadius: 12, padding: 15, alignItems: 'center', marginTop: 24 },
+  botaoSalvarTexto: { fontSize: 16, fontWeight: '700' },
+  botaoExcluir: { borderRadius: 12, borderWidth: 1, padding: 15, alignItems: 'center', marginTop: 12 },
+  botaoExcluirTexto: { fontSize: 16, fontWeight: '700' },
 });

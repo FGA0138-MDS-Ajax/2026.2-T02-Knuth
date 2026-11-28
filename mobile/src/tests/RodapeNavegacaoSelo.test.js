@@ -6,7 +6,7 @@ jest.mock('@expo/vector-icons', () => {
   const React = require('react');
   const { Text } = require('react-native');
   return {
-    Ionicons: ({ name }) => React.createElement(Text, null, name)
+    Ionicons: ({ name }) => React.createElement(Text, null, name),
   };
 });
 
@@ -18,7 +18,7 @@ jest.mock('../components/SeloAvisos', () => {
 describe('RodapeNavegacao com selo de avisos', () => {
   const navigation = { navigate: jest.fn() };
 
-  it('mostra o selo quando outra aba está ativa', () => {
+  it('mostra o selo na aba Alertas quando outra aba está ativa', () => {
     const { getAllByText } = render(
       <RodapeNavegacao navigation={navigation} ativa="Linhas" />
     );
@@ -26,11 +26,15 @@ describe('RodapeNavegacao com selo de avisos', () => {
     expect(getAllByText('selo de avisos')).toHaveLength(1);
   });
 
-  it('esconde o selo quando a aba Favoritos está ativa', () => {
+  it('esconde o selo quando a aba Alertas ou Favoritos está ativa', () => {
     const { queryByText } = render(
+      <RodapeNavegacao navigation={navigation} ativa="Alertas" />
+    );
+    expect(queryByText('selo de avisos')).toBeNull();
+
+    const favoritosRender = render(
       <RodapeNavegacao navigation={navigation} ativa="Favoritos" />
     );
-
-    expect(queryByText('selo de avisos')).toBeNull();
+    expect(favoritosRender.queryByText('selo de avisos')).toBeNull();
   });
 });

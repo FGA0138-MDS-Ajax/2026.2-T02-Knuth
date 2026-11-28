@@ -1,8 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { getNotificacoes, marcarNotificacaoLida } from '../services/api';
+import { useTema } from '../theme';
 
 export default function AvisosSecao() {
+  const { tema } = useTema();
   const [token, setToken] = useState(null);
   const [avisos, setAvisos] = useState([]);
 
@@ -58,9 +60,14 @@ export default function AvisosSecao() {
   return (
     <View style={styles.secao}>
       <View style={styles.titulo}>
-        <Text style={styles.tituloTexto}>Avisos</Text>
+        <Text style={[styles.tituloTexto, { color: tema.cores.textoPrincipal }]}>Avisos</Text>
         {naoLidas > 0 && (
-          <Text style={styles.contador}>
+          <Text
+            style={[
+              styles.contador,
+              { backgroundColor: tema.cores.ambarDestaque, color: '#FFFFFF' },
+            ]}
+          >
             {naoLidas === 1 ? '1 novo' : `${naoLidas} novos`}
           </Text>
         )}
@@ -69,13 +76,25 @@ export default function AvisosSecao() {
       {avisos.map((aviso) => (
         <TouchableOpacity
           key={aviso.id}
-          style={[styles.cartao, !aviso.lida && styles.cartaoNovo]}
+          style={[
+            styles.cartao,
+            { backgroundColor: tema.cores.superficie, borderColor: tema.cores.borda },
+            !aviso.lida && { borderLeftWidth: 4, borderLeftColor: tema.cores.ambarDestaque },
+          ]}
           onPress={() => marcarComoLida(aviso)}
         >
-          <Text style={[styles.cartaoTitulo, !aviso.lida && styles.cartaoTituloNovo]}>
+          <Text
+            style={[
+              styles.cartaoTitulo,
+              { color: tema.cores.textoPrincipal },
+              !aviso.lida && styles.cartaoTituloNovo,
+            ]}
+          >
             {aviso.titulo}
           </Text>
-          <Text style={styles.cartaoResumo}>{aviso.resumo}</Text>
+          <Text style={[styles.cartaoResumo, { color: tema.cores.textoSecundario }]}>
+            {aviso.resumo}
+          </Text>
         </TouchableOpacity>
       ))}
     </View>
@@ -85,11 +104,10 @@ export default function AvisosSecao() {
 const styles = StyleSheet.create({
   secao: { marginBottom: 20 },
   titulo: { flexDirection: 'row', alignItems: 'center', marginBottom: 8 },
-  tituloTexto: { fontSize: 18, fontWeight: 'bold', color: '#333', marginRight: 8 },
-  contador: { backgroundColor: '#D97706', color: '#FFF', fontSize: 12, fontWeight: '600', paddingHorizontal: 8, paddingVertical: 2, borderRadius: 10 },
-  cartao: { backgroundColor: '#FFF', padding: 12, borderRadius: 8, marginBottom: 8 },
-  cartaoNovo: { borderLeftWidth: 4, borderLeftColor: '#D97706' },
-  cartaoTitulo: { fontSize: 14, color: '#333' },
+  tituloTexto: { fontSize: 18, fontWeight: 'bold', marginRight: 8 },
+  contador: { fontSize: 12, fontWeight: '600', paddingHorizontal: 8, paddingVertical: 2, borderRadius: 10 },
+  cartao: { padding: 12, borderRadius: 12, borderWidth: 1, marginBottom: 8 },
+  cartaoTitulo: { fontSize: 14 },
   cartaoTituloNovo: { fontWeight: '700' },
-  cartaoResumo: { fontSize: 12, color: '#666', marginTop: 2 }
+  cartaoResumo: { fontSize: 12, marginTop: 2 }
 });
