@@ -1,23 +1,10 @@
 import React from 'react';
-import { render, fireEvent, waitFor } from '@testing-library/react-native';
-import * as Location from 'expo-location';
+import { render, fireEvent } from '@testing-library/react-native';
 import HomeEspacialScreen from '../screens/HomeEspacialScreen';
-import {
-  getNotificacoesNaoLidas,
-  getParadaProxima,
-  getProximasPartidasParada,
-} from '../services/api';
-
-jest.mock('expo-location', () => ({
-  Accuracy: { Balanced: 3 },
-  requestForegroundPermissionsAsync: jest.fn(),
-  getCurrentPositionAsync: jest.fn(),
-}));
+import { getNotificacoesNaoLidas } from '../services/api';
 
 jest.mock('../services/api', () => ({
   getNotificacoesNaoLidas: jest.fn(),
-  getParadaProxima: jest.fn(),
-  getProximasPartidasParada: jest.fn(),
 }));
 
 jest.mock('../components/FavoritosCarregador', () => () => null);
@@ -44,34 +31,11 @@ describe('HomeEspacialScreen', () => {
       obter: jest.fn(() => ({ logado: false, favoritos: [] })),
       inscrever: jest.fn(() => () => {}),
     };
-    Location.requestForegroundPermissionsAsync.mockResolvedValue({ status: 'granted' });
-    Location.getCurrentPositionAsync.mockResolvedValue({
-      coords: { latitude: -15.763, longitude: -47.871 },
-    });
-    getParadaProxima.mockResolvedValue({
-      id: 10,
-      codigo: 'P-101',
-      nome: 'Parada UnB',
-      latitude: -15.764,
-      longitude: -47.872,
-    });
-    getProximasPartidasParada.mockResolvedValue({
-      partidas: [
-        {
-          linhaId: 1,
-          linhaCodigo: '0.110',
-          linhaNome: 'Rodoviária / UnB',
-          destino: 'Rodoviária',
-          horario: '14:15',
-          minutosRestantes: 7,
-        },
-      ],
-    });
     getNotificacoesNaoLidas.mockResolvedValue({ naoLidas: 0 });
   });
 
-  it('exibe a gaveta "Para onde vamos?", atalhos e partidas próximas', async () => {
-    const { getByText, findByText, getByTestId } = render(
+  it('exibe a gaveta "Para onde vamos?", atalhos e o mapa inicial', () => {
+    const { getByText, getByTestId, queryByText } = render(
       <HomeEspacialScreen navigation={navigation} store={store} />
     );
 
@@ -79,34 +43,36 @@ describe('HomeEspacialScreen', () => {
     expect(getByText('Favoritos')).toBeTruthy();
     expect(getByText('UnB')).toBeTruthy();
     expect(getByTestId('mapa-webview')).toBeTruthy();
-
-    expect(await findByText('0.110')).toBeTruthy();
-    expect(getByText('7 min')).toBeTruthy();
+    expect(queryByText('Perto de você')).toBeNull();
   });
 
-  it('navega para BuscarTrajeto ao tocar na busca e para Configuracoes pelo perfil', async () => {
-    const { getByLabelText, findByText } = render(
+  it('navega para BuscarTrajeto ao tocar na busca e abre menu lateral de configurações pelos 3 tracinhos', async () => {
+    const { getByLabelText, getByText, findByText } = render(
       <HomeEspacialScreen navigation={navigation} store={store} />
     );
-    await findByText('0.110');
 
     fireEvent.press(getByLabelText('Buscar parada, linha ou destino'));
     expect(navigation.navigate).toHaveBeenCalledWith('BuscarTrajeto');
 
     fireEvent.press(getByLabelText('Abrir configurações e conta'));
-    expect(navigation.navigate).toHaveBeenCalledWith('Configuracoes');
+    expect(await findByText('Tema do aplicativo')).toBeTruthy();
+    expect(getByText('Meus favoritos')).toBeTruthy();
+
+    fireEvent.press(getByText('Área do administrador'));
+    expect(navigation.navigate).toHaveBeenCalledWith('Admin');
   });
 
-  it('abre Favoritos ao tocar na pílula Favoritos e Horarios ao tocar na linha', async () => {
-    const { getByText, findByText } = render(
+  it('abre Favoritos ao tocar na pílula Favoritos e BuscarTrajeto ao tocar em UnB', () => {
+    const { getByText } = render(
       <HomeEspacialScreen navigation={navigation} store={store} />
     );
-    await findByText('0.110');
 
     fireEvent.press(getByText('Favoritos'));
     expect(navigation.navigate).toHaveBeenCalledWith('Favoritos');
 
-    fireEvent.press(getByText('0.110'));
-    expect(navigation.navigate).toHaveBeenCalledWith('Horarios', { linhaId: 1 });
+    fireEvent.press(getByText('UnB'));
+    expect(navigation.navigate).toHaveBeenCalledWith('BuscarTrajeto', {
+      destino: 'Campus Universitário Darcy Ribeiro',
+    });
   });
 });
