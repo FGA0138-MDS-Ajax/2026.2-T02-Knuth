@@ -396,7 +396,7 @@ O teste de integração verifica se as rotas da API de linhas conseguem consulta
 
 3. O arquivo `infrastructure/init.sql` é executado para criar a estrutura do banco.
 
-4. São inseridos dados de teste nas tabelas de calendário, linhas, paradas, viagens e horários das paradas.
+4. São inseridos dados de teste nas tabelas de calendário, linhas, paradas, viagens e horários das paradas, incluindo duas linhas fictícias (`0.600` — Planaltina e `0.110` — UnB).
 
 5. A aplicação Express é carregada após a configuração das variáveis de ambiente, para utilizar o banco temporário.
 
@@ -404,9 +404,16 @@ O teste de integração verifica se as rotas da API de linhas conseguem consulta
 
 | Rota | Cenário / objetivo | Resultado esperado |
 |---|---|---|
-| `GET /api/v1/linhas?busca=0.600` | Busca uma linha pelo código no PostgreSQL. | Retorna HTTP `200`, uma linha e os dados esperados (`codigo: 0.600`, `nome: Planaltina`). |
-| `GET /api/v1/linhas/1/itinerario` | Consulta o itinerário da linha cadastrada no banco. | Retorna HTTP `200`, o código da linha e duas paradas no sentido `IDA`, com a primeira parada identificada como `Terminal`. |
-| `GET /api/v1/linhas/1/horarios` | Consulta o quadro de horários da linha cadastrada. | Retorna HTTP `200` e o horário `05:00` no quadro de horários do sentido `IDA` para `DIA_UTIL`. |
+| `GET /api/v1/linhas` | Lista as linhas cadastradas no PostgreSQL (RF07). | Retorna HTTP `200` e uma lista contendo `0.600` (Planaltina) e `0.110` (UnB). |
+| `GET /api/v1/linhas?busca=0.600` | Busca uma linha pelo código (RF07). | Retorna HTTP `200`, uma linha com código `0.600` e nome `Planaltina`. |
+| `GET /api/v1/linhas?busca=UnB` | Busca uma linha pelo nome (RF07). | Retorna HTTP `200`, uma linha com código `0.110` e nome `UnB`. |
+| `GET /api/v1/linhas?busca=Linha%20Fantasma` | Busca sem resultados (RF07). | Retorna HTTP `200` e lista vazia. |
+| `GET /api/v1/linhas/1/itinerario` | Consulta a sequência de paradas do itinerário (RF08). | Retorna HTTP `200`, código `0.600` e duas paradas em `IDA`, na ordem `Terminal` e `Rodoviária`. |
+| `GET /api/v1/linhas/999999/itinerario` | Consulta itinerário de linha inexistente (RF08). | Retorna HTTP `404`. |
+| `GET /api/v1/linhas/1/horarios` | Consulta o quadro de horários (RF10). | Retorna HTTP `200`, a propriedade `quadroHorarios.IDA.DIA_UTIL` e `05:00` como primeiro horário do agrupamento. |
+| `GET /api/v1/linhas/999999/horarios` | Consulta horários de linha inexistente (RF10). | Retorna HTTP `404`. |
+
+**Total:** 8 casos de teste na suíte reformulada.
 
 #### 6.1.3. Isolamento de dependências externas
 
@@ -418,7 +425,7 @@ Portanto, o banco de dados utilizado para as consultas de linhas é real, mas o 
 
 Após a execução:
 
-- A conexão auxiliar `Client`, utilizada para criar o esquema e preparar os dados, é encerrada.
+- A conexão auxiliar `Client`, utilizada para criar o esquema e preparar os dados, é encerrada em um bloco `finally`, inclusive se houver erro na execução do SQL após a conexão.
 
 - O pool de conexões PostgreSQL utilizado pela aplicação é encerrado com `pool.end()`.
 
@@ -426,7 +433,7 @@ Após a execução:
 
 #### 6.1.5. Resultado observado na execução local
 
-Em **22/11/2026**, a suíte `api/src/tests/Integração/linhas.integration.test.js` foi executada com Jest, Supertest e PostgreSQL temporário via Testcontainers. O resultado informado pelo Jest foi **PASS**, com tempo de aproximadamente **5,152 segundos**.
+Na versão anterior, em **22/11/2026**, a suíte `api/src/tests/Integração/linhas.integration.test.js` foi executada com Jest, Supertest e PostgreSQL temporário via Testcontainers. O resultado informado pelo Jest foi **PASS**, com tempo de aproximadamente **5,152 segundos**.
 
 | Caso de teste | Resultado |
 |---|---|
@@ -434,22 +441,27 @@ Em **22/11/2026**, a suíte `api/src/tests/Integração/linhas.integration.test.
 | `GET /api/v1/linhas/1/itinerario` | Aprovado |
 | `GET /api/v1/linhas/1/horarios` | Aprovado |
 
-**Total desta suíte:** 1 suíte aprovada e 3 casos de teste aprovados. A mensagem informativa do `dotenv` exibida no console não altera o resultado `PASS`. Este resultado comprova a execução **local**, não uma aprovação já verificada no GitHub Actions.
+**Resultado histórico:** 1 suíte aprovada e 3 casos de teste aprovados na versão anterior. A mensagem informativa do `dotenv` exibida no console não altera o resultado `PASS`. Este resultado comprova a execução **local** daquela versão, não uma aprovação no GitHub Actions.
 
-### 6.2. Integração de componentes do Mobile — `LinhasScreen` (RF07)
+Na tentativa de execução da versão reformulada, o Jest registrou `FAIL` (5,391 segundos) para os 8 casos, devido à falha de inicialização do container no `beforeAll()`: `Could not find a working container runtime strategy`. Nenhuma requisição HTTP dos casos foi executada. A validação funcional dos 8 casos permanece pendente de nova execução com o Docker acessível.
+
+### 6.2. Integração de componentes do Mobile — `LinhasScreen` (RF07, RF10 — parcial)
 
 O teste de integração do Mobile, apresentado no arquivo `linhas.integration.test.js`, exercita conjuntamente a tela React Native `LinhasScreen`, seus estados de carregamento, entrada de busca, renderização da lista e navegação. A função `getLinhas` do serviço de API é **simulada com Jest**, assim como as funções de buscas recentes; os ícones do Expo também são simulados.
 
-**Tecnologias utilizadas:** Jest, React Native Testing Library (`render`, `screen`, `fireEvent`, `waitFor`) e mocks de dependências externas.
+**Tecnologias utilizadas:** Jest, React Native Testing Library (`render`, `screen`, `fireEvent`, `waitFor`, `screen.findByText`) e mocks de dependências externas.
 
 | Caso | Cenário / objetivo | Resultado esperado |
 |---|---|---|
-| 1. Carregamento e listagem | Renderizar a tela e aguardar o retorno simulado de duas linhas (`0.600` e `0.110`). | Apresentar o carregamento e exibir os códigos e nomes das linhas retornadas. |
-| 2. Filtragem em tempo real | Digitar `0.110` no campo de busca. | Exibir a linha correspondente e remover `0.600` da lista visível. |
-| 3. Busca sem resultados | Digitar `Linha Fantasma` no campo de busca. | Exibir a mensagem de nenhum resultado encontrado. |
-| 4. Navegação | Pressionar o card da linha `0.600`. | Chamar a navegação para `Horarios`, com `{ linhaId: '1' }`. |
+| 1. Carregamento | Renderizar a tela e aguardar o retorno simulado (RF07). | Exibe `Carregando linhas...` e remove a mensagem após a renderização da lista. |
+| 2. Consulta e listagem | Consultar a API simulada com duas linhas (RF07). | Verifica a chamada a `getLinhas` e exibe os códigos e nomes `0.600`/`Planaltina` e `0.110`/`UnB`. |
+| 3. Filtragem por número | Digitar `0.110` no campo de busca (RF07). | Exibe `0.110` e `UnB`, removendo `0.600` da lista visível. |
+| 4. Filtragem por nome | Digitar `Planaltina` no campo de busca (RF07). | Exibe `0.600` e `Planaltina`, removendo `0.110` da lista visível. |
+| 5. Busca sem resultados | Digitar `Linha Fantasma` no campo de busca (RF07). | Exibe a mensagem de nenhum resultado encontrado e oculta ambas as linhas. |
+| 6. Limpeza da pesquisa | Filtrar por `0.110` e limpar o campo de busca (RF07). | Restaura a exibição das duas linhas. |
+| 7. Navegação | Pressionar o card da linha `0.600` (RF10 — parcial). | Solicita a navegação para `Horarios`, com `{ linhaId: '1' }`. |
 
-**Escopo e limitações:** são quatro casos escritos para a integração de componentes da interface, **não** para integração real Mobile–API–PostgreSQL. Nenhum banco de dados ou Docker é necessário nessa suíte. A execução bem-sucedida desses quatro casos **ainda não foi comprovada por um log enviado**; portanto, ficam registrados como casos implementados/propostos, com resultado pendente de confirmação.
+**Escopo e limitações:** são 7 casos escritos para a integração de componentes da interface, **não** para integração real Mobile–API–PostgreSQL. A navegação é simulada e não verifica a renderização da tela de horários. Nenhum banco de dados ou Docker é necessário nessa suíte. A aprovação dos 7 casos da versão reformulada ainda não foi demonstrada por um log de execução.
 
 Os caminhos relativos dos imports e mocks precisam corresponder à estrutura real do projeto Mobile. O diretório `Integração` e o padrão de nome `*.integration.test.js` devem coincidir com a configuração do Jest.
 
@@ -492,11 +504,21 @@ Os comandos foram separados por diretório: executar o script de integração da
 
 - **Testes de sistema da API:** há configuração documentada em `ci-sistema-api.yml`, que utiliza `npm run test:sistema` e um serviço PostgreSQL.
 
-- **Integração da API:** o resultado local está aprovado. Ainda é necessário **confirmar ou configurar** no GitHub Actions um job que execute `npm run test:integracao` em ambiente com Docker e as dependências instaladas com `npm ci`.
+- **Integração da API:** a versão anterior (3 casos) foi aprovada localmente; a versão reformulada (8 casos) teve a execução bloqueada pela falha de inicialização do container e requer nova validação. Ainda é necessário **confirmar ou configurar** no GitHub Actions um job que execute `npm run test:integracao` em ambiente com Docker e as dependências instaladas com `npm ci`.
 
-- **Integração do Mobile:** ainda é necessário executar os quatro casos localmente e adicionar ou confirmar sua execução no CI com `npm run test:integracao` no diretório `mobile`.
+- **Integração do Mobile:** ainda é necessário executar os sete casos localmente e adicionar ou confirmar sua execução no CI com `npm run test:integracao` no diretório `mobile`.
 
 **Não se deve registrar aprovação no CI de nenhuma dessas suítes de integração sem o respectivo resultado do workflow.**
+
+### 6.5. Quantitativo de casos de integração
+
+| Módulo | Suítes | Casos anteriores | Casos após reformulação | Situação da versão reformulada |
+|---|---:|---:|---:|---|
+| API | 1 | 3 | 8 | Validação bloqueada pela inicialização do container |
+| Mobile | 1 | 4 | 7 | Aprovação pendente de confirmação |
+| **Total** | **2** | **7** | **15** | **Pendente de validação completa** |
+
+A ampliação contempla novos cenários dos requisitos RF07, RF08 e RF10, sem representar cobertura integral desses requisitos ou aumento percentual de cobertura de código já medido.
 
 ---
 
@@ -861,4 +883,4 @@ Os dois módulos atendem à meta de 80% em todas as métricas. A medição é fe
 
 Os valores apresentados correspondem ao commit e à data informados. A inclusão das suítes de sistema e de integração neste plano não altera retroativamente essa medição. Para atualizar as quantidades e os percentuais de cobertura, é necessária uma nova execução com os testes incorporados à branch avaliada.
 
-Como referência de execução, houve **49 suítes e 513 testes aprovados** nos testes comuns da API, além da **suíte de integração da API com 3 casos aprovados**. São conjuntos distintos e não uma nova medição consolidada de cobertura. O Mobile tem **4 casos de integração de componentes descritos**, mas sua aprovação ainda precisa ser demonstrada por uma execução do Jest.
+Como referência histórica de execução, houve **49 suítes e 513 testes aprovados** nos testes comuns da API, além da versão anterior da **suíte de integração da API com 3 casos aprovados**. São conjuntos distintos e não uma nova medição consolidada de cobertura. A reformulação prevê **8 casos de integração da API e 7 casos de integração de componentes do Mobile**, totalizando **15 casos em 2 suítes**. A validação da versão reformulada permanece pendente, conforme a seção 6. Os percentuais históricos de cobertura foram mantidos até nova medição.
