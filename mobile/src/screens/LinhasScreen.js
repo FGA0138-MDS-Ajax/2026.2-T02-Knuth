@@ -231,10 +231,11 @@ export default function LinhasScreen({ navigation }) {
               ]}
               onPress={() => abrirLinha(item)}
             >
-              <View style={[styles.filete, { backgroundColor: corBarra }]} />
-              <Text style={[styles.codigoGrande, { color: tema.cores.textoPrincipal }]}>
-                {item.codigo}
-              </Text>
+              <View style={[styles.placaLinha, { backgroundColor: corBarra }]}>
+                <Text style={styles.placaLinhaTexto} numberOfLines={1}>
+                  {item.codigo}
+                </Text>
+              </View>
               <View style={styles.infoContainer}>
                 <Text style={[styles.nomeLinha, { color: tema.cores.textoPrincipal }]} numberOfLines={2}>
                   {item.nome}
@@ -317,18 +318,19 @@ const styles = StyleSheet.create({
     paddingHorizontal: 4,
     alignItems: 'center',
   },
-  filete: {
-    width: 5,
-    alignSelf: 'stretch',
-    minHeight: 34,
-    borderRadius: 3,
+  placaLinha: {
+    minWidth: 66,
+    paddingHorizontal: 10,
+    paddingVertical: 7,
+    borderRadius: 7,
+    alignItems: 'center',
+    justifyContent: 'center',
     marginRight: 12,
   },
-  codigoGrande: {
-    fontWeight: '700',
-    fontSize: 20,
-    marginRight: 12,
-    minWidth: 56,
+  placaLinhaTexto: {
+    color: '#FFFFFF',
+    fontWeight: '800',
+    fontSize: 15,
     fontVariant: ['tabular-nums'],
   },
   infoContainer: { flex: 1, marginRight: 6 },

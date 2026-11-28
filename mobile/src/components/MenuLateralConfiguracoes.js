@@ -10,6 +10,8 @@ import {
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { confirmarAcao, mostrarAviso } from '../utils/dialogos';
+import LogoRotasDF from './LogoRotasDF';
+import MotivoAzulejo from './MotivoAzulejo';
 import { useTema } from '../theme';
 
 function obterAsyncStorage() {
@@ -97,26 +99,31 @@ export default function MenuLateralConfiguracoes({ visivel, aoFechar, navigation
             },
           ]}
         >
-          <View style={[styles.topo, divisor]}>
-            <TouchableOpacity
-              accessibilityLabel="Fechar menu"
-              style={styles.botaoFechar}
-              onPress={aoFechar}
-            >
-              <Ionicons name="close" size={22} color={tema.cores.textoSecundario} />
-            </TouchableOpacity>
+          <View style={[styles.topo, { backgroundColor: tema.cores.shell }]}>
+            <MotivoAzulejo tamanho={44} style={styles.azulejoDecorativo} />
+
+            <View style={styles.marcaLinha}>
+              <LogoRotasDF tamanho="pequeno" variante="shell" />
+              <TouchableOpacity
+                accessibilityLabel="Fechar menu"
+                style={styles.botaoFechar}
+                onPress={aoFechar}
+              >
+                <Ionicons name="close" size={22} color={tema.cores.shellTexto} />
+              </TouchableOpacity>
+            </View>
 
             <View style={styles.perfilLinha}>
               <Ionicons
                 name={usuario ? 'person-circle' : 'person-circle-outline'}
-                size={46}
-                color={tema.cores.primariaViva}
+                size={42}
+                color={tema.cores.shellTexto}
               />
               <View style={styles.perfilTextos}>
-                <Text style={[styles.nome, { color: tema.cores.textoPrincipal }]} numberOfLines={1}>
+                <Text style={[styles.nome, { color: tema.cores.shellTexto }]} numberOfLines={1}>
                   {usuario ? usuario.nome : 'Passageiro Anônimo'}
                 </Text>
-                <Text style={[styles.email, { color: tema.cores.textoSecundario }]} numberOfLines={1}>
+                <Text style={[styles.email, { color: tema.cores.shellSubtitulo }]} numberOfLines={1}>
                   {usuario ? usuario.email : 'Você não está logado'}
                 </Text>
               </View>
@@ -124,10 +131,10 @@ export default function MenuLateralConfiguracoes({ visivel, aoFechar, navigation
 
             {!usuario && (
               <TouchableOpacity
-                style={[styles.botaoLogin, { backgroundColor: tema.cores.primaria }]}
+                style={[styles.botaoLogin, { backgroundColor: '#FFFFFF' }]}
                 onPress={() => navegarPara('Login')}
               >
-                <Text style={[styles.botaoLoginTexto, { color: tema.cores.primariaTextoNoBotao }]}>
+                <Text style={[styles.botaoLoginTexto, { color: tema.cores.shell }]}>
                   Fazer Login
                 </Text>
               </TouchableOpacity>
@@ -255,20 +262,31 @@ const styles = StyleSheet.create({
     maxWidth: 340,
     height: '100%',
     borderRightWidth: 1,
-    paddingTop: 42,
   },
   backdrop: {
     flex: 1,
     backgroundColor: 'rgba(0, 0, 0, 0.55)',
   },
   topo: {
+    position: 'relative',
+    paddingTop: 42,
     paddingHorizontal: 18,
     paddingBottom: 16,
+    overflow: 'hidden',
+  },
+  azulejoDecorativo: {
+    position: 'absolute',
+    top: 0,
+    right: 0,
+  },
+  marcaLinha: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginBottom: 14,
   },
   botaoFechar: {
-    alignSelf: 'flex-end',
     padding: 4,
-    marginBottom: 4,
   },
   perfilLinha: {
     flexDirection: 'row',
