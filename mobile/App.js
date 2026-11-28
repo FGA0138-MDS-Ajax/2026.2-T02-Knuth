@@ -44,16 +44,16 @@ function NavegadorApp() {
   return (
     <>
       <StatusBar
-        barStyle={modo === 'CLARO' ? 'dark-content' : 'light-content'}
-        backgroundColor={tema.cores.fundo}
+        barStyle="light-content"
+        backgroundColor={tema.cores.shell}
       />
       <NavigationContainer>
         <Stack.Navigator
           initialRouteName="HomeEspacial"
           screenOptions={{
-            headerStyle: { backgroundColor: tema.cores.fundo },
-            headerTintColor: tema.cores.textoPrincipal,
-            headerTitleStyle: { fontWeight: 'bold' },
+            headerStyle: { backgroundColor: tema.cores.shell },
+            headerTintColor: tema.cores.shellTexto,
+            headerTitleStyle: { fontWeight: '700' },
             headerShadowVisible: false,
             contentStyle: { backgroundColor: tema.cores.fundo },
           }}

@@ -1,19 +1,71 @@
 const COR_PADRAO = '#006666';
+const COR_STPCR = '#0D7A5F';
 const REGEX_HEX = /^#?[0-9a-fA-F]{6}$/;
 
-export function obterCorLinha(cor) {
-  if (!cor || typeof cor !== 'string') {
-    return COR_PADRAO;
+const REGRAS_BACIAS = [
+  {
+    chaves: ['PIRACICABANA', 'BACIA 01', 'BACIA - 01'],
+    rotulo: 'Piracicabana · Bacia 01',
+    cor: '#1565C0',
+  },
+  {
+    chaves: ['COOBRATAETE'],
+    rotulo: 'Coobrataete · Bacia 02',
+    cor: '#1B7A4A',
+  },
+  {
+    chaves: ['PIONEIRA', 'BACIA 02', 'BACIA - 02'],
+    rotulo: 'Pioneira · Bacia 02',
+    cor: '#1B7A4A',
+  },
+  {
+    chaves: ['URBI', 'BACIA 03', 'BACIA - 03'],
+    rotulo: 'Urbi · Bacia 03',
+    cor: '#B87503',
+  },
+  {
+    chaves: ['MARECHAL', 'BACIA 04', 'BACIA - 04'],
+    rotulo: 'Marechal · Bacia 04',
+    cor: '#C75000',
+  },
+  {
+    chaves: ['SÃO JOSÉ', 'SAO JOSE', 'BSBUS', 'BACIA 05', 'BACIA - 05'],
+    rotulo: 'São José · Bacia 05',
+    cor: '#8E244D',
+  },
+];
+
+function identificarBacia(operadora) {
+  if (!operadora || typeof operadora !== 'string') {
+    return null;
   }
-  const limpa = cor.trim();
-  if (!REGEX_HEX.test(limpa)) {
-    return COR_PADRAO;
+  const limpa = operadora.trim();
+  if (!limpa) {
+    return null;
   }
-  const comHash = limpa.startsWith('#') ? limpa.toUpperCase() : `#${limpa.toUpperCase()}`;
-  if (comHash === '#FFFFFF') {
-    return COR_PADRAO;
+  const upper = limpa.toUpperCase();
+  const encontrada = REGRAS_BACIAS.find((regra) =>
+    regra.chaves.some((chave) => upper.includes(chave))
+  );
+  if (encontrada) {
+    return encontrada;
   }
-  return comHash;
+  return { rotulo: 'Transporte Complementar (STPCR)', cor: COR_STPCR };
+}
+
+export function obterCorLinha(cor, operadora = null) {
+  if (cor && typeof cor === 'string') {
+    const limpa = cor.trim();
+    if (REGEX_HEX.test(limpa)) {
+      const comHash = limpa.startsWith('#') ? limpa.toUpperCase() : `#${limpa.toUpperCase()}`;
+      if (comHash !== '#FFFFFF') {
+        return comHash;
+      }
+    }
+  }
+
+  const bacia = identificarBacia(operadora);
+  return bacia ? bacia.cor : COR_PADRAO;
 }
 
 export function formatarTarifa(tarifa) {
@@ -39,37 +91,6 @@ export function formatarExtensao(extensaoKm) {
 }
 
 export function formatarOperadora(operadora) {
-  if (!operadora || typeof operadora !== 'string') {
-    return null;
-  }
-  const limpa = operadora.trim();
-  if (!limpa) {
-    return null;
-  }
-  const upper = limpa.toUpperCase();
-  if (upper.includes('PIRACICABANA') || upper.includes('BACIA 01') || upper.includes('BACIA - 01')) {
-    return 'Piracicabana · Bacia 01';
-  }
-  if (upper.includes('COOBRATAETE')) {
-    return 'Coobrataete · Bacia 02';
-  }
-  if (upper.includes('PIONEIRA') || upper.includes('BACIA 02') || upper.includes('BACIA - 02')) {
-    return 'Pioneira · Bacia 02';
-  }
-  if (upper.includes('URBI') || upper.includes('BACIA 03') || upper.includes('BACIA - 03')) {
-    return 'Urbi · Bacia 03';
-  }
-  if (upper.includes('MARECHAL') || upper.includes('BACIA 04') || upper.includes('BACIA - 04')) {
-    return 'Marechal · Bacia 04';
-  }
-  if (
-    upper.includes('SÃO JOSÉ') ||
-    upper.includes('SAO JOSE') ||
-    upper.includes('BSBUS') ||
-    upper.includes('BACIA 05') ||
-    upper.includes('BACIA - 05')
-  ) {
-    return 'São José · Bacia 05';
-  }
-  return 'Transporte Complementar (STPCR)';
+  const bacia = identificarBacia(operadora);
+  return bacia ? bacia.rotulo : null;
 }

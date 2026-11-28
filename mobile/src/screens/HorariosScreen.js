@@ -33,7 +33,7 @@ export default function HorariosScreen({ route, navigation }) {
   }, [linhaId]);
 
   const horariosAtuais = dados?.quadroHorarios?.[sentido]?.[tipoDia] || [];
-  const corLinha = obterCorLinha(dados?.cor);
+  const corLinha = obterCorLinha(dados?.cor, dados?.operadora);
   const tarifaTexto = formatarTarifa(dados?.tarifa);
   const extensaoTexto = formatarExtensao(dados?.extensaoKm);
   const operadoraTexto = formatarOperadora(dados?.operadora);

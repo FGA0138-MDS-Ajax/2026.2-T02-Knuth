@@ -14,6 +14,7 @@ import FavoritosSecao from '../components/FavoritosSecao';
 import MapaTrajeto from '../components/MapaTrajeto';
 import MenuLateralConfiguracoes from '../components/MenuLateralConfiguracoes';
 import RodapeNavegacao from '../components/RodapeNavegacao';
+import LogoRotasDF from '../components/LogoRotasDF';
 import { useTema } from '../theme';
 
 const COORD_PADRAO_DF = { latitude: -15.793889, longitude: -47.882778 };
@@ -90,6 +91,16 @@ export default function HomeEspacialScreen({ navigation, store = favoritosStore 
         >
           <Ionicons name="menu" size={22} color={tema.cores.textoPrincipal} />
         </TouchableOpacity>
+
+        <View
+          pointerEvents="none"
+          style={[
+            styles.pilulaMarca,
+            { backgroundColor: tema.cores.botaoMapa, borderColor: tema.cores.borda },
+          ]}
+        >
+          <LogoRotasDF tamanho="mini" />
+        </View>
 
         <View style={styles.topoBotoes}>
           <TouchableOpacity
@@ -229,6 +240,17 @@ const styles = StyleSheet.create({
     position: 'absolute',
     top: 44,
     left: 16,
+  },
+  pilulaMarca: {
+    position: 'absolute',
+    top: 44,
+    alignSelf: 'center',
+    height: 40,
+    paddingHorizontal: 14,
+    borderRadius: 20,
+    borderWidth: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   topoBotoes: {
     position: 'absolute',

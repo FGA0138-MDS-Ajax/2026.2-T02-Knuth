@@ -199,10 +199,12 @@ export function gerarHtmlMapaLeaflet({
   }).replace(/</g, '\\u003c');
   const escuro = modo !== 'CLARO';
   const tileUrl = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
-  const fundoMapa = escuro ? '#0B100E' : '#E8EFEA';
+  const fundoMapa = escuro ? '#12161E' : '#EAE4D7';
   const filtroTiles = escuro
-    ? 'invert(100%) hue-rotate(180deg) brightness(88%) contrast(92%) saturate(65%)'
-    : 'saturate(85%) brightness(102%) contrast(96%)';
+    ? 'invert(100%) hue-rotate(195deg) brightness(86%) contrast(94%) saturate(72%)'
+    : 'sepia(14%) saturate(85%) brightness(101%) contrast(96%)';
+  const corUsuario = escuro ? '#3B82F6' : '#0F4C9C';
+  const haloUsuario = escuro ? 'rgba(59, 130, 246, 0.28)' : 'rgba(15, 76, 156, 0.22)';
 
   return `<!DOCTYPE html>
 <html lang="pt-BR">
@@ -242,7 +244,7 @@ export function gerarHtmlMapaLeaflet({
       width: 28px;
       height: 28px;
       border-radius: 50%;
-      background: rgba(29, 158, 117, 0.25);
+      background: ${haloUsuario};
       display: flex;
       align-items: center;
       justify-content: center;
@@ -251,7 +253,7 @@ export function gerarHtmlMapaLeaflet({
       width: 12px;
       height: 12px;
       border-radius: 50%;
-      background: #1D9E75;
+      background: ${corUsuario};
       border: 2px solid #FFFFFF;
     }
   </style>

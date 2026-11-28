@@ -13,12 +13,13 @@ function obterAsyncStorage() {
 
 const METRICAS = {
   raios: {
-    gaveta: 28,
-    dock: 27,
-    card: 16,
+    gaveta: 24,
+    dock: 0,
+    card: 14,
     input: 12,
     chip: 999,
-    filete: 3,
+    filete: 4,
+    placa: 6,
   },
   espacos: {
     xs: 4,
@@ -29,113 +30,127 @@ const METRICAS = {
   },
 };
 
-export const TEMA_ESCURO = {
-  modo: 'ESCURO',
-  ...METRICAS,
-  cores: {
-    fundo: '#0B100E',
-    gaveta: '#131A17',
-    superficie: '#131A17',
-    superficieElevada: '#1A231F',
-    superficieInput: '#0D1311',
-    pill: '#1E2824',
-    borda: '#24312B',
-    divisor: '#1D2722',
-    dockFundo: '#151D1A',
-    dockBorda: '#283630',
-    botaoMapa: 'rgba(19, 26, 23, 0.88)',
-
-    primaria: '#168F68',
-    primariaViva: '#1D9E75',
-    primariaSuave: '#103227',
-    primariaTextoNoBotao: '#FFFFFF',
-    primariaSuaveTexto: '#34D399',
-    secundaria: '#2563EB',
-    secundariaSuave: '#0E203D',
-    secundariaTexto: '#93C5FD',
-
-    textoPrincipal: '#F1F5F3',
-    textoSecundario: '#899A93',
-    textoDesabilitado: '#475750',
-
-    noCaminhada: '#4B5867',
-    ambarDestaque: '#E59922',
-    ambarFundo: '#2A200D',
-    favoritoOuro: '#FBBF24',
-    roxoDestaque: '#A78BFA',
-    roxoFundo: '#1E1633',
-    perigo: '#EF4444',
-    perigoFundo: '#2A1215',
-    perigoBorda: '#7F1D1D',
-    perigoTexto: '#FCA5A5',
-  },
-  alertas: {
-    DESVIO: { rotulo: 'Desvio', cor: '#FBBF24', borda: '#854D0E', fundo: '#1F180B', badgeFundo: '#2A200D' },
-    SUSPENSAO: { rotulo: 'Suspensão', cor: '#FCA5A5', borda: '#991B1B', fundo: '#231113', badgeFundo: '#2A1215' },
-    PARALISACAO: { rotulo: 'Paralisação', cor: '#C4B5FD', borda: '#6D28D9', fundo: '#1B142E', badgeFundo: '#251B40' },
-    ALTERACAO_HORARIO: { rotulo: 'Alteração de Horário', cor: '#93C5FD', borda: '#1D4ED8', fundo: '#0E1B30', badgeFundo: '#152745' },
-    PADRAO: { rotulo: 'Alerta', cor: '#FBBF24', borda: '#854D0E', fundo: '#1F180B', badgeFundo: '#2A200D' },
-  },
-};
-
 export const TEMA_CLARO = {
   modo: 'CLARO',
   ...METRICAS,
   cores: {
-    fundo: '#F4F7F5',
-    gaveta: '#FFFFFF',
-    superficie: '#FFFFFF',
+    fundo: '#F3EFE6',
+    gaveta: '#FBF9F4',
+    superficie: '#FBF9F4',
     superficieElevada: '#FFFFFF',
-    superficieInput: '#EDF2EF',
-    pill: '#EDF2EF',
-    borda: '#DCE5E0',
-    divisor: '#E5ECE8',
-    dockFundo: '#FFFFFF',
-    dockBorda: '#D5E0DA',
-    botaoMapa: 'rgba(255, 255, 255, 0.92)',
+    superficieInput: '#EAE4D7',
+    pill: '#EAE4D7',
+    borda: '#DDD6C7',
+    divisor: '#E6E0D3',
+    dockFundo: '#FBF9F4',
+    dockBorda: '#DDD6C7',
+    botaoMapa: 'rgba(251, 249, 244, 0.94)',
 
-    primaria: '#118460',
-    primariaViva: '#118460',
-    primariaSuave: '#E2F5EE',
+    shell: '#0F4C9C',
+    shellProfundo: '#0B3B7A',
+    shellTexto: '#FFFFFF',
+    shellSubtitulo: '#C9DCF5',
+    azulejoA: '#2968BA',
+    azulejoB: '#1C8C73',
+
+    primaria: '#0F4C9C',
+    primariaViva: '#0F4C9C',
+    primariaSuave: '#E1ECFA',
     primariaTextoNoBotao: '#FFFFFF',
-    primariaSuaveTexto: '#0B6649',
-    secundaria: '#2563EB',
-    secundariaSuave: '#DBEAFE',
-    secundariaTexto: '#1D4ED8',
+    primariaSuaveTexto: '#0B3B7A',
+    secundaria: '#0D7A5F',
+    secundariaSuave: '#DFF2EC',
+    secundariaTexto: '#0D7A5F',
 
-    textoPrincipal: '#0F1A16',
-    textoSecundario: '#5E7169',
-    textoDesabilitado: '#9EB0A8',
+    textoPrincipal: '#141923',
+    textoSecundario: '#5B6372',
+    textoDesabilitado: '#8C93A0',
 
-    noCaminhada: '#64748B',
-    ambarDestaque: '#D97706',
-    ambarFundo: '#FEF3C7',
-    favoritoOuro: '#F59E0B',
+    noCaminhada: '#7A8291',
+    ambarDestaque: '#C97A10',
+    ambarFundo: '#FCF4E3',
+    favoritoOuro: '#D97706',
     roxoDestaque: '#6D28D9',
     roxoFundo: '#EDE9FE',
-    perigo: '#DC2626',
-    perigoFundo: '#FEE2E2',
-    perigoBorda: '#FECACA',
-    perigoTexto: '#B91C1C',
+    perigo: '#C0292B',
+    perigoFundo: '#FBE7E7',
+    perigoBorda: '#E7A3A3',
+    perigoTexto: '#9B1C1C',
   },
   alertas: {
-    DESVIO: { rotulo: 'Desvio', cor: '#B45309', borda: '#F59E0B', fundo: '#FFFBEB', badgeFundo: '#FEF3C7' },
-    SUSPENSAO: { rotulo: 'Suspensão', cor: '#B91C1C', borda: '#EF4444', fundo: '#FEF2F2', badgeFundo: '#FEE2E2' },
-    PARALISACAO: { rotulo: 'Paralisação', cor: '#6D28D9', borda: '#8B5CF6', fundo: '#F5F3FF', badgeFundo: '#EDE9FE' },
-    ALTERACAO_HORARIO: { rotulo: 'Alteração de Horário', cor: '#1D4ED8', borda: '#3B82F6', fundo: '#EFF6FF', badgeFundo: '#DBEAFE' },
-    PADRAO: { rotulo: 'Alerta', cor: '#B45309', borda: '#F59E0B', fundo: '#FFFBEB', badgeFundo: '#FEF3C7' },
+    DESVIO: { rotulo: 'Desvio', cor: '#9A5B06', borda: '#C97A10', fundo: '#FCF4E3', badgeFundo: '#F8E7C2' },
+    SUSPENSAO: { rotulo: 'Suspensão', cor: '#9B1C1C', borda: '#C0292B', fundo: '#FBE7E7', badgeFundo: '#F7CECE' },
+    PARALISACAO: { rotulo: 'Paralisação', cor: '#5B21B6', borda: '#7C3AED', fundo: '#F3EEFE', badgeFundo: '#E4D8FC' },
+    ALTERACAO_HORARIO: { rotulo: 'Alteração de Horário', cor: '#0B3B7A', borda: '#0F4C9C', fundo: '#E1ECFA', badgeFundo: '#CCE0F7' },
+    PADRAO: { rotulo: 'Alerta', cor: '#9A5B06', borda: '#C97A10', fundo: '#FCF4E3', badgeFundo: '#F8E7C2' },
+  },
+};
+
+export const TEMA_ESCURO = {
+  modo: 'ESCURO',
+  ...METRICAS,
+  cores: {
+    fundo: '#12161E',
+    gaveta: '#1A202C',
+    superficie: '#1A202C',
+    superficieElevada: '#222A3A',
+    superficieInput: '#141923',
+    pill: '#202736',
+    borda: '#2A3447',
+    divisor: '#232C3D',
+    dockFundo: '#1A202C',
+    dockBorda: '#2A3447',
+    botaoMapa: 'rgba(26, 32, 44, 0.92)',
+
+    shell: '#153B75',
+    shellProfundo: '#0F2B57',
+    shellTexto: '#F5F7FB',
+    shellSubtitulo: '#B6CBEB',
+    azulejoA: '#2557A3',
+    azulejoB: '#208F72',
+
+    primaria: '#3B82F6',
+    primariaViva: '#3B82F6',
+    primariaSuave: '#172B4D',
+    primariaTextoNoBotao: '#FFFFFF',
+    primariaSuaveTexto: '#8EB8FF',
+    secundaria: '#26B08C',
+    secundariaSuave: '#123029',
+    secundariaTexto: '#5EEAD4',
+
+    textoPrincipal: '#F2EFE9',
+    textoSecundario: '#A2ACBD',
+    textoDesabilitado: '#5A6478',
+
+    noCaminhada: '#64748B',
+    ambarDestaque: '#F2A922',
+    ambarFundo: '#312510',
+    favoritoOuro: '#F2A922',
+    roxoDestaque: '#A78BFA',
+    roxoFundo: '#1E1633',
+    perigo: '#F05252',
+    perigoFundo: '#36191D',
+    perigoBorda: '#7F1D1D',
+    perigoTexto: '#FCA5A5',
+  },
+  alertas: {
+    DESVIO: { rotulo: 'Desvio', cor: '#F2A922', borda: '#9A670E', fundo: '#261D0D', badgeFundo: '#312510' },
+    SUSPENSAO: { rotulo: 'Suspensão', cor: '#FCA5A5', borda: '#991B1B', fundo: '#2A1417', badgeFundo: '#36191D' },
+    PARALISACAO: { rotulo: 'Paralisação', cor: '#C4B5FD', borda: '#6D28D9', fundo: '#1B142E', badgeFundo: '#251B40' },
+    ALTERACAO_HORARIO: { rotulo: 'Alteração de Horário', cor: '#8EB8FF', borda: '#1D4ED8', fundo: '#101E36', badgeFundo: '#172B4D' },
+    PADRAO: { rotulo: 'Alerta', cor: '#F2A922', borda: '#9A670E', fundo: '#261D0D', badgeFundo: '#312510' },
   },
 };
 
 const TemaContext = createContext({
-  tema: TEMA_ESCURO,
-  modo: 'ESCURO',
+  tema: TEMA_CLARO,
+  modo: 'CLARO',
   alternarTema: () => {},
   definirModo: () => {},
 });
 
 export function TemaProvider({ children }) {
-  const [modo, setModo] = useState('ESCURO');
+  const [modo, setModo] = useState('CLARO');
 
   useEffect(() => {
     const storage = obterAsyncStorage();
@@ -160,7 +175,7 @@ export function TemaProvider({ children }) {
   };
 
   const alternarTema = () => {
-    definirModo(modo === 'ESCURO' ? 'CLARO' : 'ESCURO');
+    definirModo(modo === 'CLARO' ? 'ESCURO' : 'CLARO');
   };
 
   return (

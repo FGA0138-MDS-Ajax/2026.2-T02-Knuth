@@ -36,7 +36,7 @@ export default function ItinerarioScreen({ route, navigation }) {
 
   const paradas = dados?.itinerario?.[sentido] || [];
   const linhaRef = dados?.codigo || String(linhaId);
-  const corLinha = obterCorLinha(dados?.cor);
+  const corLinha = obterCorLinha(dados?.cor, dados?.operadora);
   const tarifaTexto = formatarTarifa(dados?.tarifa);
   const operadoraTexto = formatarOperadora(dados?.operadora);
   const resumoMetadados = [tarifaTexto, operadoraTexto].filter(Boolean).join(' • ');
