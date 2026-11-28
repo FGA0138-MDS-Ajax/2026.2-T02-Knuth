@@ -3,14 +3,16 @@ import { View, Text, FlatList, TouchableOpacity, StyleSheet, ActivityIndicator, 
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useFocusEffect } from '@react-navigation/native';
 import { listarUsuarios } from '../services/api';
+import { useTema } from '../theme';
 
 const FILTROS = [
   { rotulo: 'Todos', valor: undefined },
   { rotulo: 'Administradores', valor: 'ADMIN' },
-  { rotulo: 'Passageiros', valor: 'PASSAGEIRO' }
+  { rotulo: 'Passageiros', valor: 'PASSAGEIRO' },
 ];
 
 export default function GerenciarUsuariosScreen({ navigation }) {
+  const { tema } = useTema();
   const [usuarios, setUsuarios] = useState([]);
   const [filtro, setFiltro] = useState(undefined);
   const [meuId, setMeuId] = useState(null);
@@ -37,46 +39,85 @@ export default function GerenciarUsuariosScreen({ navigation }) {
     }, [filtro])
   );
 
-  const renderItem = ({ item }) => (
-    <TouchableOpacity
-      style={styles.item}
-      onPress={() => navigation.navigate('EditarUsuario', { usuario: item, ehVoce: item.id === meuId })}
-    >
-      <View style={styles.itemTexto}>
-        <Text style={styles.nome}>
-          {item.nome}
-          {item.id === meuId ? ' (você)' : ''}
-        </Text>
-        <Text style={styles.email}>{item.email}</Text>
-      </View>
-      <Text style={[styles.tipo, item.tipo === 'ADMIN' && styles.tipoAdmin]}>
-        {item.tipo === 'ADMIN' ? 'Admin' : 'Passageiro'}
-      </Text>
-    </TouchableOpacity>
-  );
+  const renderItem = ({ item }) => {
+    const isAdmin = item.tipo === 'ADMIN';
+    return (
+      <TouchableOpacity
+        style={[
+          styles.item,
+          { backgroundColor: tema.cores.superficie, borderColor: tema.cores.borda },
+        ]}
+        onPress={() => navigation.navigate('EditarUsuario', { usuario: item, ehVoce: item.id === meuId })}
+      >
+        <View style={styles.itemTexto}>
+          <Text style={[styles.nome, { color: tema.cores.textoPrincipal }]}>
+            {item.nome}
+            {item.id === meuId ? ' (você)' : ''}
+          </Text>
+          <Text style={[styles.email, { color: tema.cores.textoSecundario }]}>{item.email}</Text>
+        </View>
+        <View
+          style={[
+            styles.tipoBadge,
+            { backgroundColor: isAdmin ? tema.cores.primariaSuave : tema.cores.pill },
+          ]}
+        >
+          <Text
+            style={[
+              styles.tipo,
+              { color: isAdmin ? tema.cores.primariaSuaveTexto : tema.cores.textoSecundario },
+            ]}
+          >
+            {isAdmin ? 'Admin' : 'Passageiro'}
+          </Text>
+        </View>
+      </TouchableOpacity>
+    );
+  };
 
   return (
-    <View style={styles.container}>
+    <View style={[styles.container, { backgroundColor: tema.cores.fundo }]}>
       <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.filtrosScroll} contentContainerStyle={styles.filtros}>
-        {FILTROS.map((f) => (
-          <TouchableOpacity
-            key={f.rotulo}
-            style={[styles.filtro, filtro === f.valor && styles.filtroAtivo]}
-            onPress={() => setFiltro(f.valor)}
-          >
-            <Text style={[styles.filtroTexto, filtro === f.valor && styles.filtroTextoAtivo]}>{f.rotulo}</Text>
-          </TouchableOpacity>
-        ))}
+        {FILTROS.map((f) => {
+          const ativo = filtro === f.valor;
+          return (
+            <TouchableOpacity
+              key={f.rotulo}
+              style={[
+                styles.filtro,
+                {
+                  backgroundColor: ativo ? tema.cores.primaria : tema.cores.pill,
+                  borderColor: ativo ? tema.cores.primaria : tema.cores.borda,
+                },
+              ]}
+              onPress={() => setFiltro(f.valor)}
+            >
+              <Text
+                style={[
+                  styles.filtroTexto,
+                  { color: ativo ? tema.cores.primariaTextoNoBotao : tema.cores.textoSecundario },
+                  ativo && { fontWeight: '700' },
+                ]}
+              >
+                {f.rotulo}
+              </Text>
+            </TouchableOpacity>
+          );
+        })}
       </ScrollView>
 
       {carregando ? (
-        <ActivityIndicator size="large" color="#006666" style={{ marginTop: 40 }} />
+        <ActivityIndicator size="large" color={tema.cores.primariaViva} style={{ marginTop: 40 }} />
       ) : (
         <FlatList
           data={usuarios}
           keyExtractor={(item) => String(item.id)}
           renderItem={renderItem}
-          ListEmptyComponent={<Text style={styles.vazio}>Nenhum usuário encontrado.</Text>}
+          ListEmptyComponent={
+            <Text style={[styles.vazio, { color: tema.cores.textoSecundario }]}>
+              Nenhum usuário encontrado.
+            </Text>
+          }
           contentContainerStyle={{ padding: 16 }}
         />
       )}
@@ -85,18 +126,16 @@ export default function GerenciarUsuariosScreen({ navigation }) {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#F5F5F5' },
+  container: { flex: 1 },
   filtrosScroll: { flexGrow: 0 },
-  filtros: { flexDirection: 'row', padding: 16, paddingBottom: 0 },
-  filtro: { paddingVertical: 8, paddingHorizontal: 14, borderRadius: 20, backgroundColor: '#FFF', borderWidth: 1, borderColor: '#DDD', marginRight: 8 },
-  filtroAtivo: { backgroundColor: '#006666', borderColor: '#006666' },
-  filtroTexto: { color: '#333', fontSize: 14 },
-  filtroTextoAtivo: { color: '#FFF', fontWeight: 'bold' },
-  item: { flexDirection: 'row', alignItems: 'center', backgroundColor: '#FFF', borderRadius: 12, padding: 16, marginBottom: 12, elevation: 2 },
-  itemTexto: { flex: 1 },
-  nome: { fontSize: 16, fontWeight: 'bold', color: '#333' },
-  email: { fontSize: 14, color: '#666', marginTop: 4 },
-  tipo: { fontSize: 13, color: '#666', fontWeight: '600' },
-  tipoAdmin: { color: '#006666' },
-  vazio: { textAlign: 'center', color: '#666', marginTop: 40, fontSize: 16 }
+  filtros: { flexDirection: 'row', padding: 16, paddingBottom: 4, gap: 8 },
+  filtro: { paddingVertical: 8, paddingHorizontal: 14, borderRadius: 999, borderWidth: 1 },
+  filtroTexto: { fontSize: 13, fontWeight: '600' },
+  item: { flexDirection: 'row', alignItems: 'center', borderRadius: 16, borderWidth: 1, padding: 16, marginBottom: 10 },
+  itemTexto: { flex: 1, marginRight: 8 },
+  nome: { fontSize: 15, fontWeight: '700' },
+  email: { fontSize: 13, marginTop: 3 },
+  tipoBadge: { borderRadius: 999, paddingHorizontal: 10, paddingVertical: 4 },
+  tipo: { fontSize: 12, fontWeight: '700' },
+  vazio: { textAlign: 'center', marginTop: 40, fontSize: 15 },
 });

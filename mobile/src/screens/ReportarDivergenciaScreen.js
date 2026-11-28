@@ -11,6 +11,7 @@ import {
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { reportarDivergencia } from '../services/api';
 import { mostrarAviso } from '../utils/dialogos';
+import { useTema } from '../theme';
 
 const OPCOES_TIPO = [
   { rotulo: 'Horário', valor: 'HORARIO' },
@@ -22,6 +23,7 @@ const TAMANHO_MINIMO_DESCRICAO = 10;
 
 // RF19 - Tela para o passageiro reportar divergências de horário, parada ou itinerário
 export default function ReportarDivergenciaScreen({ route, navigation }) {
+  const { tema } = useTema();
   const params = route?.params || {};
 
   const [tipo, setTipo] = useState(params.tipo || 'HORARIO');
@@ -83,30 +85,58 @@ export default function ReportarDivergenciaScreen({ route, navigation }) {
     }
   };
 
+  const estiloInput = [
+    styles.input,
+    {
+      backgroundColor: tema.cores.superficieInput,
+      borderColor: tema.cores.borda,
+      color: tema.cores.textoPrincipal,
+    },
+  ];
+
   return (
     <ScrollView
-      style={styles.container}
+      style={[styles.container, { backgroundColor: tema.cores.fundo }]}
       contentContainerStyle={styles.conteudo}
       keyboardShouldPersistTaps="handled"
     >
-      <Text style={styles.titulo}>Reportar divergência</Text>
-      <Text style={styles.subtitulo}>
+      <Text style={[styles.titulo, { color: tema.cores.textoPrincipal }]}>
+        Reportar divergência
+      </Text>
+      <Text style={[styles.subtitulo, { color: tema.cores.textoSecundario }]}>
         Encontrou um horário, parada ou itinerário incorreto? Avise nossa equipe para atualizarmos
         os dados.
       </Text>
 
-      <Text style={styles.label}>Tipo de divergência</Text>
+      <Text style={[styles.label, { color: tema.cores.textoSecundario }]}>
+        Tipo de divergência
+      </Text>
       <View style={styles.opcoesTipo}>
         {OPCOES_TIPO.map((opcao) => {
           const selecionado = tipo === opcao.valor;
           return (
             <TouchableOpacity
               key={opcao.valor}
-              style={[styles.opcaoBotao, selecionado && styles.opcaoSelecionada]}
+              style={[
+                styles.opcaoBotao,
+                {
+                  backgroundColor: selecionado ? tema.cores.primaria : tema.cores.pill,
+                  borderColor: selecionado ? tema.cores.primaria : tema.cores.borda,
+                },
+              ]}
               onPress={() => setTipo(opcao.valor)}
               disabled={enviando}
             >
-              <Text style={[styles.opcaoTexto, selecionado && styles.opcaoTextoSelecionado]}>
+              <Text
+                style={[
+                  styles.opcaoTexto,
+                  {
+                    color: selecionado
+                      ? tema.cores.primariaTextoNoBotao
+                      : tema.cores.textoSecundario,
+                  },
+                ]}
+              >
                 {opcao.rotulo}
               </Text>
             </TouchableOpacity>
@@ -114,26 +144,38 @@ export default function ReportarDivergenciaScreen({ route, navigation }) {
         })}
       </View>
 
-      <Text style={styles.label}>Linha relacionada</Text>
+      <Text style={[styles.label, { color: tema.cores.textoSecundario }]}>Linha relacionada</Text>
       <TextInput
-        style={styles.input}
+        style={estiloInput}
         placeholder="Ex.: 0.110"
+        placeholderTextColor={tema.cores.textoSecundario}
         value={linhaId}
         onChangeText={setLinhaId}
       />
 
-      <Text style={styles.label}>Parada relacionada</Text>
+      <Text style={[styles.label, { color: tema.cores.textoSecundario }]}>Parada relacionada</Text>
       <TextInput
-        style={styles.input}
+        style={estiloInput}
         placeholder="Ex.: P-101 ou nome da parada"
+        placeholderTextColor={tema.cores.textoSecundario}
         value={paradaId}
         onChangeText={setParadaId}
       />
 
-      <Text style={styles.label}>Descrição da divergência</Text>
+      <Text style={[styles.label, { color: tema.cores.textoSecundario }]}>
+        Descrição da divergência
+      </Text>
       <TextInput
-        style={styles.inputMultilinha}
+        style={[
+          styles.inputMultilinha,
+          {
+            backgroundColor: tema.cores.superficieInput,
+            borderColor: tema.cores.borda,
+            color: tema.cores.textoPrincipal,
+          },
+        ]}
         placeholder="Descreva o problema encontrado (mínimo 10 caracteres)..."
+        placeholderTextColor={tema.cores.textoSecundario}
         value={descricao}
         onChangeText={setDescricao}
         multiline
@@ -141,11 +183,17 @@ export default function ReportarDivergenciaScreen({ route, navigation }) {
         textAlignVertical="top"
       />
 
-      <TouchableOpacity style={styles.botaoEnviar} onPress={enviar} disabled={enviando}>
+      <TouchableOpacity
+        style={[styles.botaoEnviar, { backgroundColor: tema.cores.primaria }]}
+        onPress={enviar}
+        disabled={enviando}
+      >
         {enviando ? (
-          <ActivityIndicator color="#FFF" />
+          <ActivityIndicator color={tema.cores.primariaTextoNoBotao} />
         ) : (
-          <Text style={styles.botaoEnviarTexto}>Enviar reporte</Text>
+          <Text style={[styles.botaoEnviarTexto, { color: tema.cores.primariaTextoNoBotao }]}>
+            Enviar reporte
+          </Text>
         )}
       </TouchableOpacity>
     </ScrollView>
@@ -153,48 +201,39 @@ export default function ReportarDivergenciaScreen({ route, navigation }) {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#F5F5F5' },
+  container: { flex: 1 },
   conteudo: { padding: 20 },
-  titulo: { fontSize: 22, fontWeight: 'bold', color: '#333', marginBottom: 8, textAlign: 'center' },
-  subtitulo: { fontSize: 14, color: '#666', marginBottom: 20, textAlign: 'center' },
-  label: { fontSize: 15, fontWeight: 'bold', color: '#333', marginBottom: 8 },
+  titulo: { fontSize: 22, fontWeight: '700', marginBottom: 8, textAlign: 'center' },
+  subtitulo: { fontSize: 14, marginBottom: 20, textAlign: 'center', lineHeight: 20 },
+  label: { fontSize: 13, fontWeight: '700', marginBottom: 8 },
   opcoesTipo: { flexDirection: 'row', gap: 8, marginBottom: 18 },
   opcaoBotao: {
     flex: 1,
-    backgroundColor: '#FFF',
-    paddingVertical: 12,
-    borderRadius: 8,
+    paddingVertical: 10,
+    borderRadius: 999,
     borderWidth: 1,
-    borderColor: '#DDD',
     alignItems: 'center',
   },
-  opcaoSelecionada: { backgroundColor: '#006666', borderColor: '#006666' },
-  opcaoTexto: { color: '#333', fontSize: 14, fontWeight: '600' },
-  opcaoTextoSelecionado: { color: '#FFF' },
+  opcaoTexto: { fontSize: 13, fontWeight: '700' },
   input: {
-    backgroundColor: '#FFF',
-    borderRadius: 8,
+    borderRadius: 12,
     borderWidth: 1,
-    borderColor: '#DDD',
     padding: 14,
     fontSize: 15,
     marginBottom: 16,
   },
   inputMultilinha: {
-    backgroundColor: '#FFF',
-    borderRadius: 8,
+    borderRadius: 12,
     borderWidth: 1,
-    borderColor: '#DDD',
     padding: 14,
     fontSize: 15,
     minHeight: 110,
     marginBottom: 20,
   },
   botaoEnviar: {
-    backgroundColor: '#006666',
     padding: 16,
-    borderRadius: 8,
+    borderRadius: 14,
     alignItems: 'center',
   },
-  botaoEnviarTexto: { color: '#FFF', fontSize: 16, fontWeight: 'bold' },
+  botaoEnviarTexto: { fontSize: 16, fontWeight: '700' },
 });

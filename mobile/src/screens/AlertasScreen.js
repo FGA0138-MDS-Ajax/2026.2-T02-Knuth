@@ -7,46 +7,29 @@ import {
   StyleSheet,
   ActivityIndicator,
   RefreshControl,
-  ScrollView
+  ScrollView,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { getAlertas } from '../services/api';
+import RodapeNavegacao from '../components/RodapeNavegacao';
+import { useTema } from '../theme';
 
-const TIPO_CONFIG = {
-  DESVIO: {
-    rotulo: 'Desvio',
-    cor: '#D97706',
-    fundo: '#FEF3C7',
-    icone: 'trail-sign-outline'
-  },
-  SUSPENSAO: {
-    rotulo: 'Suspensão',
-    cor: '#DC2626',
-    fundo: '#FEE2E2',
-    icone: 'alert-circle-outline'
-  },
-  PARALISACAO: {
-    rotulo: 'Paralisação',
-    cor: '#7C3AED',
-    fundo: '#EDE9FE',
-    icone: 'hand-left-outline'
-  },
-  ALTERACAO_HORARIO: {
-    rotulo: 'Alteração de Horário',
-    cor: '#2563EB',
-    fundo: '#DBEAFE',
-    icone: 'time-outline'
-  }
+const ICONE_TIPO = {
+  DESVIO: 'trail-sign-outline',
+  SUSPENSAO: 'alert-circle-outline',
+  PARALISACAO: 'hand-left-outline',
+  ALTERACAO_HORARIO: 'time-outline',
 };
 
 export default function AlertasScreen({ navigation }) {
+  const { tema } = useTema();
   const [alertas, setAlertas] = useState([]);
   const [carregando, setCarregando] = useState(true);
   const [atualizando, setAtualizando] = useState(false);
   const [erro, setErro] = useState(null);
   const [filtroTipo, setFiltroTipo] = useState('TODOS');
-  const [isAdmin, setIsAdmin] = useState(false);
+  const [, setIsAdmin] = useState(false);
 
   const carregarAlertas = useCallback(async () => {
     try {
@@ -101,24 +84,30 @@ export default function AlertasScreen({ navigation }) {
     }
   };
 
-  const alertasFiltrados = alertas.filter(item => {
+  const alertasFiltrados = alertas.filter((item) => {
     if (filtroTipo === 'TODOS') return true;
     return item.tipo === filtroTipo;
   });
 
   if (carregando) {
     return (
-      <View style={styles.containerCentered}>
-        <ActivityIndicator size="large" color="#006666" />
-        <Text style={styles.textoCarregando}>Consultando alertas vigentes...</Text>
+      <View style={[styles.containerCentered, { backgroundColor: tema.cores.fundo }]}>
+        <ActivityIndicator size="large" color={tema.cores.primariaViva} />
+        <Text style={[styles.textoCarregando, { color: tema.cores.textoSecundario }]}>
+          Consultando alertas vigentes...
+        </Text>
       </View>
     );
   }
 
   return (
-    <View style={styles.container}>
-      {/* Filtros rápidos por categoria */}
-      <View style={styles.filtrosWrapper}>
+    <View style={[styles.container, { backgroundColor: tema.cores.fundo }]}>
+      <View
+        style={[
+          styles.filtrosWrapper,
+          { backgroundColor: tema.cores.fundo, borderBottomColor: tema.cores.divisor },
+        ]}
+      >
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.filtrosContainer}>
           {[
             { id: 'TODOS', label: 'Todos' },
@@ -126,35 +115,61 @@ export default function AlertasScreen({ navigation }) {
             { id: 'SUSPENSAO', label: 'Suspensões' },
             { id: 'ALTERACAO_HORARIO', label: 'Horários' },
             { id: 'PARALISACAO', label: 'Paralisações' },
-          ].map(f => (
-            <TouchableOpacity
-              key={f.id}
-              style={[styles.filtroChip, filtroTipo === f.id && styles.filtroChipAtivo]}
-              onPress={() => setFiltroTipo(f.id)}
-            >
-              <Text style={[styles.filtroChipTexto, filtroTipo === f.id && styles.filtroChipTextoAtivo]}>
-                {f.label}
-              </Text>
-            </TouchableOpacity>
-          ))}
+          ].map((f) => {
+            const ativo = filtroTipo === f.id;
+            return (
+              <TouchableOpacity
+                key={f.id}
+                style={[
+                  styles.filtroChip,
+                  {
+                    backgroundColor: ativo ? tema.cores.primaria : tema.cores.pill,
+                    borderColor: ativo ? tema.cores.primaria : tema.cores.borda,
+                  },
+                ]}
+                onPress={() => setFiltroTipo(f.id)}
+              >
+                <Text
+                  style={[
+                    styles.filtroChipTexto,
+                    { color: ativo ? tema.cores.primariaTextoNoBotao : tema.cores.textoSecundario },
+                    ativo && styles.filtroChipTextoAtivo,
+                  ]}
+                >
+                  {f.label}
+                </Text>
+              </TouchableOpacity>
+            );
+          })}
         </ScrollView>
       </View>
 
-      {/* Lista de Alertas */}
       <FlatList
         data={alertasFiltrados}
-        keyExtractor={item => String(item.id)}
+        keyExtractor={(item) => String(item.id)}
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.listaConteudo}
         refreshControl={
-          <RefreshControl refreshing={atualizando} onRefresh={onRefresh} colors={['#006666']} />
+          <RefreshControl
+            refreshing={atualizando}
+            onRefresh={onRefresh}
+            colors={[tema.cores.primariaViva]}
+          />
         }
         ListHeaderComponent={
           erro ? (
-            <View style={styles.erroCard}>
-              <Ionicons name="warning" size={32} color="#DC2626" />
-              <Text style={styles.erroTexto}>{erro}</Text>
-              <TouchableOpacity style={styles.botaoTentarNovamente} onPress={carregarAlertas}>
+            <View
+              style={[
+                styles.erroCard,
+                { backgroundColor: tema.cores.perigoFundo, borderColor: tema.cores.perigoBorda },
+              ]}
+            >
+              <Ionicons name="warning" size={32} color={tema.cores.perigoTexto} />
+              <Text style={[styles.erroTexto, { color: tema.cores.perigoTexto }]}>{erro}</Text>
+              <TouchableOpacity
+                style={[styles.botaoTentarNovamente, { backgroundColor: tema.cores.perigo }]}
+                onPress={carregarAlertas}
+              >
                 <Text style={styles.botaoTentarNovamenteTexto}>Tentar novamente</Text>
               </TouchableOpacity>
             </View>
@@ -162,60 +177,90 @@ export default function AlertasScreen({ navigation }) {
         }
         ListEmptyComponent={
           !erro && (
-            <View style={styles.emptyContainer}>
-              <View style={styles.emptyIconCircle}>
-                <Ionicons name="checkmark-circle-outline" size={64} color="#059669" />
+            <View
+              style={[
+                styles.emptyContainer,
+                { backgroundColor: tema.cores.superficie, borderColor: tema.cores.borda },
+              ]}
+            >
+              <View style={[styles.emptyIconCircle, { backgroundColor: tema.cores.primariaSuave }]}>
+                <Ionicons name="checkmark-circle-outline" size={56} color={tema.cores.primariaSuaveTexto} />
               </View>
-              <Text style={styles.emptyTitulo}>Operação Normal</Text>
-              <Text style={styles.emptyDescricao}>
+              <Text style={[styles.emptyTitulo, { color: tema.cores.textoPrincipal }]}>
+                Operação Normal
+              </Text>
+              <Text style={[styles.emptyDescricao, { color: tema.cores.textoSecundario }]}>
                 Não há nenhum alerta ou imprevisto vigente no momento. Todas as linhas e paradas estão operando normalmente.
               </Text>
-              <TouchableOpacity style={styles.botaoRecarregar} onPress={onRefresh}>
-                <Ionicons name="refresh-outline" size={18} color="#006666" style={{ marginRight: 6 }} />
-                <Text style={styles.botaoRecarregarTexto}>Atualizar agora</Text>
+              <TouchableOpacity
+                style={[styles.botaoRecarregar, { backgroundColor: tema.cores.primariaSuave }]}
+                onPress={onRefresh}
+              >
+                <Ionicons
+                  name="refresh-outline"
+                  size={18}
+                  color={tema.cores.primariaSuaveTexto}
+                  style={{ marginRight: 6 }}
+                />
+                <Text style={[styles.botaoRecarregarTexto, { color: tema.cores.primariaSuaveTexto }]}>
+                  Atualizar agora
+                </Text>
               </TouchableOpacity>
             </View>
           )
         }
         renderItem={({ item }) => {
-          const config = TIPO_CONFIG[item.tipo] || {
-            rotulo: item.tipo,
-            cor: '#475569',
-            fundo: '#F1F5F9',
-            icone: 'information-circle-outline'
-          };
+          const configTema = tema.alertas[item.tipo];
+          const config = configTema
+            ? { ...configTema, icone: ICONE_TIPO[item.tipo] || 'information-circle-outline' }
+            : {
+                rotulo: item.tipo,
+                cor: tema.cores.textoSecundario,
+                badgeFundo: tema.cores.pill,
+                borda: tema.cores.borda,
+                icone: 'information-circle-outline',
+              };
 
           return (
-            <View style={styles.card}>
-              {/* Cabeçalho do Card */}
+            <View
+              style={[
+                styles.card,
+                { backgroundColor: tema.cores.superficie, borderColor: tema.cores.borda },
+              ]}
+            >
               <View style={styles.cardHeader}>
-                <View style={[styles.badgeTipo, { backgroundColor: config.fundo }]}>
-                  <Ionicons name={config.icone} size={16} color={config.cor} style={{ marginRight: 6 }} />
+                <View style={[styles.badgeTipo, { backgroundColor: config.badgeFundo }]}>
+                  <Ionicons name={config.icone} size={15} color={config.cor} style={{ marginRight: 6 }} />
                   <Text style={[styles.badgeTipoTexto, { color: config.cor }]}>
                     {config.rotulo.toUpperCase()}
                   </Text>
                 </View>
               </View>
 
-              {/* Título (quando informado) e Descrição */}
-              {item.titulo ? <Text style={styles.tituloAlerta}>{item.titulo}</Text> : null}
-              <Text style={styles.descricao}>{item.descricao}</Text>
+              {item.titulo ? (
+                <Text style={[styles.tituloAlerta, { color: tema.cores.textoPrincipal }]}>
+                  {item.titulo}
+                </Text>
+              ) : null}
+              <Text style={[styles.descricao, { color: tema.cores.textoPrincipal }]}>
+                {item.descricao}
+              </Text>
 
-              {/* Período de Vigência */}
-              <View style={styles.vigenciaContainer}>
-                <Ionicons name="calendar-outline" size={16} color="#666" style={{ marginRight: 6 }} />
-                <Text style={styles.vigenciaTexto}>
+              <View style={[styles.vigenciaContainer, { backgroundColor: tema.cores.superficieInput }]}>
+                <Ionicons name="calendar-outline" size={15} color={tema.cores.textoSecundario} style={{ marginRight: 6 }} />
+                <Text style={[styles.vigenciaTexto, { color: tema.cores.textoSecundario }]}>
                   Vigência: {formatarData(item.data_inicio)} até {formatarData(item.data_fim)}
                 </Text>
               </View>
 
-              {/* Linhas Afetadas */}
               {Array.isArray(item.linhas_afetadas) && item.linhas_afetadas.length > 0 && (
                 <View style={styles.itensAfetadosSecao}>
-                  <Text style={styles.itensAfetadosTitulo}>Linhas afetadas:</Text>
+                  <Text style={[styles.itensAfetadosTitulo, { color: tema.cores.textoSecundario }]}>
+                    Linhas afetadas:
+                  </Text>
                   <View style={styles.chipsContainer}>
                     {item.linhas_afetadas.map((l, idx) => (
-                      <View key={idx} style={styles.chipLinha}>
+                      <View key={idx} style={[styles.chipLinha, { backgroundColor: tema.cores.primaria }]}>
                         <Ionicons name="bus-outline" size={13} color="#FFF" style={{ marginRight: 4 }} />
                         <Text style={styles.chipLinhaTexto}>{l.codigo || l.nome}</Text>
                       </View>
@@ -224,15 +269,32 @@ export default function AlertasScreen({ navigation }) {
                 </View>
               )}
 
-              {/* Paradas Afetadas */}
               {Array.isArray(item.paradas_afetadas) && item.paradas_afetadas.length > 0 && (
                 <View style={styles.itensAfetadosSecao}>
-                  <Text style={styles.itensAfetadosTitulo}>Paradas afetadas:</Text>
+                  <Text style={[styles.itensAfetadosTitulo, { color: tema.cores.textoSecundario }]}>
+                    Paradas afetadas:
+                  </Text>
                   <View style={styles.chipsContainer}>
                     {item.paradas_afetadas.map((p, idx) => (
-                      <View key={idx} style={styles.chipParada}>
-                        <Ionicons name="location-outline" size={13} color="#006666" style={{ marginRight: 4 }} />
-                        <Text style={styles.chipParadaTexto}>{p.nome || p.codigo}</Text>
+                      <View
+                        key={idx}
+                        style={[
+                          styles.chipParada,
+                          {
+                            backgroundColor: tema.cores.primariaSuave,
+                            borderColor: tema.cores.primaria,
+                          },
+                        ]}
+                      >
+                        <Ionicons
+                          name="location-outline"
+                          size={13}
+                          color={tema.cores.primariaSuaveTexto}
+                          style={{ marginRight: 4 }}
+                        />
+                        <Text style={[styles.chipParadaTexto, { color: tema.cores.primariaSuaveTexto }]}>
+                          {p.nome || p.codigo}
+                        </Text>
                       </View>
                     ))}
                   </View>
@@ -242,225 +304,45 @@ export default function AlertasScreen({ navigation }) {
           );
         }}
       />
+
+      <RodapeNavegacao navigation={navigation} ativa="Alertas" />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#F5F5F5'
-  },
-  containerCentered: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    padding: 24,
-    backgroundColor: '#F5F5F5'
-  },
-  textoCarregando: {
-    marginTop: 12,
-    fontSize: 15,
-    color: '#666'
-  },
-  filtrosWrapper: {
-    backgroundColor: '#FFF',
-    borderBottomWidth: 1,
-    borderBottomColor: '#E5E7EB',
-    paddingVertical: 10
-  },
-  filtrosContainer: {
-    paddingHorizontal: 16,
-    gap: 8
-  },
-  filtroChip: {
-    paddingVertical: 6,
-    paddingHorizontal: 14,
-    borderRadius: 20,
-    backgroundColor: '#F3F4F6',
-    borderWidth: 1,
-    borderColor: '#E5E7EB'
-  },
-  filtroChipAtivo: {
-    backgroundColor: '#006666',
-    borderColor: '#006666'
-  },
-  filtroChipTexto: {
-    fontSize: 13,
-    color: '#4B5563',
-    fontWeight: '500'
-  },
-  filtroChipTextoAtivo: {
-    color: '#FFF',
-    fontWeight: 'bold'
-  },
-  listaConteudo: {
-    padding: 16,
-    paddingBottom: 32
-  },
-  card: {
-    backgroundColor: '#FFF',
-    borderRadius: 12,
-    padding: 16,
-    marginBottom: 14,
-    elevation: 2,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.1,
-    shadowRadius: 3
-  },
-  cardHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginBottom: 10
-  },
-  badgeTipo: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingVertical: 4,
-    paddingHorizontal: 10,
-    borderRadius: 8
-  },
-  badgeTipoTexto: {
-    fontSize: 12,
-    fontWeight: 'bold'
-  },
-  tituloAlerta: {
-    fontSize: 16,
-    fontWeight: 'bold',
-    color: '#111827',
-    marginBottom: 6
-  },
-  descricao: {
-    fontSize: 15,
-    color: '#1F2937',
-    lineHeight: 22,
-    marginBottom: 12
-  },
-  vigenciaContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: '#F9FAFB',
-    paddingVertical: 8,
-    paddingHorizontal: 10,
-    borderRadius: 8,
-    marginBottom: 12
-  },
-  vigenciaTexto: {
-    fontSize: 12,
-    color: '#4B5563'
-  },
-  itensAfetadosSecao: {
-    marginTop: 6
-  },
-  itensAfetadosTitulo: {
-    fontSize: 12,
-    fontWeight: '600',
-    color: '#6B7280',
-    marginBottom: 6
-  },
-  chipsContainer: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: 6
-  },
-  chipLinha: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: '#006666',
-    paddingVertical: 4,
-    paddingHorizontal: 8,
-    borderRadius: 6
-  },
-  chipLinhaTexto: {
-    color: '#FFF',
-    fontSize: 12,
-    fontWeight: 'bold'
-  },
-  chipParada: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: '#E6F0F0',
-    paddingVertical: 4,
-    paddingHorizontal: 8,
-    borderRadius: 6,
-    borderWidth: 1,
-    borderColor: '#B2D8D8'
-  },
-  chipParadaTexto: {
-    color: '#006666',
-    fontSize: 12,
-    fontWeight: '500'
-  },
-  emptyContainer: {
-    alignItems: 'center',
-    paddingVertical: 48,
-    paddingHorizontal: 24,
-    backgroundColor: '#FFF',
-    borderRadius: 16,
-    marginTop: 20,
-    elevation: 1
-  },
-  emptyIconCircle: {
-    width: 96,
-    height: 96,
-    borderRadius: 48,
-    backgroundColor: '#ECFDF5',
-    justifyContent: 'center',
-    alignItems: 'center',
-    marginBottom: 16
-  },
-  emptyTitulo: {
-    fontSize: 20,
-    fontWeight: 'bold',
-    color: '#065F46',
-    marginBottom: 8
-  },
-  emptyDescricao: {
-    fontSize: 14,
-    color: '#6B7280',
-    textAlign: 'center',
-    lineHeight: 20,
-    marginBottom: 20
-  },
-  botaoRecarregar: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingVertical: 10,
-    paddingHorizontal: 16,
-    borderRadius: 20,
-    backgroundColor: '#E6F0F0'
-  },
-  botaoRecarregarTexto: {
-    color: '#006666',
-    fontSize: 14,
-    fontWeight: '600'
-  },
-  erroCard: {
-    backgroundColor: '#FEF2F2',
-    borderWidth: 1,
-    borderColor: '#FCA5A5',
-    borderRadius: 12,
-    padding: 16,
-    alignItems: 'center',
-    marginBottom: 16
-  },
-  erroTexto: {
-    color: '#991B1B',
-    fontSize: 14,
-    textAlign: 'center',
-    marginVertical: 10
-  },
-  botaoTentarNovamente: {
-    backgroundColor: '#DC2626',
-    paddingVertical: 8,
-    paddingHorizontal: 16,
-    borderRadius: 8
-  },
-  botaoTentarNovamenteTexto: {
-    color: '#FFF',
-    fontSize: 14,
-    fontWeight: 'bold'
-  }
+  container: { flex: 1 },
+  containerCentered: { flex: 1, justifyContent: 'center', alignItems: 'center', padding: 24 },
+  textoCarregando: { marginTop: 12, fontSize: 15 },
+  filtrosWrapper: { borderBottomWidth: 1, paddingVertical: 10 },
+  filtrosContainer: { paddingHorizontal: 16, gap: 8 },
+  filtroChip: { paddingVertical: 7, paddingHorizontal: 14, borderRadius: 999, borderWidth: 1 },
+  filtroChipTexto: { fontSize: 13, fontWeight: '600' },
+  filtroChipTextoAtivo: { fontWeight: '700' },
+  listaConteudo: { padding: 16, paddingBottom: 16 },
+  card: { borderRadius: 16, borderWidth: 1, padding: 16, marginBottom: 12 },
+  cardHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 },
+  badgeTipo: { flexDirection: 'row', alignItems: 'center', paddingVertical: 4, paddingHorizontal: 10, borderRadius: 999 },
+  badgeTipoTexto: { fontSize: 11, fontWeight: '700' },
+  tituloAlerta: { fontSize: 16, fontWeight: '700', marginBottom: 6 },
+  descricao: { fontSize: 14, lineHeight: 21, marginBottom: 12 },
+  vigenciaContainer: { flexDirection: 'row', alignItems: 'center', paddingVertical: 8, paddingHorizontal: 10, borderRadius: 10, marginBottom: 10 },
+  vigenciaTexto: { fontSize: 12, flex: 1 },
+  itensAfetadosSecao: { marginTop: 6 },
+  itensAfetadosTitulo: { fontSize: 12, fontWeight: '600', marginBottom: 6 },
+  chipsContainer: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
+  chipLinha: { flexDirection: 'row', alignItems: 'center', paddingVertical: 4, paddingHorizontal: 8, borderRadius: 8 },
+  chipLinhaTexto: { color: '#FFF', fontSize: 12, fontWeight: '700' },
+  chipParada: { flexDirection: 'row', alignItems: 'center', paddingVertical: 4, paddingHorizontal: 8, borderRadius: 8, borderWidth: 1 },
+  chipParadaTexto: { fontSize: 12, fontWeight: '600' },
+  emptyContainer: { alignItems: 'center', paddingVertical: 40, paddingHorizontal: 24, borderRadius: 16, borderWidth: 1, marginTop: 12 },
+  emptyIconCircle: { width: 88, height: 88, borderRadius: 44, justifyContent: 'center', alignItems: 'center', marginBottom: 14 },
+  emptyTitulo: { fontSize: 19, fontWeight: '700', marginBottom: 8 },
+  emptyDescricao: { fontSize: 14, textAlign: 'center', lineHeight: 20, marginBottom: 18 },
+  botaoRecarregar: { flexDirection: 'row', alignItems: 'center', paddingVertical: 10, paddingHorizontal: 16, borderRadius: 999 },
+  botaoRecarregarTexto: { fontSize: 14, fontWeight: '600' },
+  erroCard: { borderWidth: 1, borderRadius: 14, padding: 16, alignItems: 'center', marginBottom: 16 },
+  erroTexto: { fontSize: 14, textAlign: 'center', marginVertical: 10 },
+  botaoTentarNovamente: { paddingVertical: 8, paddingHorizontal: 16, borderRadius: 10 },
+  botaoTentarNovamenteTexto: { color: '#FFF', fontSize: 14, fontWeight: '700' },
 });

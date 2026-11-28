@@ -1,10 +1,12 @@
 import React, { useState, useCallback } from 'react';
-import { View, Text, TouchableOpacity, StyleSheet, Alert, Platform } from 'react-native';
+import { View, Text, TouchableOpacity, ScrollView, StyleSheet, Alert, Platform } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Ionicons } from '@expo/vector-icons';
 import { useFocusEffect } from '@react-navigation/native';
+import { useTema } from '../theme';
 
 export default function ConfiguracoesScreen({ navigation }) {
+  const { tema, modo, alternarTema } = useTema();
   const [usuario, setUsuario] = useState(null);
 
   useFocusEffect(
@@ -25,9 +27,9 @@ export default function ConfiguracoesScreen({ navigation }) {
     try {
       await AsyncStorage.removeItem('@rotasdf_buscas_recentes');
       if (Platform.OS === 'web') {
-        window.alert("Histórico de buscas limpo!");
+        window.alert('Histórico de buscas limpo!');
       } else {
-        Alert.alert("Sucesso", "Histórico de buscas limpo!");
+        Alert.alert('Sucesso', 'Histórico de buscas limpo!');
       }
     } catch (error) {
       console.error(error);
@@ -43,81 +45,176 @@ export default function ConfiguracoesScreen({ navigation }) {
 
   const sair = async () => {
     if (Platform.OS === 'web') {
-      const confirmou = window.confirm("Deseja realmente sair da conta?");
+      const confirmou = window.confirm('Deseja realmente sair da conta?');
       if (confirmou) {
         await executarLogout();
       }
     } else {
-      Alert.alert("Sair", "Deseja realmente sair da conta?", [
-        { text: "Cancelar", style: "cancel" },
-        { text: "Sair", style: "destructive", onPress: executarLogout }
+      Alert.alert('Sair', 'Deseja realmente sair da conta?', [
+        { text: 'Cancelar', style: 'cancel' },
+        { text: 'Sair', style: 'destructive', onPress: executarLogout },
       ]);
     }
   };
 
+  const corDivisor = { borderBottomWidth: 1, borderBottomColor: tema.cores.divisor };
+
   return (
-    <View style={styles.container}>
-      <View style={styles.perfilCard}>
-        <Ionicons name={usuario ? "person-circle" : "person-circle-outline"} size={80} color="#006666" />
-        <Text style={styles.nome}>{usuario ? usuario.nome : 'Passageiro Anônimo'}</Text>
-        <Text style={styles.email}>{usuario ? usuario.email : 'Você não está logado'}</Text>
+    <ScrollView
+      style={[styles.container, { backgroundColor: tema.cores.fundo }]}
+      contentContainerStyle={styles.conteudo}
+    >
+      <View
+        style={[
+          styles.perfilCard,
+          { backgroundColor: tema.cores.superficie, borderColor: tema.cores.borda },
+        ]}
+      >
+        <Ionicons
+          name={usuario ? 'person-circle' : 'person-circle-outline'}
+          size={72}
+          color={tema.cores.primariaViva}
+        />
+        <Text style={[styles.nome, { color: tema.cores.textoPrincipal }]}>
+          {usuario ? usuario.nome : 'Passageiro Anônimo'}
+        </Text>
+        <Text style={[styles.email, { color: tema.cores.textoSecundario }]}>
+          {usuario ? usuario.email : 'Você não está logado'}
+        </Text>
 
         {!usuario && (
-          <TouchableOpacity 
-            style={styles.botaoLogin} 
+          <TouchableOpacity
+            style={[styles.botaoLogin, { backgroundColor: tema.cores.primaria }]}
             onPress={() => navigation.navigate('Login')}
           >
-            <Text style={styles.botaoLoginTexto}>Fazer Login</Text>
+            <Text style={[styles.botaoLoginTexto, { color: tema.cores.primariaTextoNoBotao }]}>
+              Fazer Login
+            </Text>
           </TouchableOpacity>
         )}
       </View>
 
-      <View style={styles.opcoesContainer}>
-        <TouchableOpacity style={styles.opcaoItem} onPress={() => navigation.navigate('Alertas')}>
-          <Ionicons name="warning-outline" size={24} color="#666" />
-          <Text style={styles.opcaoTexto}>Alertas de serviço</Text>
+      <View
+        style={[
+          styles.opcoesContainer,
+          { backgroundColor: tema.cores.superficie, borderColor: tema.cores.borda },
+        ]}
+      >
+        <TouchableOpacity style={[styles.opcaoItem, corDivisor]} onPress={alternarTema}>
+          <Ionicons
+            name={modo === 'CLARO' ? 'sunny-outline' : 'moon-outline'}
+            size={22}
+            color={tema.cores.primariaViva}
+          />
+          <Text style={[styles.opcaoTexto, { color: tema.cores.textoPrincipal }]}>
+            Tema do aplicativo
+          </Text>
+          <View style={[styles.temaBadge, { backgroundColor: tema.cores.pill, borderColor: tema.cores.borda }]}>
+            <Text style={[styles.temaBadgeTexto, { color: tema.cores.primariaSuaveTexto }]}>
+              {modo === 'CLARO' ? 'Claro' : 'Escuro'}
+            </Text>
+          </View>
         </TouchableOpacity>
 
-        <TouchableOpacity style={styles.opcaoItem} onPress={() => navigation.navigate('ReportarDivergencia')}>
-          <Ionicons name="flag-outline" size={24} color="#666" />
-          <Text style={styles.opcaoTexto}>Reportar divergência</Text>
+        <TouchableOpacity
+          style={[styles.opcaoItem, corDivisor]}
+          onPress={() => navigation.navigate('Favoritos')}
+        >
+          <Ionicons name="star-outline" size={22} color={tema.cores.favoritoOuro} />
+          <Text style={[styles.opcaoTexto, { color: tema.cores.textoPrincipal }]}>
+            Meus favoritos
+          </Text>
         </TouchableOpacity>
 
-        <TouchableOpacity style={styles.opcaoItem} onPress={limparHistorico}>
-          <Ionicons name="trash-outline" size={24} color="#666" />
-          <Text style={styles.opcaoTexto}>Limpar histórico de buscas</Text>
+        <TouchableOpacity
+          style={[styles.opcaoItem, corDivisor]}
+          onPress={() => navigation.navigate('Alertas')}
+        >
+          <Ionicons name="warning-outline" size={22} color={tema.cores.textoSecundario} />
+          <Text style={[styles.opcaoTexto, { color: tema.cores.textoPrincipal }]}>
+            Alertas de serviço
+          </Text>
         </TouchableOpacity>
-        <TouchableOpacity style={styles.opcaoItem} onPress={() => navigation.navigate('Admin')}>
-            <Ionicons name="shield-checkmark-outline" size={24} color="#666" />
-            <Text style={styles.opcaoTexto}>Área do administrador</Text>
-          </TouchableOpacity>
+
+        <TouchableOpacity
+          style={[styles.opcaoItem, corDivisor]}
+          onPress={() => navigation.navigate('ReportarDivergencia')}
+        >
+          <Ionicons name="flag-outline" size={22} color={tema.cores.textoSecundario} />
+          <Text style={[styles.opcaoTexto, { color: tema.cores.textoPrincipal }]}>
+            Reportar divergência
+          </Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity style={[styles.opcaoItem, corDivisor]} onPress={limparHistorico}>
+          <Ionicons name="trash-outline" size={22} color={tema.cores.textoSecundario} />
+          <Text style={[styles.opcaoTexto, { color: tema.cores.textoPrincipal }]}>
+            Limpar histórico de buscas
+          </Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity
+          style={[styles.opcaoItem, usuario && corDivisor]}
+          onPress={() => navigation.navigate('Admin')}
+        >
+          <Ionicons name="shield-checkmark-outline" size={22} color={tema.cores.textoSecundario} />
+          <Text style={[styles.opcaoTexto, { color: tema.cores.textoPrincipal }]}>
+            Área do administrador
+          </Text>
+        </TouchableOpacity>
 
         {usuario && usuario.tipo !== 'ADMIN' && (
-          <TouchableOpacity style={styles.opcaoItem} onPress={() => navigation.navigate('ExcluirConta')}>
-            <Ionicons name="person-remove-outline" size={24} color="#666" />
-            <Text style={styles.opcaoTexto}>Excluir minha conta</Text>
+          <TouchableOpacity
+            style={[styles.opcaoItem, corDivisor]}
+            onPress={() => navigation.navigate('ExcluirConta')}
+          >
+            <Ionicons name="person-remove-outline" size={22} color={tema.cores.textoSecundario} />
+            <Text style={[styles.opcaoTexto, { color: tema.cores.textoPrincipal }]}>
+              Excluir minha conta
+            </Text>
           </TouchableOpacity>
         )}
 
         {usuario && (
           <TouchableOpacity style={styles.opcaoItem} onPress={sair}>
-            <Ionicons name="log-out-outline" size={24} color="#D32F2F" />
-            <Text style={[styles.opcaoTexto, { color: '#D32F2F' }]}>Sair da conta</Text>
+            <Ionicons name="log-out-outline" size={22} color={tema.cores.perigoTexto} />
+            <Text style={[styles.opcaoTexto, { color: tema.cores.perigoTexto }]}>
+              Sair da conta
+            </Text>
           </TouchableOpacity>
         )}
       </View>
-    </View>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#F5F5F5', padding: 20 },
-  perfilCard: { backgroundColor: '#FFF', borderRadius: 12, padding: 24, alignItems: 'center', marginBottom: 24, elevation: 2 },
-  nome: { fontSize: 20, fontWeight: 'bold', color: '#333', marginTop: 12 },
-  email: { fontSize: 14, color: '#666', marginTop: 4, marginBottom: 16 },
-  botaoLogin: { backgroundColor: '#006666', paddingVertical: 10, paddingHorizontal: 24, borderRadius: 20 },
-  botaoLoginTexto: { color: '#FFF', fontWeight: 'bold', fontSize: 16 },
-  opcoesContainer: { backgroundColor: '#FFF', borderRadius: 12, paddingHorizontal: 16, elevation: 2 },
-  opcaoItem: { flexDirection: 'row', alignItems: 'center', paddingVertical: 16, borderBottomWidth: 1, borderBottomColor: '#EEE' },
-  opcaoTexto: { fontSize: 16, color: '#333', marginLeft: 16, fontWeight: '500' }
+  container: { flex: 1 },
+  conteudo: { padding: 18 },
+  perfilCard: {
+    borderRadius: 16,
+    borderWidth: 1,
+    padding: 22,
+    alignItems: 'center',
+    marginBottom: 18,
+  },
+  nome: { fontSize: 20, fontWeight: '700', marginTop: 10 },
+  email: { fontSize: 13, marginTop: 4, marginBottom: 14 },
+  botaoLogin: { paddingVertical: 10, paddingHorizontal: 24, borderRadius: 999 },
+  botaoLoginTexto: { fontWeight: '700', fontSize: 15 },
+  opcoesContainer: {
+    borderRadius: 16,
+    borderWidth: 1,
+    paddingHorizontal: 16,
+    overflow: 'hidden',
+  },
+  opcaoItem: { flexDirection: 'row', alignItems: 'center', paddingVertical: 15 },
+  opcaoTexto: { flex: 1, fontSize: 15, marginLeft: 14, fontWeight: '500' },
+  temaBadge: {
+    borderRadius: 999,
+    borderWidth: 1,
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+  },
+  temaBadgeTexto: { fontSize: 12, fontWeight: '700' },
 });

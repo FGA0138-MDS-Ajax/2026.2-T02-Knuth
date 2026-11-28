@@ -3,10 +3,12 @@ import { Text, TextInput, TouchableOpacity, StyleSheet, ScrollView } from 'react
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { criarLinha, editarLinha } from '../services/api';
 import { mostrarAviso } from '../utils/dialogos';
+import { useTema } from '../theme';
 
 const paraTexto = (valor) => (valor === null || valor === undefined ? '' : String(valor));
 
 export default function NovaLinhaScreen({ navigation, route }) {
+  const { tema } = useTema();
   const linhaEdicao = route?.params?.linha;
 
   const [codigo, setCodigo] = useState(paraTexto(linhaEdicao?.codigo));
@@ -32,7 +34,7 @@ export default function NovaLinhaScreen({ navigation, route }) {
         tarifa,
         faixa_tarifaria: faixaTarifaria,
         operadora,
-        extensao_km: extensao
+        extensao_km: extensao,
       };
       if (linhaEdicao) {
         await editarLinha(token, linhaEdicao.id, dados);
@@ -48,60 +50,71 @@ export default function NovaLinhaScreen({ navigation, route }) {
     }
   };
 
+  const estiloInput = [
+    styles.input,
+    {
+      backgroundColor: tema.cores.superficieInput,
+      borderColor: tema.cores.borda,
+      color: tema.cores.textoPrincipal,
+    },
+  ];
+
+  const campos = [
+    { rotulo: 'Nome', valor: nome, set: setNome, placeholder: 'Ex.: Rodoviária do Plano Piloto/W3 Sul' },
+    { rotulo: 'Cor (#RRGGBB)', valor: cor, set: setCor, placeholder: 'Ex.: #006666' },
+    { rotulo: 'Tarifa (R$)', valor: tarifa, set: setTarifa, placeholder: 'Ex.: 5,50', tipo: 'decimal-pad' },
+    { rotulo: 'Faixa tarifária', valor: faixaTarifaria, set: setFaixaTarifaria, placeholder: 'Ex.: METROPOLITANA 1' },
+    { rotulo: 'Operadora', valor: operadora, set: setOperadora, placeholder: 'Ex.: Urbi · Bacia 03' },
+    { rotulo: 'Extensão (km)', valor: extensao, set: setExtensao, placeholder: 'Ex.: 28,5', tipo: 'decimal-pad' },
+  ];
+
   return (
-    <ScrollView style={styles.container} contentContainerStyle={{ padding: 20 }} keyboardShouldPersistTaps="handled">
-      <Text style={styles.label}>Código</Text>
+    <ScrollView
+      style={[styles.container, { backgroundColor: tema.cores.fundo }]}
+      contentContainerStyle={{ padding: 20 }}
+      keyboardShouldPersistTaps="handled"
+    >
+      <Text style={[styles.label, { color: tema.cores.textoSecundario }]}>Código</Text>
       <TextInput
-        style={[styles.input, linhaEdicao && styles.inputBloqueado]}
+        style={[
+          ...estiloInput,
+          linhaEdicao && {
+            backgroundColor: tema.cores.pill,
+            color: tema.cores.textoSecundario,
+          },
+        ]}
         value={codigo}
         onChangeText={setCodigo}
         editable={!linhaEdicao}
         placeholder="Ex.: 0.110"
+        placeholderTextColor={tema.cores.textoSecundario}
       />
-      {linhaEdicao && <Text style={styles.aviso}>O código identifica a linha e não pode ser alterado.</Text>}
+      {linhaEdicao && (
+        <Text style={[styles.aviso, { color: tema.cores.textoSecundario }]}>
+          O código identifica a linha e não pode ser alterado.
+        </Text>
+      )}
 
-      <Text style={styles.label}>Nome</Text>
-      <TextInput
-        style={styles.input}
-        value={nome}
-        onChangeText={setNome}
-        placeholder="Ex.: Rodoviária do Plano Piloto/W3 Sul"
-      />
+      {campos.map((campo) => (
+        <React.Fragment key={campo.rotulo}>
+          <Text style={[styles.label, { color: tema.cores.textoSecundario }]}>{campo.rotulo}</Text>
+          <TextInput
+            style={estiloInput}
+            value={campo.valor}
+            onChangeText={campo.set}
+            keyboardType={campo.tipo}
+            placeholder={campo.placeholder}
+            placeholderTextColor={tema.cores.textoSecundario}
+          />
+        </React.Fragment>
+      ))}
 
-      <Text style={styles.label}>Cor (#RRGGBB)</Text>
-      <TextInput style={styles.input} value={cor} onChangeText={setCor} placeholder="Ex.: #006666" />
-
-      <Text style={styles.label}>Tarifa (R$)</Text>
-      <TextInput
-        style={styles.input}
-        value={tarifa}
-        onChangeText={setTarifa}
-        keyboardType="decimal-pad"
-        placeholder="Ex.: 5,50"
-      />
-
-      <Text style={styles.label}>Faixa tarifária</Text>
-      <TextInput
-        style={styles.input}
-        value={faixaTarifaria}
-        onChangeText={setFaixaTarifaria}
-        placeholder="Ex.: METROPOLITANA 1"
-      />
-
-      <Text style={styles.label}>Operadora</Text>
-      <TextInput style={styles.input} value={operadora} onChangeText={setOperadora} placeholder="Ex.: Urbi · Bacia 03" />
-
-      <Text style={styles.label}>Extensão (km)</Text>
-      <TextInput
-        style={styles.input}
-        value={extensao}
-        onChangeText={setExtensao}
-        keyboardType="decimal-pad"
-        placeholder="Ex.: 28,5"
-      />
-
-      <TouchableOpacity style={styles.botaoSalvar} onPress={salvar} disabled={salvando}>
-        <Text style={styles.botaoSalvarTexto}>
+      <TouchableOpacity
+        style={[styles.botaoSalvar, { backgroundColor: tema.cores.primaria }]}
+        onPress={salvar}
+        disabled={salvando}
+      >
+        <Text style={[styles.botaoSalvarTexto, { color: tema.cores.primariaTextoNoBotao }]}>
           {salvando ? 'Salvando...' : linhaEdicao ? 'Salvar alterações' : 'Criar linha'}
         </Text>
       </TouchableOpacity>
@@ -110,11 +123,10 @@ export default function NovaLinhaScreen({ navigation, route }) {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#F5F5F5' },
-  label: { fontSize: 14, fontWeight: 'bold', color: '#333', marginBottom: 6, marginTop: 16 },
-  input: { backgroundColor: '#FFF', borderRadius: 8, borderWidth: 1, borderColor: '#DDD', padding: 12, fontSize: 16 },
-  inputBloqueado: { backgroundColor: '#EEE', color: '#666' },
-  aviso: { color: '#666', fontSize: 13, marginTop: 6 },
-  botaoSalvar: { backgroundColor: '#006666', borderRadius: 8, padding: 14, alignItems: 'center', marginTop: 28 },
-  botaoSalvarTexto: { color: '#FFF', fontSize: 16, fontWeight: 'bold' }
+  container: { flex: 1 },
+  label: { fontSize: 13, fontWeight: '700', marginBottom: 6, marginTop: 14 },
+  input: { borderRadius: 12, borderWidth: 1, padding: 13, fontSize: 15 },
+  aviso: { fontSize: 12, marginTop: 6 },
+  botaoSalvar: { borderRadius: 12, padding: 15, alignItems: 'center', marginTop: 26 },
+  botaoSalvarTexto: { fontSize: 16, fontWeight: '700' },
 });

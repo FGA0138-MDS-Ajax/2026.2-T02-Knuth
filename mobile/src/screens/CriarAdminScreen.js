@@ -2,8 +2,10 @@ import React, { useState } from 'react';
 import { View, Text, TextInput, TouchableOpacity, StyleSheet, ActivityIndicator, Alert } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { criarAdministrador } from '../services/api';
+import { useTema } from '../theme';
 
 export default function CriarAdminScreen({ navigation }) {
+  const { tema } = useTema();
   const [nome, setNome] = useState('');
   const [email, setEmail] = useState('');
   const [senha, setSenha] = useState('');
@@ -29,30 +31,64 @@ export default function CriarAdminScreen({ navigation }) {
     }
   };
 
-  return (
-    <View style={styles.container}>
-      <View style={styles.formContainer}>
-        <Text style={styles.titulo}>Novo administrador</Text>
+  const estiloInput = [
+    styles.input,
+    {
+      backgroundColor: tema.cores.superficieInput,
+      borderColor: tema.cores.borda,
+      color: tema.cores.textoPrincipal,
+    },
+  ];
 
-        <TextInput style={styles.input} placeholder="Nome" value={nome} onChangeText={setNome} />
+  return (
+    <View style={[styles.container, { backgroundColor: tema.cores.fundo }]}>
+      <View
+        style={[
+          styles.card,
+          { backgroundColor: tema.cores.superficie, borderColor: tema.cores.borda },
+        ]}
+      >
+        <Text style={[styles.titulo, { color: tema.cores.textoPrincipal }]}>
+          Novo administrador
+        </Text>
+
         <TextInput
-          style={styles.input}
+          style={estiloInput}
+          placeholder="Nome"
+          placeholderTextColor={tema.cores.textoSecundario}
+          value={nome}
+          onChangeText={setNome}
+        />
+        <TextInput
+          style={estiloInput}
           placeholder="E-mail"
+          placeholderTextColor={tema.cores.textoSecundario}
           value={email}
           onChangeText={setEmail}
           keyboardType="email-address"
           autoCapitalize="none"
         />
         <TextInput
-          style={styles.input}
+          style={estiloInput}
           placeholder="Senha (mínimo 6 caracteres)"
+          placeholderTextColor={tema.cores.textoSecundario}
           value={senha}
           onChangeText={setSenha}
           secureTextEntry
         />
 
-        <TouchableOpacity style={styles.botao} onPress={cadastrar} disabled={carregando}>
-          {carregando ? <ActivityIndicator color="#FFF" /> : <Text style={styles.botaoTexto}>Cadastrar</Text>}
+        <TouchableOpacity
+          style={[styles.botao, { backgroundColor: tema.cores.primaria }]}
+          onPress={cadastrar}
+          disabled={carregando}
+        >
+          {carregando ? (
+            <ActivityIndicator color={tema.cores.primariaTextoNoBotao} />
+          ) : (
+            <Text style={[styles.botaoTexto, { color: tema.cores.primariaTextoNoBotao }]}>
+              Cadastrar
+            </Text>
+          )}
         </TouchableOpacity>
       </View>
     </View>
@@ -60,10 +96,10 @@ export default function CriarAdminScreen({ navigation }) {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#F5F5F5' },
-  formContainer: { flex: 1, padding: 24, justifyContent: 'center' },
-  titulo: { fontSize: 22, fontWeight: 'bold', color: '#333', marginBottom: 24, textAlign: 'center' },
-  input: { backgroundColor: '#FFF', padding: 15, borderRadius: 8, borderWidth: 1, borderColor: '#DDD', fontSize: 16, marginBottom: 15 },
-  botao: { backgroundColor: '#006666', padding: 18, borderRadius: 8, alignItems: 'center', marginTop: 10 },
-  botaoTexto: { color: '#FFF', fontSize: 18, fontWeight: 'bold' }
+  container: { flex: 1, padding: 20, justifyContent: 'center' },
+  card: { padding: 24, borderRadius: 20, borderWidth: 1 },
+  titulo: { fontSize: 22, fontWeight: '700', marginBottom: 22, textAlign: 'center' },
+  input: { padding: 14, borderRadius: 12, borderWidth: 1, fontSize: 15, marginBottom: 14 },
+  botao: { padding: 16, borderRadius: 12, alignItems: 'center', marginTop: 8 },
+  botaoTexto: { fontSize: 16, fontWeight: '700' },
 });

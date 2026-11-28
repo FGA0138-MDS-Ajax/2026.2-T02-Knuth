@@ -12,6 +12,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useFocusEffect } from '@react-navigation/native';
 import { listarReportesAdmin } from '../services/api';
 import { mostrarAviso } from '../utils/dialogos';
+import { useTema } from '../theme';
 
 const FILTROS_STATUS = [
   { rotulo: 'Todos', valor: undefined },
@@ -26,14 +27,31 @@ const ROTULO_TIPO = {
   ITINERARIO: 'Itinerário',
 };
 
-const ESTILO_STATUS = {
-  PENDENTE: { rotulo: 'Pendente', corFundo: '#FFF3E0', corTexto: '#E65100' },
-  PROCEDENTE: { rotulo: 'Procedente', corFundo: '#E8F5E9', corTexto: '#2E7D32' },
-  IMPROCEDENTE: { rotulo: 'Improcedente', corFundo: '#FFEBEE', corTexto: '#C62828' },
-};
+function obterEstiloStatus(status, tema) {
+  if (status === 'PROCEDENTE') {
+    return {
+      rotulo: 'Procedente',
+      corFundo: tema.cores.primariaSuave,
+      corTexto: tema.cores.primariaSuaveTexto,
+    };
+  }
+  if (status === 'IMPROCEDENTE') {
+    return {
+      rotulo: 'Improcedente',
+      corFundo: tema.cores.perigoFundo,
+      corTexto: tema.cores.perigoTexto,
+    };
+  }
+  return {
+    rotulo: 'Pendente',
+    corFundo: tema.cores.ambarFundo,
+    corTexto: tema.cores.ambarDestaque,
+  };
+}
 
 // RF24 - Listagem e filtragem de reportes enviados pelos passageiros para análise do administrador
 export default function AnalisarReportesScreen({ navigation }) {
+  const { tema } = useTema();
   const [reportes, setReportes] = useState([]);
   const [filtroStatus, setFiltroStatus] = useState(undefined);
   const [carregando, setCarregando] = useState(true);
@@ -60,7 +78,7 @@ export default function AnalisarReportesScreen({ navigation }) {
   );
 
   const renderItem = ({ item }) => {
-    const statusInfo = ESTILO_STATUS[item.status] || ESTILO_STATUS.PENDENTE;
+    const statusInfo = obterEstiloStatus(item.status, tema);
     const tipoRotulo = ROTULO_TIPO[item.tipo] || item.tipo;
     const referencias = [
       item.linhaId ? `Linha: ${item.linhaId}` : null,
@@ -69,11 +87,14 @@ export default function AnalisarReportesScreen({ navigation }) {
 
     return (
       <TouchableOpacity
-        style={styles.card}
+        style={[
+          styles.card,
+          { backgroundColor: tema.cores.superficie, borderColor: tema.cores.borda },
+        ]}
         onPress={() => navigation.navigate('DetalheReporte', { reporte: item })}
       >
         <View style={styles.cardCabecalho}>
-          <Text style={styles.tipo}>{tipoRotulo}</Text>
+          <Text style={[styles.tipo, { color: tema.cores.primariaSuaveTexto }]}>{tipoRotulo}</Text>
           <View style={[styles.badge, { backgroundColor: statusInfo.corFundo }]}>
             <Text style={[styles.badgeTexto, { color: statusInfo.corTexto }]}>
               {statusInfo.rotulo}
@@ -81,20 +102,22 @@ export default function AnalisarReportesScreen({ navigation }) {
           </View>
         </View>
 
-        <Text style={styles.descricao} numberOfLines={3}>
+        <Text style={[styles.descricao, { color: tema.cores.textoPrincipal }]} numberOfLines={3}>
           {item.descricao}
         </Text>
 
         {referencias.length > 0 && (
-          <Text style={styles.referencia}>{referencias.join('  •  ')}</Text>
+          <Text style={[styles.referencia, { color: tema.cores.textoSecundario }]}>
+            {referencias.join('  •  ')}
+          </Text>
         )}
 
-        <Text style={styles.autor}>
+        <Text style={[styles.autor, { color: tema.cores.textoSecundario }]}>
           Enviado por: {item.usuarioNome || 'Passageiro anônimo'}
         </Text>
 
         {item.observacaoAdmin ? (
-          <Text style={styles.observacao} numberOfLines={2}>
+          <Text style={[styles.observacao, { color: tema.cores.primariaSuaveTexto }]} numberOfLines={2}>
             Correção / Obs.: {item.observacaoAdmin}
           </Text>
         ) : null}
@@ -103,7 +126,7 @@ export default function AnalisarReportesScreen({ navigation }) {
   };
 
   return (
-    <View style={styles.container}>
+    <View style={[styles.container, { backgroundColor: tema.cores.fundo }]}>
       <ScrollView
         horizontal
         showsHorizontalScrollIndicator={false}
@@ -115,10 +138,22 @@ export default function AnalisarReportesScreen({ navigation }) {
           return (
             <TouchableOpacity
               key={opcao.rotulo}
-              style={[styles.filtroBotao, ativo && styles.filtroAtivo]}
+              style={[
+                styles.filtroBotao,
+                {
+                  backgroundColor: ativo ? tema.cores.primaria : tema.cores.pill,
+                  borderColor: ativo ? tema.cores.primaria : tema.cores.borda,
+                },
+              ]}
               onPress={() => setFiltroStatus(opcao.valor)}
             >
-              <Text style={[styles.filtroTexto, ativo && styles.filtroTextoAtivo]}>
+              <Text
+                style={[
+                  styles.filtroTexto,
+                  { color: ativo ? tema.cores.primariaTextoNoBotao : tema.cores.textoSecundario },
+                  ativo && { fontWeight: '700' },
+                ]}
+              >
                 {opcao.rotulo}
               </Text>
             </TouchableOpacity>
@@ -128,7 +163,7 @@ export default function AnalisarReportesScreen({ navigation }) {
 
       {carregando ? (
         <View style={styles.centralizado}>
-          <ActivityIndicator size="large" color="#006666" />
+          <ActivityIndicator size="large" color={tema.cores.primariaViva} />
         </View>
       ) : (
         <FlatList
@@ -137,7 +172,9 @@ export default function AnalisarReportesScreen({ navigation }) {
           renderItem={renderItem}
           contentContainerStyle={styles.lista}
           ListEmptyComponent={
-            <Text style={styles.vazio}>Nenhum reporte encontrado para este filtro.</Text>
+            <Text style={[styles.vazio, { color: tema.cores.textoSecundario }]}>
+              Nenhum reporte encontrado para este filtro.
+            </Text>
           }
         />
       )}
@@ -146,42 +183,26 @@ export default function AnalisarReportesScreen({ navigation }) {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#F5F5F5' },
+  container: { flex: 1 },
   filtrosScroll: { flexGrow: 0, paddingVertical: 12 },
   filtros: { paddingHorizontal: 16, gap: 8 },
-  filtroBotao: {
-    backgroundColor: '#FFF',
-    paddingVertical: 8,
-    paddingHorizontal: 14,
-    borderRadius: 20,
-    borderWidth: 1,
-    borderColor: '#DDD',
-  },
-  filtroAtivo: { backgroundColor: '#006666', borderColor: '#006666' },
-  filtroTexto: { color: '#333', fontSize: 14, fontWeight: '500' },
-  filtroTextoAtivo: { color: '#FFF', fontWeight: 'bold' },
+  filtroBotao: { paddingVertical: 8, paddingHorizontal: 14, borderRadius: 999, borderWidth: 1 },
+  filtroTexto: { fontSize: 13, fontWeight: '600' },
   centralizado: { flex: 1, justifyContent: 'center', alignItems: 'center' },
   lista: { paddingHorizontal: 16, paddingBottom: 24 },
-  card: {
-    backgroundColor: '#FFF',
-    borderRadius: 10,
-    padding: 16,
-    marginBottom: 12,
-    borderWidth: 1,
-    borderColor: '#E5E5E5',
-  },
+  card: { borderRadius: 16, borderWidth: 1, padding: 16, marginBottom: 12 },
   cardCabecalho: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
     marginBottom: 8,
   },
-  tipo: { fontSize: 15, fontWeight: 'bold', color: '#006666' },
-  badge: { paddingVertical: 4, paddingHorizontal: 10, borderRadius: 12 },
-  badgeTexto: { fontSize: 12, fontWeight: 'bold' },
-  descricao: { fontSize: 15, color: '#333', marginBottom: 8 },
-  referencia: { fontSize: 13, color: '#555', fontWeight: '500', marginBottom: 4 },
-  autor: { fontSize: 12, color: '#777' },
-  observacao: { fontSize: 13, color: '#2E7D32', marginTop: 8, fontStyle: 'italic' },
-  vazio: { textAlign: 'center', color: '#666', marginTop: 40, fontSize: 15 },
+  tipo: { fontSize: 14, fontWeight: '700' },
+  badge: { paddingVertical: 4, paddingHorizontal: 10, borderRadius: 999 },
+  badgeTexto: { fontSize: 12, fontWeight: '700' },
+  descricao: { fontSize: 15, marginBottom: 8 },
+  referencia: { fontSize: 13, fontWeight: '500', marginBottom: 4 },
+  autor: { fontSize: 12 },
+  observacao: { fontSize: 13, marginTop: 8, fontStyle: 'italic' },
+  vazio: { textAlign: 'center', marginTop: 40, fontSize: 15 },
 });

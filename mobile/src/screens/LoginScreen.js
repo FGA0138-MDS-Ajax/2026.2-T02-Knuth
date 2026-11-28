@@ -3,53 +3,100 @@ import { View, Text, TextInput, TouchableOpacity, StyleSheet, ActivityIndicator 
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { loginUsuario } from '../services/api';
 import { mostrarAviso } from '../utils/dialogos';
+import { useTema } from '../theme';
 
 export default function LoginScreen({ navigation }) {
+  const { tema } = useTema();
   const [email, setEmail] = useState('');
   const [senha, setSenha] = useState('');
   const [carregando, setCarregando] = useState(false);
 
   const entrar = async () => {
     if (!email || !senha) {
-      mostrarAviso("Atenção", "Preencha todos os campos.");
+      mostrarAviso('Atenção', 'Preencha todos os campos.');
       return;
     }
 
     setCarregando(true);
     try {
       const dados = await loginUsuario(email, senha);
-      
+
       await AsyncStorage.setItem('@rotasdf_token', dados.token);
       await AsyncStorage.setItem('@rotasdf_usuario', JSON.stringify(dados.usuario));
 
-      mostrarAviso("Bem-vindo!", `Olá, ${dados.usuario.nome}`);
-      navigation.goBack(); 
+      mostrarAviso('Bem-vindo!', `Olá, ${dados.usuario.nome}`);
+      navigation.goBack();
     } catch (error) {
-      const msg = error.response?.data?.detalhes || "Email ou senha incorretos.";
-      mostrarAviso("Erro", msg);
+      const msg = error.response?.data?.detalhes || 'Email ou senha incorretos.';
+      mostrarAviso('Erro', msg);
     } finally {
       setCarregando(false);
     }
   };
 
-  return (
-    <View style={styles.container}>
-      <View style={styles.formContainer}>
-        <Text style={styles.titulo}>Acesse sua conta</Text>
-        
-        <TextInput style={styles.input} placeholder="E-mail" value={email} onChangeText={setEmail} keyboardType="email-address" autoCapitalize="none" />
-        <TextInput style={styles.input} placeholder="Senha" value={senha} onChangeText={setSenha} secureTextEntry />
+  const estiloInput = [
+    styles.input,
+    {
+      backgroundColor: tema.cores.superficieInput,
+      borderColor: tema.cores.borda,
+      color: tema.cores.textoPrincipal,
+    },
+  ];
 
-        <TouchableOpacity style={styles.botao} onPress={entrar} disabled={carregando}>
-          {carregando ? <ActivityIndicator color="#FFF" /> : <Text style={styles.botaoTexto}>Entrar</Text>}
+  return (
+    <View style={[styles.container, { backgroundColor: tema.cores.fundo }]}>
+      <View
+        style={[
+          styles.card,
+          { backgroundColor: tema.cores.superficie, borderColor: tema.cores.borda },
+        ]}
+      >
+        <Text style={[styles.titulo, { color: tema.cores.textoPrincipal }]}>
+          Acesse sua conta
+        </Text>
+
+        <TextInput
+          style={estiloInput}
+          placeholder="E-mail"
+          placeholderTextColor={tema.cores.textoSecundario}
+          value={email}
+          onChangeText={setEmail}
+          keyboardType="email-address"
+          autoCapitalize="none"
+        />
+        <TextInput
+          style={estiloInput}
+          placeholder="Senha"
+          placeholderTextColor={tema.cores.textoSecundario}
+          value={senha}
+          onChangeText={setSenha}
+          secureTextEntry
+        />
+
+        <TouchableOpacity
+          style={[styles.botao, { backgroundColor: tema.cores.primaria }]}
+          onPress={entrar}
+          disabled={carregando}
+        >
+          {carregando ? (
+            <ActivityIndicator color={tema.cores.primariaTextoNoBotao} />
+          ) : (
+            <Text style={[styles.botaoTexto, { color: tema.cores.primariaTextoNoBotao }]}>
+              Entrar
+            </Text>
+          )}
         </TouchableOpacity>
 
         <TouchableOpacity onPress={() => navigation.navigate('RecuperarSenha', { email: email.trim() })}>
-          <Text style={styles.link}>Esqueci minha senha</Text>
+          <Text style={[styles.link, { color: tema.cores.primariaSuaveTexto }]}>
+            Esqueci minha senha
+          </Text>
         </TouchableOpacity>
 
         <TouchableOpacity onPress={() => navigation.navigate('Cadastro')}>
-          <Text style={styles.link}>Não tem conta? Cadastre-se.</Text>
+          <Text style={[styles.link, { color: tema.cores.primariaSuaveTexto }]}>
+            Não tem conta? Cadastre-se.
+          </Text>
         </TouchableOpacity>
       </View>
     </View>
@@ -57,11 +104,11 @@ export default function LoginScreen({ navigation }) {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#F5F5F5' },
-  formContainer: { flex: 1, padding: 24, justifyContent: 'center' },
-  titulo: { fontSize: 22, fontWeight: 'bold', color: '#333', marginBottom: 24, textAlign: 'center' },
-  input: { backgroundColor: '#FFF', padding: 15, borderRadius: 8, borderWidth: 1, borderColor: '#DDD', fontSize: 16, marginBottom: 15 },
-  botao: { backgroundColor: '#006666', padding: 18, borderRadius: 8, alignItems: 'center', marginTop: 10 },
-  botaoTexto: { color: '#FFF', fontSize: 18, fontWeight: 'bold' },
-  link: { textAlign: 'center', color: '#006666', marginTop: 20, fontSize: 15, fontWeight: '500' }
+  container: { flex: 1, padding: 20, justifyContent: 'center' },
+  card: { padding: 24, borderRadius: 20, borderWidth: 1 },
+  titulo: { fontSize: 22, fontWeight: '700', marginBottom: 22, textAlign: 'center' },
+  input: { padding: 14, borderRadius: 12, borderWidth: 1, fontSize: 15, marginBottom: 14 },
+  botao: { padding: 16, borderRadius: 12, alignItems: 'center', marginTop: 8 },
+  botaoTexto: { fontSize: 16, fontWeight: '700' },
+  link: { textAlign: 'center', marginTop: 18, fontSize: 14, fontWeight: '600' },
 });
