@@ -114,12 +114,22 @@ describe('MapaTrajeto e mapaHtml (RF04 / RF08)', () => {
       const html = gerarHtmlMapaLeaflet(construirDadosMapaTrajeto(TRAJETO_COM_BALDEACAO));
 
       expect(html).toContain('leaflet');
+      expect(html).toContain('dark_all');
       expect(html).toContain("dashArray: isCaminhada ? '8, 8' : null");
       expect(html).toContain('EMBARQUE');
       expect(html).toContain('BALDEACAO');
       expect(html).toContain('DESEMBARQUE');
       expect(html).toContain('0.111');
       expect(html).toContain('0.222');
+    });
+
+    it('usa tiles claros quando o modo CLARO é informado', () => {
+      const html = gerarHtmlMapaLeaflet({
+        ...construirDadosMapaTrajeto(TRAJETO_COM_BALDEACAO),
+        modo: 'CLARO',
+      });
+
+      expect(html).toContain('light_all');
     });
   });
 

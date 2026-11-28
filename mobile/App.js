@@ -1,8 +1,10 @@
 import React from 'react';
+import { StatusBar } from 'expo-status-bar';
 import { registerRootComponent } from 'expo';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { TemaProvider, useTema } from './src/theme';
 
 import LoginScreen from './src/screens/LoginScreen';
 import CadastroScreen from './src/screens/CadastroScreen';
@@ -35,18 +37,23 @@ import DetalheReporteScreen from './src/screens/DetalheReporteScreen';
 
 const Stack = createNativeStackNavigator();
 
-export default function App() {
+function NavegadorApp() {
+  const { tema, modo } = useTema();
+
   return (
-    <SafeAreaProvider>
+    <>
+      <StatusBar style={modo === 'CLARO' ? 'dark' : 'light'} />
       <NavigationContainer>
-      <Stack.Navigator 
-        initialRouteName="Linhas"
-        screenOptions={{
-          headerStyle: { backgroundColor: '#006666' },
-          headerTintColor: '#FFF',
-          headerTitleStyle: { fontWeight: 'bold' },
-        }}
-      >
+        <Stack.Navigator
+          initialRouteName="Linhas"
+          screenOptions={{
+            headerStyle: { backgroundColor: tema.cores.fundo },
+            headerTintColor: tema.cores.textoPrincipal,
+            headerTitleStyle: { fontWeight: 'bold' },
+            headerShadowVisible: false,
+            contentStyle: { backgroundColor: tema.cores.fundo },
+          }}
+        >
         <Stack.Screen
           name="Linhas"
           component={LinhasScreen}
@@ -145,6 +152,16 @@ export default function App() {
         <Stack.Screen name="DetalheReporte" component={DetalheReporteScreen} options={{ title: 'Análise do Reporte' }} />
       </Stack.Navigator>
     </NavigationContainer>
+    </>
+  );
+}
+
+export default function App() {
+  return (
+    <SafeAreaProvider>
+      <TemaProvider>
+        <NavegadorApp />
+      </TemaProvider>
     </SafeAreaProvider>
   );
 }

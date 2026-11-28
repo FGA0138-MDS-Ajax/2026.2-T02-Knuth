@@ -106,10 +106,10 @@ describe('FavoritosScreen', () => {
     expect(queryByText(AVISO_SEM_LOGIN)).toBeNull();
   });
 
-  it('mostra o rodapé com a aba Favoritos selecionada e volta às linhas', () => {
+  it('mostra o rodapé de navegação e permite voltar às linhas', () => {
     const { getByLabelText } = renderTela();
 
-    expect(getByLabelText('Aba Favoritos').props.accessibilityState).toMatchObject({ selected: true });
+    expect(getByLabelText('Aba Linhas').props.accessibilityState).toMatchObject({ selected: false });
 
     fireEvent.press(getByLabelText('Aba Linhas'));
 

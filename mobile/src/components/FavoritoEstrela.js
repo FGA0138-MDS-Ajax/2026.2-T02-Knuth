@@ -3,8 +3,10 @@ import { TouchableOpacity } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { favoritosStore } from '../utils/favoritosStore';
 import { mostrarAviso } from '../utils/dialogos';
+import { useTema } from '../theme';
 
 export default function FavoritoEstrela({ item, store = favoritosStore, tamanho = 24 }) {
+  const { tema } = useTema();
   const [favorito, setFavorito] = useState(Boolean(store.buscar(item)));
 
   useEffect(() => {
@@ -30,7 +32,7 @@ export default function FavoritoEstrela({ item, store = favoritosStore, tamanho 
       <Ionicons
         name={favorito ? 'star' : 'star-outline'}
         size={tamanho}
-        color={favorito ? '#D97706' : '#999'}
+        color={favorito ? tema.cores.favoritoOuro : tema.cores.textoDesabilitado}
       />
     </TouchableOpacity>
   );
