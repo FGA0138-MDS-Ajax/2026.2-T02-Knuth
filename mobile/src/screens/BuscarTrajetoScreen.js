@@ -8,6 +8,7 @@ import {
   ActivityIndicator,
   ScrollView,
 } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 import * as Location from 'expo-location';
 import {
   getTrajetos,
@@ -25,6 +26,7 @@ import {
 import AlertaBanner from '../components/AlertaBanner';
 import FavoritoEstrela from '../components/FavoritoEstrela';
 import FavoritosCarregador from '../components/FavoritosCarregador';
+import RodapeNavegacao from '../components/RodapeNavegacao';
 import {
   MODOS_HORARIO,
   OPCOES_MODO_HORARIO,
@@ -33,8 +35,10 @@ import {
   validarHorarioTexto,
   formatarResumoPlanejamento,
 } from '../utils/planejamentoHorario';
+import { useTema } from '../theme';
 
 export default function BuscarTrajetoScreen({ route, navigation }) {
+  const { tema } = useTema();
   const origemInicial = route?.params?.origem || '';
   const destinoInicial = route?.params?.destino || '';
 
@@ -147,6 +151,19 @@ export default function BuscarTrajetoScreen({ route, navigation }) {
   const selecionarSugestaoDestino = (parada) => {
     if (timerDestinoRef.current) clearTimeout(timerDestinoRef.current);
     setDestino(parada.nome);
+    setSugestoesDestino([]);
+    setErro('');
+  };
+
+  const inverterOrigemDestino = () => {
+    if (!origem.trim() && !destino.trim()) return;
+    const antigaOrigem = origem;
+    setOrigem(destino);
+    setDestino(antigaOrigem);
+    setParadaOrigemId(null);
+    setAlertasOrigem([]);
+    setOrigemAfetadaPorAlerta(false);
+    setSugestoesOrigem([]);
     setSugestoesDestino([]);
     setErro('');
   };
@@ -271,311 +288,503 @@ export default function BuscarTrajetoScreen({ route, navigation }) {
   const podeFavoritarTrajeto = Boolean(origem.trim() && destino.trim());
 
   return (
-    <ScrollView
-      contentContainerStyle={styles.container}
-      keyboardShouldPersistTaps="handled"
-    >
-      <FavoritosCarregador navigation={navigation} />
-      <Text style={styles.titulo}>Planejar Viagem</Text>
+    <View style={[styles.tela, { backgroundColor: tema.cores.fundo }]}>
+      <ScrollView
+        contentContainerStyle={styles.container}
+        keyboardShouldPersistTaps="handled"
+        showsVerticalScrollIndicator={false}
+      >
+        <FavoritosCarregador navigation={navigation} />
+        <Text style={[styles.titulo, { color: tema.cores.textoPrincipal }]}>
+          Planejar Viagem
+        </Text>
 
-      <View style={styles.localizacaoCard}>
-        <View style={styles.origemCabecalho}>
-          <Text style={styles.labelOrigem}>Sua localização (Origem):</Text>
-          {paradaOrigemId && !buscandoGps ? (
-            <FavoritoEstrela item={{ tipo: 'PARADA', paradaId: paradaOrigemId }} tamanho={22} />
-          ) : null}
-        </View>
+        <View
+          style={[
+            styles.cardConectado,
+            { backgroundColor: tema.cores.superficie, borderColor: tema.cores.borda },
+          ]}
+        >
+          <View style={styles.blocoOrigem}>
+            <View style={styles.colunaConector}>
+              <View style={[styles.pontoVerde, { backgroundColor: tema.cores.primariaViva }]} />
+              <View style={[styles.tracoConector, { borderColor: tema.cores.borda }]} />
+              <Ionicons name="location-outline" size={16} color={tema.cores.primariaSuaveTexto} />
+            </View>
 
-        {buscandoGps ? (
-          <View style={styles.loadingGps}>
-            <ActivityIndicator size="small" color="#006666" />
-            <Text style={styles.textoLoading}>Buscando sua localização exata...</Text>
-          </View>
-        ) : editandoOrigem ? (
-          <View style={styles.origemEditContainer}>
-            <TextInput
-              style={styles.input}
-              placeholder="Ex: UnB, Taguatinga, W3 Norte..."
-              value={origem}
-              onChangeText={aoAlterarOrigem}
-              autoFocus
-            />
-            {sugestoesOrigem.length > 0 ? (
-              <View style={styles.listaSugestoes}>
-                {sugestoesOrigem.map((parada) => (
-                  <TouchableOpacity
-                    key={String(parada.id)}
-                    style={styles.itemSugestao}
-                    onPress={() => selecionarSugestaoOrigem(parada)}
-                  >
-                    <Text style={styles.textoSugestao} numberOfLines={2}>
-                      {parada.nome}
-                    </Text>
-                  </TouchableOpacity>
-                ))}
+            <View style={styles.colunaCampos}>
+              <View style={styles.origemCabecalho}>
+                <Text style={[styles.labelOrigem, { color: tema.cores.textoSecundario }]}>
+                  Sua localização (Origem):
+                </Text>
+                {paradaOrigemId && !buscandoGps ? (
+                  <FavoritoEstrela item={{ tipo: 'PARADA', paradaId: paradaOrigemId }} tamanho={20} />
+                ) : null}
               </View>
-            ) : null}
-          </View>
-        ) : (
-          <Text style={styles.textoOrigem}>{origem || 'Localização não encontrada'}</Text>
-        )}
 
-        <View style={styles.acoesOrigem}>
-          <TouchableOpacity
-            onPress={buscarLocalizacao}
-            disabled={buscandoGps}
-            style={styles.botaoAtualizar}
-          >
-            <Text style={styles.botaoAtualizarTexto}>Atualizar Localização</Text>
-          </TouchableOpacity>
-
-          <TouchableOpacity
-            onPress={() => {
-              setSugestoesOrigem([]);
-              setEditandoOrigem((atual) => !atual);
-            }}
-            disabled={buscandoGps}
-            style={styles.botaoAtualizar}
-          >
-            <Text style={styles.botaoAtualizarTexto}>
-              {editandoOrigem ? 'Confirmar origem' : 'Digitar outra origem'}
-            </Text>
-          </TouchableOpacity>
-        </View>
-
-        <AlertaBanner
-          alertas={alertasOrigem}
-          afetadaPorAlerta={origemAfetadaPorAlerta}
-          compacto
-          titulo="Alerta na parada de origem"
-          onPress={() => navigation.navigate('Alertas')}
-        />
-      </View>
-
-      <View style={styles.inputContainer}>
-        <Text style={styles.label}>Destino:</Text>
-        <TextInput
-          style={styles.input}
-          placeholder="Ex: Rodoviária do Plano Piloto"
-          value={destino}
-          onChangeText={aoAlterarDestino}
-        />
-        {sugestoesDestino.length > 0 ? (
-          <View style={styles.listaSugestoes}>
-            {sugestoesDestino.map((parada) => (
-              <TouchableOpacity
-                key={String(parada.id)}
-                style={styles.itemSugestao}
-                onPress={() => selecionarSugestaoDestino(parada)}
-              >
-                <Text style={styles.textoSugestao} numberOfLines={2}>
-                  {parada.nome}
+              {buscandoGps ? (
+                <View style={styles.loadingGps}>
+                  <ActivityIndicator size="small" color={tema.cores.primariaViva} />
+                  <Text style={[styles.textoLoading, { color: tema.cores.textoSecundario }]}>
+                    Buscando sua localização exata...
+                  </Text>
+                </View>
+              ) : editandoOrigem ? (
+                <View style={styles.origemEditContainer}>
+                  <TextInput
+                    style={[
+                      styles.input,
+                      {
+                        backgroundColor: tema.cores.superficieInput,
+                        borderColor: tema.cores.borda,
+                        color: tema.cores.textoPrincipal,
+                      },
+                    ]}
+                    placeholder="Ex: UnB, Taguatinga, W3 Norte..."
+                    placeholderTextColor={tema.cores.textoSecundario}
+                    value={origem}
+                    onChangeText={aoAlterarOrigem}
+                    autoFocus
+                  />
+                  {sugestoesOrigem.length > 0 ? (
+                    <View
+                      style={[
+                        styles.listaSugestoes,
+                        { backgroundColor: tema.cores.superficieElevada, borderColor: tema.cores.borda },
+                      ]}
+                    >
+                      {sugestoesOrigem.map((parada) => (
+                        <TouchableOpacity
+                          key={String(parada.id)}
+                          style={[styles.itemSugestao, { borderTopColor: tema.cores.divisor }]}
+                          onPress={() => selecionarSugestaoOrigem(parada)}
+                        >
+                          <Text style={[styles.textoSugestao, { color: tema.cores.textoPrincipal }]} numberOfLines={2}>
+                            {parada.nome}
+                          </Text>
+                        </TouchableOpacity>
+                      ))}
+                    </View>
+                  ) : null}
+                </View>
+              ) : (
+                <Text style={[styles.textoOrigem, { color: tema.cores.textoPrincipal }]}>
+                  {origem || 'Localização não encontrada'}
                 </Text>
-              </TouchableOpacity>
-            ))}
-          </View>
-        ) : null}
-      </View>
+              )}
 
-      <View style={styles.horarioCard}>
-        <Text style={styles.label}>Quando deseja viajar?</Text>
-        <View style={styles.modosRow}>
-          {OPCOES_MODO_HORARIO.map((opcao) => {
-            const ativo = modoHorario === opcao.id;
-            return (
-              <TouchableOpacity
-                key={opcao.id}
-                style={[styles.modoBotao, ativo && styles.modoBotaoAtivo]}
-                onPress={() => {
-                  setModoHorario(opcao.id);
-                  setErro('');
-                }}
-                accessibilityRole="button"
-                accessibilityState={{ selected: ativo }}
-              >
-                <Text style={[styles.modoBotaoTexto, ativo && styles.modoBotaoTextoAtivo]}>
-                  {opcao.label}
-                </Text>
-              </TouchableOpacity>
-            );
-          })}
-        </View>
-
-        {modoHorario !== MODOS_HORARIO.AGORA ? (
-          <View style={styles.horarioInputBox}>
-            <Text style={styles.horarioSubLabel}>
-              {modoHorario === MODOS_HORARIO.PARTIDA
-                ? 'Horário desejado de partida (HH:MM):'
-                : 'Horário limite de chegada (HH:MM):'}
-            </Text>
-            <TextInput
-              style={styles.input}
-              placeholder="Ex: 08:30"
-              value={horarioDesejado}
-              onChangeText={(texto) => {
-                setHorarioDesejado(aplicarMascaraHorario(texto));
-                setErro('');
-              }}
-              keyboardType="numeric"
-              maxLength={5}
-            />
-            <View style={styles.atalhosHorarioRow}>
-              {ATALHOS_HORARIO.map((hora) => (
+              <View style={styles.acoesOrigem}>
                 <TouchableOpacity
-                  key={hora}
+                  onPress={buscarLocalizacao}
+                  disabled={buscandoGps}
+                  style={styles.botaoAtualizar}
+                >
+                  <Text style={[styles.botaoAtualizarTexto, { color: tema.cores.primariaSuaveTexto }]}>
+                    Atualizar Localização
+                  </Text>
+                </TouchableOpacity>
+
+                <TouchableOpacity
+                  onPress={() => {
+                    setSugestoesOrigem([]);
+                    setEditandoOrigem((atual) => !atual);
+                  }}
+                  disabled={buscandoGps}
+                  style={styles.botaoAtualizar}
+                >
+                  <Text style={[styles.botaoAtualizarTexto, { color: tema.cores.primariaSuaveTexto }]}>
+                    {editandoOrigem ? 'Confirmar origem' : 'Digitar outra origem'}
+                  </Text>
+                </TouchableOpacity>
+              </View>
+
+              <AlertaBanner
+                alertas={alertasOrigem}
+                afetadaPorAlerta={origemAfetadaPorAlerta}
+                compacto
+                titulo="Alerta na parada de origem"
+                onPress={() => navigation.navigate('Alertas')}
+              />
+
+              <View style={styles.divisorComInverter}>
+                <View style={[styles.linhaDivisor, { backgroundColor: tema.cores.divisor }]} />
+                <TouchableOpacity
+                  accessibilityLabel="Inverter origem e destino"
                   style={[
-                    styles.atalhoChip,
-                    horarioDesejado === hora && styles.atalhoChipAtivo,
+                    styles.botaoInverter,
+                    { backgroundColor: tema.cores.pill, borderColor: tema.cores.borda },
+                  ]}
+                  onPress={inverterOrigemDestino}
+                >
+                  <Ionicons name="swap-vertical" size={16} color={tema.cores.textoPrincipal} />
+                </TouchableOpacity>
+              </View>
+
+              <View style={styles.inputContainer}>
+                <Text style={[styles.label, { color: tema.cores.textoSecundario }]}>Destino:</Text>
+                <TextInput
+                  style={[
+                    styles.input,
+                    {
+                      backgroundColor: tema.cores.superficieInput,
+                      borderColor: tema.cores.borda,
+                      color: tema.cores.textoPrincipal,
+                    },
+                  ]}
+                  placeholder="Ex: Rodoviária do Plano Piloto"
+                  placeholderTextColor={tema.cores.textoSecundario}
+                  value={destino}
+                  onChangeText={aoAlterarDestino}
+                />
+                {sugestoesDestino.length > 0 ? (
+                  <View
+                    style={[
+                      styles.listaSugestoes,
+                      { backgroundColor: tema.cores.superficieElevada, borderColor: tema.cores.borda },
+                    ]}
+                  >
+                    {sugestoesDestino.map((parada) => (
+                      <TouchableOpacity
+                        key={String(parada.id)}
+                        style={[styles.itemSugestao, { borderTopColor: tema.cores.divisor }]}
+                        onPress={() => selecionarSugestaoDestino(parada)}
+                      >
+                        <Text style={[styles.textoSugestao, { color: tema.cores.textoPrincipal }]} numberOfLines={2}>
+                          {parada.nome}
+                        </Text>
+                      </TouchableOpacity>
+                    ))}
+                  </View>
+                ) : null}
+              </View>
+            </View>
+          </View>
+        </View>
+
+        <View
+          style={[
+            styles.horarioCard,
+            { backgroundColor: tema.cores.superficie, borderColor: tema.cores.borda },
+          ]}
+        >
+          <Text style={[styles.label, { color: tema.cores.textoPrincipal }]}>Quando deseja viajar?</Text>
+          <View style={styles.modosRow}>
+            {OPCOES_MODO_HORARIO.map((opcao) => {
+              const ativo = modoHorario === opcao.id;
+              return (
+                <TouchableOpacity
+                  key={opcao.id}
+                  style={[
+                    styles.modoBotao,
+                    {
+                      backgroundColor: ativo ? tema.cores.primaria : tema.cores.pill,
+                      borderColor: ativo ? tema.cores.primaria : tema.cores.borda,
+                    },
                   ]}
                   onPress={() => {
-                    setHorarioDesejado(hora);
+                    setModoHorario(opcao.id);
                     setErro('');
                   }}
+                  accessibilityRole="button"
+                  accessibilityState={{ selected: ativo }}
                 >
                   <Text
                     style={[
-                      styles.atalhoChipTexto,
-                      horarioDesejado === hora && styles.atalhoChipTextoAtivo,
+                      styles.modoBotaoTexto,
+                      { color: ativo ? tema.cores.primariaTextoNoBotao : tema.cores.textoSecundario },
                     ]}
                   >
-                    {hora}
+                    {opcao.label}
                   </Text>
                 </TouchableOpacity>
-              ))}
+              );
+            })}
+          </View>
+
+          {modoHorario !== MODOS_HORARIO.AGORA ? (
+            <View style={styles.horarioInputBox}>
+              <Text style={[styles.horarioSubLabel, { color: tema.cores.textoSecundario }]}>
+                {modoHorario === MODOS_HORARIO.PARTIDA
+                  ? 'Horário desejado de partida (HH:MM):'
+                  : 'Horário limite de chegada (HH:MM):'}
+              </Text>
+              <TextInput
+                style={[
+                  styles.input,
+                  {
+                    backgroundColor: tema.cores.superficieInput,
+                    borderColor: tema.cores.borda,
+                    color: tema.cores.textoPrincipal,
+                  },
+                ]}
+                placeholder="Ex: 08:30"
+                placeholderTextColor={tema.cores.textoSecundario}
+                value={horarioDesejado}
+                onChangeText={(texto) => {
+                  setHorarioDesejado(aplicarMascaraHorario(texto));
+                  setErro('');
+                }}
+                keyboardType="numeric"
+                maxLength={5}
+              />
+              <View style={styles.atalhosHorarioRow}>
+                {ATALHOS_HORARIO.map((hora) => {
+                  const ativo = horarioDesejado === hora;
+                  return (
+                    <TouchableOpacity
+                      key={hora}
+                      style={[
+                        styles.atalhoChip,
+                        {
+                          backgroundColor: ativo ? tema.cores.primariaSuave : tema.cores.pill,
+                          borderColor: ativo ? tema.cores.primaria : tema.cores.borda,
+                        },
+                      ]}
+                      onPress={() => {
+                        setHorarioDesejado(hora);
+                        setErro('');
+                      }}
+                    >
+                      <Text
+                        style={[
+                          styles.atalhoChipTexto,
+                          {
+                            color: ativo
+                              ? tema.cores.primariaSuaveTexto
+                              : tema.cores.textoSecundario,
+                          },
+                        ]}
+                      >
+                        {hora}
+                      </Text>
+                    </TouchableOpacity>
+                  );
+                })}
+              </View>
+            </View>
+          ) : null}
+        </View>
+
+        {podeFavoritarTrajeto ? (
+          <View
+            style={[
+              styles.favoritarTrajetoRow,
+              { backgroundColor: tema.cores.superficie, borderColor: tema.cores.borda },
+            ]}
+          >
+            <Text style={[styles.favoritarTrajetoTexto, { color: tema.cores.textoPrincipal }]}>
+              Salvar este trajeto nos favoritos
+            </Text>
+            <FavoritoEstrela
+              item={{ tipo: 'TRAJETO', origem: origem.trim(), destino: destino.trim() }}
+              tamanho={22}
+            />
+          </View>
+        ) : null}
+
+        {erro ? (
+          <Text style={[styles.textoErro, { color: tema.cores.perigoTexto }]}>{erro}</Text>
+        ) : null}
+
+        <TouchableOpacity
+          style={[
+            styles.botao,
+            { backgroundColor: tema.cores.primaria },
+            (!origem.trim() || buscandoGps) && { backgroundColor: tema.cores.textoDesabilitado },
+          ]}
+          onPress={buscar}
+          disabled={carregando || !origem.trim() || buscandoGps}
+        >
+          {carregando ? (
+            <ActivityIndicator color={tema.cores.primariaTextoNoBotao} />
+          ) : (
+            <Text style={[styles.botaoTexto, { color: tema.cores.primariaTextoNoBotao }]}>
+              Buscar Trajetos
+            </Text>
+          )}
+        </TouchableOpacity>
+
+        {buscasRecentes.length > 0 ? (
+          <View style={styles.recentesContainer}>
+            <Text style={[styles.recentesTitulo, { color: tema.cores.textoSecundario }]}>
+              Buscas recentes
+            </Text>
+            <View
+              style={[
+                styles.recentesGrupo,
+                { backgroundColor: tema.cores.superficie, borderColor: tema.cores.borda },
+              ]}
+            >
+              {buscasRecentes.map((item, idx) => {
+                const ultimo = idx === buscasRecentes.length - 1;
+                return (
+                  <TouchableOpacity
+                    key={`${item.origem}-${item.destino}-${idx}`}
+                    style={[
+                      styles.recenteItem,
+                      !ultimo && { borderBottomWidth: 1, borderBottomColor: tema.cores.divisor },
+                    ]}
+                    onPress={() => repetirBuscaRecente(item)}
+                    disabled={carregando}
+                  >
+                    <Ionicons
+                      name="time-outline"
+                      size={16}
+                      color={tema.cores.textoSecundario}
+                      style={{ marginRight: 10 }}
+                    />
+                    <Text style={[styles.recenteTexto, { color: tema.cores.textoPrincipal }]} numberOfLines={2}>
+                      {item.origem} → {item.destino}
+                    </Text>
+                  </TouchableOpacity>
+                );
+              })}
             </View>
           </View>
         ) : null}
-      </View>
+      </ScrollView>
 
-      {podeFavoritarTrajeto ? (
-        <View style={styles.favoritarTrajetoRow}>
-          <Text style={styles.favoritarTrajetoTexto}>Salvar este trajeto nos favoritos</Text>
-          <FavoritoEstrela
-            item={{ tipo: 'TRAJETO', origem: origem.trim(), destino: destino.trim() }}
-            tamanho={22}
-          />
-        </View>
-      ) : null}
-
-      {erro ? <Text style={styles.textoErro}>{erro}</Text> : null}
-
-      <TouchableOpacity
-        style={[styles.botao, (!origem.trim() || buscandoGps) && styles.botaoDesativado]}
-        onPress={buscar}
-        disabled={carregando || !origem.trim() || buscandoGps}
-      >
-        {carregando ? (
-          <ActivityIndicator color="#FFF" />
-        ) : (
-          <Text style={styles.botaoTexto}>Buscar Trajetos</Text>
-        )}
-      </TouchableOpacity>
-
-      {buscasRecentes.length > 0 ? (
-        <View style={styles.recentesContainer}>
-          <Text style={styles.recentesTitulo}>Buscas recentes</Text>
-          {buscasRecentes.map((item, idx) => (
-            <TouchableOpacity
-              key={`${item.origem}-${item.destino}-${idx}`}
-              style={styles.recenteItem}
-              onPress={() => repetirBuscaRecente(item)}
-              disabled={carregando}
-            >
-              <Text style={styles.recenteTexto} numberOfLines={2}>
-                {item.origem} → {item.destino}
-              </Text>
-            </TouchableOpacity>
-          ))}
-        </View>
-      ) : null}
-    </ScrollView>
+      <RodapeNavegacao navigation={navigation} ativa="BuscarTrajeto" />
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flexGrow: 1, backgroundColor: '#F5F5F5', padding: 20, justifyContent: 'center' },
-  titulo: { fontSize: 26, fontWeight: 'bold', color: '#006666', marginBottom: 30, textAlign: 'center' },
-  localizacaoCard: { backgroundColor: '#E0F2F1', padding: 16, borderRadius: 8, borderWidth: 1, borderColor: '#B2DFDB', marginBottom: 20 },
-  origemCabecalho: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 },
+  tela: { flex: 1 },
+  container: { flexGrow: 1, padding: 18, paddingBottom: 16 },
+  titulo: { fontSize: 26, fontWeight: '700', marginBottom: 16 },
+  cardConectado: {
+    borderRadius: 16,
+    borderWidth: 1,
+    padding: 14,
+    marginBottom: 14,
+  },
+  blocoOrigem: {
+    flexDirection: 'row',
+  },
+  colunaConector: {
+    width: 22,
+    alignItems: 'center',
+    paddingTop: 6,
+    paddingBottom: 12,
+    marginRight: 10,
+  },
+  pontoVerde: {
+    width: 10,
+    height: 10,
+    borderRadius: 5,
+  },
+  tracoConector: {
+    flex: 1,
+    width: 0,
+    borderLeftWidth: 1.5,
+    borderStyle: 'dashed',
+    marginVertical: 6,
+  },
+  colunaCampos: {
+    flex: 1,
+  },
+  origemCabecalho: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 6,
+  },
   origemEditContainer: { marginBottom: 10 },
   acoesOrigem: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10 },
-  labelOrigem: { fontSize: 14, color: '#006666', fontWeight: 'bold' },
-  favoritarTrajetoRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', backgroundColor: '#FFF7E6', padding: 12, borderRadius: 8, borderWidth: 1, borderColor: '#F3D9A4', marginBottom: 16 },
-  favoritarTrajetoTexto: { fontSize: 14, color: '#333', fontWeight: '600' },
-  textoOrigem: { fontSize: 18, color: '#333', fontWeight: '600', marginBottom: 12 },
-  loadingGps: { flexDirection: 'row', alignItems: 'center', marginBottom: 12 },
-  textoLoading: { marginLeft: 8, color: '#666' },
-  botaoAtualizar: { alignSelf: 'flex-start' },
-  botaoAtualizarTexto: { fontSize: 13, color: '#006666', fontWeight: 'bold', textDecorationLine: 'underline' },
-  inputContainer: { marginBottom: 20 },
-  horarioCard: {
-    backgroundColor: '#FFF',
-    padding: 14,
-    borderRadius: 8,
+  labelOrigem: { fontSize: 12, fontWeight: '600' },
+  favoritarTrajetoRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    padding: 13,
+    borderRadius: 14,
     borderWidth: 1,
-    borderColor: '#DDD',
-    marginBottom: 16,
+    marginBottom: 14,
+  },
+  favoritarTrajetoTexto: { fontSize: 14, fontWeight: '600' },
+  textoOrigem: { fontSize: 16, fontWeight: '600', marginBottom: 10 },
+  loadingGps: { flexDirection: 'row', alignItems: 'center', marginBottom: 10 },
+  textoLoading: { marginLeft: 8, fontSize: 13 },
+  botaoAtualizar: { alignSelf: 'flex-start' },
+  botaoAtualizarTexto: { fontSize: 12, fontWeight: '700' },
+  divisorComInverter: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginVertical: 12,
+  },
+  linhaDivisor: { flex: 1, height: 1 },
+  botaoInverter: {
+    width: 32,
+    height: 32,
+    borderRadius: 16,
+    borderWidth: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginLeft: 10,
+  },
+  inputContainer: { marginBottom: 4 },
+  horarioCard: {
+    padding: 14,
+    borderRadius: 16,
+    borderWidth: 1,
+    marginBottom: 14,
   },
   modosRow: { flexDirection: 'row', gap: 8 },
   modoBotao: {
     flex: 1,
-    paddingVertical: 10,
+    paddingVertical: 9,
     paddingHorizontal: 8,
-    borderRadius: 8,
+    borderRadius: 999,
     borderWidth: 1,
-    borderColor: '#CBD5E1',
-    backgroundColor: '#F8FAFC',
     alignItems: 'center',
   },
-  modoBotaoAtivo: { backgroundColor: '#006666', borderColor: '#006666' },
-  modoBotaoTexto: { fontSize: 13, fontWeight: '600', color: '#334155' },
-  modoBotaoTextoAtivo: { color: '#FFF' },
+  modoBotaoTexto: { fontSize: 12, fontWeight: '700' },
   horarioInputBox: { marginTop: 12 },
-  horarioSubLabel: { fontSize: 13, color: '#555', marginBottom: 6, fontWeight: '500' },
+  horarioSubLabel: { fontSize: 12, marginBottom: 6, fontWeight: '500' },
   atalhosHorarioRow: { flexDirection: 'row', gap: 8, marginTop: 10 },
   atalhoChip: {
     paddingVertical: 6,
     paddingHorizontal: 12,
-    borderRadius: 16,
+    borderRadius: 999,
     borderWidth: 1,
-    borderColor: '#CBD5E1',
-    backgroundColor: '#F8FAFC',
   },
-  atalhoChipAtivo: { backgroundColor: '#E0F2F1', borderColor: '#006666' },
-  atalhoChipTexto: { fontSize: 13, fontWeight: '600', color: '#334155' },
-  atalhoChipTextoAtivo: { color: '#006666' },
-  label: { fontSize: 16, color: '#333', marginBottom: 8, fontWeight: '600' },
-  input: { backgroundColor: '#FFF', padding: 15, borderRadius: 8, borderWidth: 1, borderColor: '#DDD', fontSize: 16 },
-  listaSugestoes: {
-    backgroundColor: '#FFF',
+  atalhoChipTexto: { fontSize: 12, fontWeight: '700' },
+  label: { fontSize: 13, marginBottom: 6, fontWeight: '600' },
+  input: {
+    padding: 13,
+    borderRadius: 12,
     borderWidth: 1,
-    borderColor: '#CCC',
+    fontSize: 15,
+  },
+  listaSugestoes: {
+    borderWidth: 1,
     borderTopWidth: 0,
-    borderBottomLeftRadius: 8,
-    borderBottomRightRadius: 8,
+    borderBottomLeftRadius: 12,
+    borderBottomRightRadius: 12,
     overflow: 'hidden',
   },
   itemSugestao: {
     paddingVertical: 11,
     paddingHorizontal: 14,
     borderTopWidth: 1,
-    borderTopColor: '#EEE',
   },
-  textoSugestao: { fontSize: 14, color: '#333' },
-  textoErro: { color: 'red', textAlign: 'center', marginBottom: 15, fontSize: 15 },
-  botao: { backgroundColor: '#006666', padding: 18, borderRadius: 8, alignItems: 'center', marginTop: 10 },
-  botaoDesativado: { backgroundColor: '#999' },
-  botaoTexto: { color: '#FFF', fontSize: 18, fontWeight: 'bold' },
-  recentesContainer: { marginTop: 24 },
-  recentesTitulo: { fontSize: 15, fontWeight: 'bold', color: '#006666', marginBottom: 10 },
-  recenteItem: {
-    backgroundColor: '#FFF',
-    paddingVertical: 12,
-    paddingHorizontal: 14,
-    borderRadius: 8,
+  textoSugestao: { fontSize: 14 },
+  textoErro: { textAlign: 'center', marginBottom: 12, fontSize: 14, fontWeight: '600' },
+  botao: { padding: 16, borderRadius: 14, alignItems: 'center', marginTop: 4 },
+  botaoTexto: { fontSize: 16, fontWeight: '700' },
+  recentesContainer: { marginTop: 20 },
+  recentesTitulo: { fontSize: 13, fontWeight: '600', marginBottom: 8 },
+  recentesGrupo: {
+    borderRadius: 16,
     borderWidth: 1,
-    borderColor: '#E0E0E0',
-    marginBottom: 8,
+    overflow: 'hidden',
   },
-  recenteTexto: { fontSize: 14, color: '#333' },
+  recenteItem: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingVertical: 13,
+    paddingHorizontal: 14,
+  },
+  recenteTexto: { flex: 1, fontSize: 14, fontWeight: '500' },
 });

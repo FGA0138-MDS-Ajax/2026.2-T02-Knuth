@@ -7,18 +7,19 @@ import {
   ScrollView,
   StyleSheet,
 } from 'react-native';
-
+import { Ionicons } from '@expo/vector-icons';
 import { AlertaBadge } from '../components/AlertaBanner';
 import FavoritoEstrela from '../components/FavoritoEstrela';
 import { formatarDuracao } from '../utils/formatarDuracao';
 import { formatarResumoPlanejamento } from '../utils/planejamentoHorario';
-
+import { obterCorLinha } from '../utils/formatarMetadadosLinha';
 import {
   OPCOES_ORDENACAO,
   ordenarEFiltrarTrajetos,
   formatarCaminhada,
   obterSeloMelhorOpcao,
 } from '../utils/ordenarTrajetos';
+import { useTema } from '../theme';
 
 function formatarBaldeacoes(quantidade) {
   if (quantidade === 0) return 'Direto';
@@ -27,6 +28,7 @@ function formatarBaldeacoes(quantidade) {
 }
 
 export default function ResultadoTrajetoScreen({ route, navigation }) {
+  const { tema } = useTema();
   const {
     opcoes = [],
     origem,
@@ -35,7 +37,6 @@ export default function ResultadoTrajetoScreen({ route, navigation }) {
   } = route.params || {};
 
   const resumoHorario = formatarResumoPlanejamento(planejamentoHorario);
-
   const [criterioOrdenacao, setCriterioOrdenacao] = useState(null);
   const [somenteDiretos, setSomenteDiretos] = useState(false);
 
@@ -62,18 +63,22 @@ export default function ResultadoTrajetoScreen({ route, navigation }) {
         : null;
 
     const textoCaminhada = formatarCaminhada(item.caminhadaMetros);
-
     const exibirSeloMelhor = Boolean(
       seloMelhor &&
       index === 0 &&
       opcoesExibidas.length > 1
     );
+    const etapas = Array.isArray(item.etapas) ? item.etapas : [];
 
     return (
       <TouchableOpacity
         style={[
           styles.card,
-          temAlerta && styles.cardComAlerta,
+          { backgroundColor: tema.cores.superficie, borderColor: tema.cores.borda },
+          temAlerta && {
+            backgroundColor: tema.alertas.DESVIO.fundo,
+            borderColor: tema.cores.ambarDestaque,
+          },
         ]}
         onPress={() =>
           navigation.navigate('TrajetoDetalhe', {
@@ -82,34 +87,77 @@ export default function ResultadoTrajetoScreen({ route, navigation }) {
         }
       >
         {exibirSeloMelhor ? (
-          <View style={styles.seloMelhor}>
-            <Text style={styles.seloMelhorTexto}>
+          <View style={[styles.seloMelhor, { backgroundColor: tema.cores.primariaSuave }]}>
+            <Text style={[styles.seloMelhorTexto, { color: tema.cores.primariaSuaveTexto }]}>
               {seloMelhor}
             </Text>
           </View>
         ) : null}
 
         <View style={styles.headerCard}>
-          <Text style={styles.tempoTotal}>
+          <Text style={[styles.tempoTotal, { color: tema.cores.textoPrincipal }]}>
             {formatarDuracao(item.duracaoMinutos)}
           </Text>
 
-          <Text style={styles.horario}>
+          <Text style={[styles.horario, { color: tema.cores.textoSecundario }]}>
             {item.partida} - {item.chegada}
           </Text>
         </View>
 
         <View style={styles.detalhes}>
-          <Text style={styles.detalheTexto}>
+          <Text style={[styles.detalheTexto, { color: tema.cores.textoPrincipal }]}>
             {formatarBaldeacoes(item.baldeacoes)}
           </Text>
 
           {textoCaminhada ? (
-            <Text style={styles.caminhadaTexto}>
+            <Text style={[styles.caminhadaTexto, { color: tema.cores.textoSecundario }]}>
               • {textoCaminhada}
             </Text>
           ) : null}
         </View>
+
+        {etapas.length > 0 ? (
+          <View style={[styles.trechosRow, { borderTopColor: tema.cores.divisor }]}>
+            {etapas.slice(0, 4).map((etapa, idx) => {
+              const isOnibus = etapa.tipo === 'ONIBUS';
+              const corTrecho = obterCorLinha(etapa.cor);
+              return (
+                <React.Fragment key={`${etapa.ordem || idx}-${idx}`}>
+                  {idx > 0 ? (
+                    <Text style={[styles.setaTrecho, { color: tema.cores.textoSecundario }]}>
+                      ›
+                    </Text>
+                  ) : null}
+                  {isOnibus ? (
+                    <View
+                      style={[
+                        styles.pilulaLinha,
+                        { backgroundColor: tema.cores.pill, borderColor: tema.cores.borda },
+                      ]}
+                    >
+                      <View style={[styles.fileteLinha, { backgroundColor: corTrecho }]} />
+                      <Text style={[styles.pilulaLinhaTexto, { color: tema.cores.textoPrincipal }]}>
+                        {etapa.linhaCodigo || 'Ônibus'}
+                      </Text>
+                    </View>
+                  ) : (
+                    <View
+                      style={[
+                        styles.pilulaPe,
+                        { backgroundColor: tema.cores.pill, borderColor: tema.cores.borda },
+                      ]}
+                    >
+                      <Ionicons name="walk" size={12} color={tema.cores.textoSecundario} />
+                      <Text style={[styles.pilulaPeTexto, { color: tema.cores.textoSecundario }]}>
+                        {formatarDuracao(etapa.duracaoMinutos)}
+                      </Text>
+                    </View>
+                  )}
+                </React.Fragment>
+              );
+            })}
+          </View>
+        ) : null}
 
         <AlertaBadge
           alertas={item.alertas}
@@ -118,7 +166,7 @@ export default function ResultadoTrajetoScreen({ route, navigation }) {
         />
 
         {resumoAlerta ? (
-          <Text style={styles.alertaResumo} numberOfLines={2}>
+          <Text style={[styles.alertaResumo, { color: tema.cores.ambarDestaque }]} numberOfLines={2}>
             {resumoAlerta}
           </Text>
         ) : null}
@@ -127,15 +175,20 @@ export default function ResultadoTrajetoScreen({ route, navigation }) {
   };
 
   return (
-    <View style={styles.container}>
-      <Text style={styles.titulo}>
+    <View style={[styles.container, { backgroundColor: tema.cores.fundo }]}>
+      <Text style={[styles.titulo, { color: tema.cores.textoPrincipal }]}>
         Opções Encontradas
       </Text>
 
       {origem && destino ? (
-        <View style={styles.resumoTrajeto}>
+        <View
+          style={[
+            styles.resumoTrajeto,
+            { backgroundColor: tema.cores.superficie, borderColor: tema.cores.borda },
+          ]}
+        >
           <Text
-            style={styles.resumoTrajetoTexto}
+            style={[styles.resumoTrajetoTexto, { color: tema.cores.textoPrincipal }]}
             numberOfLines={2}
           >
             {origem} → {destino}
@@ -151,19 +204,17 @@ export default function ResultadoTrajetoScreen({ route, navigation }) {
         </View>
       ) : null}
 
-      {/* RF06 - Resumo do planejamento por horário */}
       {resumoHorario ? (
-        <View style={styles.planejamentoBadge}>
-          <Text style={styles.planejamentoBadgeTexto}>
+        <View style={[styles.planejamentoBadge, { backgroundColor: tema.cores.primariaSuave }]}>
+          <Text style={[styles.planejamentoBadgeTexto, { color: tema.cores.primariaSuaveTexto }]}>
             Planejamento: {resumoHorario}
           </Text>
         </View>
       ) : null}
 
-      {/* RF05 - Ordenação e filtros dos trajetos */}
       {Array.isArray(opcoes) && opcoes.length > 0 ? (
         <View style={styles.filtrosContainer}>
-          <Text style={styles.filtrosLabel}>
+          <Text style={[styles.filtrosLabel, { color: tema.cores.textoSecundario }]}>
             Ordenar por:
           </Text>
 
@@ -180,18 +231,19 @@ export default function ResultadoTrajetoScreen({ route, navigation }) {
                   key={opcao.id}
                   style={[
                     styles.chip,
-                    ativo && styles.chipAtivo,
+                    {
+                      backgroundColor: ativo ? tema.cores.primaria : tema.cores.pill,
+                      borderColor: ativo ? tema.cores.primaria : tema.cores.borda,
+                    },
                   ]}
-                  onPress={() =>
-                    setCriterioOrdenacao(opcao.id)
-                  }
+                  onPress={() => setCriterioOrdenacao(opcao.id)}
                   accessibilityRole="button"
                   accessibilityState={{ selected: ativo }}
                 >
                   <Text
                     style={[
                       styles.chipTexto,
-                      ativo && styles.chipTextoAtivo,
+                      { color: ativo ? tema.cores.primariaTextoNoBotao : tema.cores.textoSecundario },
                     ]}
                   >
                     {opcao.label}
@@ -203,21 +255,23 @@ export default function ResultadoTrajetoScreen({ route, navigation }) {
             <TouchableOpacity
               style={[
                 styles.chip,
-                styles.chipFiltro,
-                somenteDiretos && styles.chipFiltroAtivo,
+                {
+                  backgroundColor: somenteDiretos ? tema.cores.primaria : tema.cores.pill,
+                  borderColor: somenteDiretos ? tema.cores.primaria : tema.cores.borda,
+                },
               ]}
-              onPress={() =>
-                setSomenteDiretos((atual) => !atual)
-              }
+              onPress={() => setSomenteDiretos((atual) => !atual)}
               accessibilityRole="button"
-              accessibilityState={{
-                selected: somenteDiretos,
-              }}
+              accessibilityState={{ selected: somenteDiretos }}
             >
               <Text
                 style={[
                   styles.chipTexto,
-                  somenteDiretos && styles.chipTextoAtivo,
+                  {
+                    color: somenteDiretos
+                      ? tema.cores.primariaTextoNoBotao
+                      : tema.cores.textoSecundario,
+                  },
                 ]}
               >
                 Somente diretos
@@ -230,16 +284,21 @@ export default function ResultadoTrajetoScreen({ route, navigation }) {
       {Array.isArray(opcoes) &&
       opcoes.length > 0 &&
       opcoesExibidas.length === 0 ? (
-        <View style={styles.estadoVazioFiltro}>
-          <Text style={styles.estadoVazioTexto}>
+        <View
+          style={[
+            styles.estadoVazioFiltro,
+            { backgroundColor: tema.cores.superficie, borderColor: tema.cores.borda },
+          ]}
+        >
+          <Text style={[styles.estadoVazioTexto, { color: tema.cores.textoSecundario }]}>
             Nenhuma opção direta encontrada para este trajeto.
           </Text>
 
           <TouchableOpacity
-            style={styles.botaoLimparFiltro}
+            style={[styles.botaoLimparFiltro, { backgroundColor: tema.cores.primaria }]}
             onPress={() => setSomenteDiretos(false)}
           >
-            <Text style={styles.botaoLimparFiltroTexto}>
+            <Text style={[styles.botaoLimparFiltroTexto, { color: tema.cores.primariaTextoNoBotao }]}>
               Mostrar todas as opções
             </Text>
           </TouchableOpacity>
@@ -258,209 +317,96 @@ export default function ResultadoTrajetoScreen({ route, navigation }) {
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#F5F5F5',
-    padding: 16,
-  },
-
-  titulo: {
-    fontSize: 22,
-    fontWeight: 'bold',
-    color: '#006666',
-    marginBottom: 12,
-  },
-
+  container: { flex: 1, padding: 16 },
+  titulo: { fontSize: 22, fontWeight: '700', marginBottom: 12 },
   resumoTrajeto: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    backgroundColor: '#FFF7E6',
-    padding: 12,
-    borderRadius: 8,
+    padding: 13,
+    borderRadius: 14,
     borderWidth: 1,
-    borderColor: '#F3D9A4',
     marginBottom: 12,
   },
-
-  resumoTrajetoTexto: {
-    flex: 1,
-    fontSize: 14,
-    fontWeight: '600',
-    color: '#333',
-    marginRight: 10,
-  },
-
-  // RF06 - Planejamento por horário
-
+  resumoTrajetoTexto: { flex: 1, fontSize: 14, fontWeight: '600', marginRight: 10 },
   planejamentoBadge: {
     alignSelf: 'flex-start',
-    backgroundColor: '#E0F2F1',
-    borderRadius: 16,
+    borderRadius: 999,
     paddingHorizontal: 12,
     paddingVertical: 6,
     marginBottom: 12,
   },
-
-  planejamentoBadgeTexto: {
-    fontSize: 13,
-    fontWeight: '600',
-    color: '#006666',
-  },
-
-  // RF05 - Ordenação e filtros
-
-  filtrosContainer: {
-    marginBottom: 12,
-  },
-
-  filtrosLabel: {
-    fontSize: 13,
-    fontWeight: '600',
-    color: '#555',
-    marginBottom: 8,
-  },
-
-  chipsRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-    paddingRight: 8,
-  },
-
-  chip: {
-    backgroundColor: '#FFF',
-    borderWidth: 1,
-    borderColor: '#CBD5E1',
-    borderRadius: 20,
-    paddingHorizontal: 14,
-    paddingVertical: 8,
-  },
-
-  chipAtivo: {
-    backgroundColor: '#006666',
-    borderColor: '#006666',
-  },
-
-  chipFiltro: {
-    borderColor: '#0F766E',
-  },
-
-  chipFiltroAtivo: {
-    backgroundColor: '#0F766E',
-    borderColor: '#0F766E',
-  },
-
-  chipTexto: {
-    fontSize: 13,
-    fontWeight: '600',
-    color: '#334155',
-  },
-
-  chipTextoAtivo: {
-    color: '#FFF',
-  },
-
-  // Cards dos trajetos
-
+  planejamentoBadgeTexto: { fontSize: 12, fontWeight: '700' },
+  filtrosContainer: { marginBottom: 12 },
+  filtrosLabel: { fontSize: 12, fontWeight: '600', marginBottom: 8 },
+  chipsRow: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingRight: 8 },
+  chip: { borderWidth: 1, borderRadius: 999, paddingHorizontal: 14, paddingVertical: 8 },
+  chipTexto: { fontSize: 12, fontWeight: '700' },
   card: {
-    backgroundColor: '#FFF',
     padding: 16,
-    borderRadius: 8,
+    borderRadius: 16,
+    borderWidth: 1,
     marginBottom: 12,
-    elevation: 2,
   },
-
-  cardComAlerta: {
-    backgroundColor: '#FFFBEB',
-    borderLeftWidth: 4,
-    borderLeftColor: '#D97706',
-  },
-
   seloMelhor: {
     alignSelf: 'flex-start',
-    backgroundColor: '#E0F2F1',
-    borderRadius: 12,
+    borderRadius: 999,
     paddingHorizontal: 10,
-    paddingVertical: 3,
+    paddingVertical: 4,
     marginBottom: 8,
   },
-
-  seloMelhorTexto: {
-    fontSize: 11,
-    fontWeight: '700',
-    color: '#006666',
-  },
-
+  seloMelhorTexto: { fontSize: 11, fontWeight: '700' },
   headerCard: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: 10,
+    marginBottom: 8,
   },
-
-  tempoTotal: {
-    fontSize: 20,
-    fontWeight: 'bold',
-    color: '#006666',
-  },
-
-  horario: {
-    fontSize: 14,
-    color: '#666',
-  },
-
-  detalhes: {
+  tempoTotal: { fontSize: 23, fontWeight: '700' },
+  horario: { fontSize: 14, fontWeight: '600', fontVariant: ['tabular-nums'] },
+  detalhes: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: 8 },
+  detalheTexto: { fontSize: 14, fontWeight: '600' },
+  caminhadaTexto: { fontSize: 13 },
+  trechosRow: {
     flexDirection: 'row',
     alignItems: 'center',
     flexWrap: 'wrap',
-    gap: 8,
+    gap: 6,
+    borderTopWidth: 1,
+    marginTop: 10,
+    paddingTop: 10,
   },
-
-  detalheTexto: {
-    fontSize: 14,
-    color: '#333',
-    fontWeight: '500',
-  },
-
-  caminhadaTexto: {
-    fontSize: 13,
-    color: '#555',
-  },
-
-  alertaResumo: {
-    fontSize: 12,
-    color: '#92400E',
-    marginTop: 6,
-  },
-
-  // Estado vazio após aplicação do filtro
-
-  estadoVazioFiltro: {
-    backgroundColor: '#FFF',
+  setaTrecho: { fontSize: 14, fontWeight: '700' },
+  pilulaPe: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
     borderRadius: 8,
+    borderWidth: 1,
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+  },
+  pilulaPeTexto: { fontSize: 11, fontWeight: '600' },
+  pilulaLinha: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    borderRadius: 8,
+    borderWidth: 1,
+    paddingRight: 9,
+    paddingLeft: 5,
+    paddingVertical: 4,
+  },
+  fileteLinha: { width: 4, height: 14, borderRadius: 2, marginRight: 6 },
+  pilulaLinhaTexto: { fontSize: 12, fontWeight: '700', fontVariant: ['tabular-nums'] },
+  alertaResumo: { fontSize: 12, marginTop: 6, fontWeight: '600' },
+  estadoVazioFiltro: {
+    borderRadius: 16,
+    borderWidth: 1,
     padding: 20,
     alignItems: 'center',
     marginTop: 8,
   },
-
-  estadoVazioTexto: {
-    fontSize: 14,
-    color: '#555',
-    textAlign: 'center',
-    marginBottom: 12,
-  },
-
-  botaoLimparFiltro: {
-    backgroundColor: '#006666',
-    borderRadius: 8,
-    paddingHorizontal: 16,
-    paddingVertical: 10,
-  },
-
-  botaoLimparFiltroTexto: {
-    color: '#FFF',
-    fontSize: 14,
-    fontWeight: '600',
-  },
+  estadoVazioTexto: { fontSize: 14, textAlign: 'center', marginBottom: 12 },
+  botaoLimparFiltro: { borderRadius: 12, paddingHorizontal: 16, paddingVertical: 10 },
+  botaoLimparFiltroTexto: { fontSize: 14, fontWeight: '700' },
 });
