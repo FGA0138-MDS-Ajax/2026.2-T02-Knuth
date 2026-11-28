@@ -123,7 +123,7 @@ export default function ResultadoTrajetoScreen({ route, navigation }) {
             <View style={[styles.trechosRow, { borderTopColor: tema.cores.divisor }]}>
               {etapas.slice(0, 4).map((etapa, idx) => {
                 const isOnibus = etapa.tipo === 'ONIBUS';
-                const corTrecho = obterCorLinha(etapa.cor);
+                const corTrecho = obterCorLinha(etapa.cor, etapa.operadora);
                 return (
                   <React.Fragment key={`${etapa.ordem || idx}-${idx}`}>
                     {idx > 0 ? (

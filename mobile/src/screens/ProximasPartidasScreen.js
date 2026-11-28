@@ -81,7 +81,7 @@ export default function ProximasPartidasScreen({ route, navigation }) {
   const renderPartida = ({ item, index }) => {
     const sentidoTexto = item.sentido === 'VOLTA' ? 'Volta' : 'Ida';
     const tempoRestante = formatarTempoRestante(item.minutosRestantes);
-    const corBarra = obterCorLinha(item.cor);
+    const corBarra = obterCorLinha(item.cor, item.operadora);
     const urgente = Number(item.minutosRestantes) <= 10;
     const ultima = index === partidas.length - 1;
 

@@ -39,7 +39,7 @@ export default function BarraProporcionalViagem({ etapas = [], duracaoTotal = 0 
           const isOnibus = etapa?.tipo === 'ONIBUS';
           const mins = Math.max(2, Number(etapa?.duracaoMinutos) || 3);
           const flexPeso = Math.max(1, Math.round((mins / baseTotal) * 100));
-          const corOnibus = obterCorLinha(etapa?.cor);
+          const corOnibus = obterCorLinha(etapa?.cor, etapa?.operadora);
 
           return (
             <View

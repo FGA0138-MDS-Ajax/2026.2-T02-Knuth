@@ -12,11 +12,20 @@ describe('formatarMetadadosLinha', () => {
       expect(obterCorLinha('2e7d32')).toBe('#2E7D32');
     });
 
-    it('usa a cor padrão #006666 para branco, nulo ou formato inválido', () => {
+    it('usa a cor padrão #006666 para branco, nulo ou formato inválido sem operadora', () => {
       expect(obterCorLinha('#FFFFFF')).toBe('#006666');
       expect(obterCorLinha('FFFFFF')).toBe('#006666');
       expect(obterCorLinha(null)).toBe('#006666');
       expect(obterCorLinha('azul')).toBe('#006666');
+    });
+
+    it('aplica a cor da bacia SEMOB quando o GTFS retorna branco ou vazio e há operadora', () => {
+      expect(obterCorLinha('#FFFFFF', 'VIAÇÃO PIRACICABANA - BACIA 01')).toBe('#1565C0');
+      expect(obterCorLinha('#FFFFFF', 'VIAÇÃO PIONEIRA BACIA - 02')).toBe('#1B7A4A');
+      expect(obterCorLinha(null, 'URBI - MOBILID. URBANA - BACIA 03')).toBe('#B87503');
+      expect(obterCorLinha('', 'AUTO VIAÇÃO MARECHAL - BACIA 04')).toBe('#C75000');
+      expect(obterCorLinha('#FFFFFF', 'EXPRESSO SÃO JOSÉ BACIA - 05')).toBe('#8E244D');
+      expect(obterCorLinha('#FFFFFF', 'KAWAN QUEIROZ CARVALHO')).toBe('#0D7A5F');
     });
   });
 

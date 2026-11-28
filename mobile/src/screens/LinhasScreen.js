@@ -213,7 +213,7 @@ export default function LinhasScreen({ navigation }) {
           const temAlerta = Boolean(
             item.afetadaPorAlerta || (Array.isArray(item.alertas) && item.alertas.length > 0)
           );
-          const corBarra = obterCorLinha(item.cor);
+          const corBarra = obterCorLinha(item.cor, item.operadora);
           const tarifaFormatada = formatarTarifa(item.tarifa);
           const operadoraFormatada = formatarOperadora(item.operadora);
           const ultima = index === linhasFiltradas.length - 1;
