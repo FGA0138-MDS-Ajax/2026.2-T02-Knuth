@@ -1,5 +1,5 @@
 import React from 'react';
-import { StatusBar } from 'expo-status-bar';
+import { StatusBar } from 'react-native';
 import { registerRootComponent } from 'expo';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
@@ -43,7 +43,10 @@ function NavegadorApp() {
 
   return (
     <>
-      <StatusBar style={modo === 'CLARO' ? 'dark' : 'light'} />
+      <StatusBar
+        barStyle={modo === 'CLARO' ? 'dark-content' : 'light-content'}
+        backgroundColor={tema.cores.fundo}
+      />
       <NavigationContainer>
         <Stack.Navigator
           initialRouteName="HomeEspacial"
