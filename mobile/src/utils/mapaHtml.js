@@ -198,10 +198,11 @@ export function gerarHtmlMapaLeaflet({
     pontoUsuario: usuarioValido,
   }).replace(/</g, '\\u003c');
   const escuro = modo !== 'CLARO';
-  const tileUrl = escuro
-    ? 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png'
-    : 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png';
+  const tileUrl = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
   const fundoMapa = escuro ? '#0B100E' : '#E8EFEA';
+  const filtroTiles = escuro
+    ? 'invert(100%) hue-rotate(180deg) brightness(88%) contrast(92%) saturate(65%)'
+    : 'saturate(85%) brightness(102%) contrast(96%)';
 
   return `<!DOCTYPE html>
 <html lang="pt-BR">
@@ -220,6 +221,9 @@ export function gerarHtmlMapaLeaflet({
       touch-action: none;
       overscroll-behavior: none;
       font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .leaflet-tile-pane {
+      filter: ${filtroTiles};
     }
     .marcador-pin {
       display: flex;
@@ -269,7 +273,7 @@ export function gerarHtmlMapaLeaflet({
 
       L.tileLayer('${tileUrl}', {
         maxZoom: 19,
-        attribution: '&copy; OpenStreetMap &copy; CARTO'
+        attribution: '&copy; OpenStreetMap'
       }).addTo(map);
 
       var limites = [];
