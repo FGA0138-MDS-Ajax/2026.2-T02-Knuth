@@ -1,10 +1,16 @@
-
 import React from 'react';
-import { render, screen, fireEvent, waitFor } from '@testing-library/react-native';
+import {
+  render,
+  screen,
+  fireEvent,
+  waitFor,
+} from '@testing-library/react-native';
+
 import LinhasScreen from '../../screens/LinhasScreen';
 import { getLinhas } from '../../services/api';
 
-// Mocks das dependências externas
+// ----- Mocks -----
+
 jest.mock('../../services/api');
 
 jest.mock('../../utils/buscasRecentesStorage', () => ({
@@ -16,7 +22,30 @@ jest.mock('@expo/vector-icons', () => ({
   Ionicons: 'Ionicons',
 }));
 
-describe('Integração: Tela de Linhas Mobile', () => {
+// ----- Dados de teste -----
+
+const linhasMock = [
+  {
+    id: '1',
+    codigo: '0.600',
+    nome: 'Planaltina',
+    cor: '#FFF',
+    afetadaPorAlerta: false,
+    alertas: [],
+  },
+  {
+    id: '2',
+    codigo: '0.110',
+    nome: 'UnB',
+    cor: '#FFF',
+    afetadaPorAlerta: false,
+    alertas: [],
+  },
+];
+
+// ----- Testes -----
+
+describe('Integração - Tela de Linhas Mobile', () => {
   const mockNavigate = jest.fn();
 
   const mockNavigation = {
@@ -27,91 +56,127 @@ describe('Integração: Tela de Linhas Mobile', () => {
 
   beforeEach(() => {
     jest.clearAllMocks();
-
-    // Simula o retorno da API com duas linhas fictícias
-    getLinhas.mockResolvedValue([
-      {
-        id: '1',
-        codigo: '0.600',
-        nome: 'Planaltina',
-        cor: '#FFF',
-        afetadaPorAlerta: false,
-        alertas: [],
-      },
-      {
-        id: '2',
-        codigo: '0.110',
-        nome: 'UnB',
-        cor: '#FFF',
-        afetadaPorAlerta: false,
-        alertas: [],
-      },
-    ]);
+    getLinhas.mockResolvedValue(linhasMock);
   });
 
-  it('Deve buscar os dados na API e renderizar a lista de linhas na tela', async () => {
-    render(<LinhasScreen navigation={mockNavigation} />);
+  // Função auxiliar para renderizar a tela
+  function renderizarTela() {
+    return render(
+      <LinhasScreen navigation={mockNavigation} />
+    );
+  }
 
-    expect(screen.getByText('Carregando linhas...')).toBeTruthy();
+  it('Deve apresentar o estado de carregamento', async () => {
+    renderizarTela();
 
-    await waitFor(() => {
-      expect(screen.getByText('0.600')).toBeTruthy();
-      expect(screen.getByText('Planaltina')).toBeTruthy();
-      expect(screen.getByText('0.110')).toBeTruthy();
-      expect(screen.getByText('UnB')).toBeTruthy();
-    });
+    expect(
+      screen.getByText('Carregando linhas...')
+    ).toBeTruthy();
+
+    await screen.findByText('0.600');
+
+    expect(
+      screen.queryByText('Carregando linhas...')
+    ).toBeNull();
   });
 
-  it('Deve filtrar a lista em tempo real quando o usuário digita na barra de busca', async () => {
-    render(<LinhasScreen navigation={mockNavigation} />);
+  it('Deve consultar a API e renderizar as linhas retornadas', async () => {
+    renderizarTela();
 
-    await waitFor(() => {
-      expect(screen.getByText('0.600')).toBeTruthy();
-    });
+    await screen.findByText('0.600');
 
-    const inputBusca = screen.getByPlaceholderText(
+    expect(getLinhas).toHaveBeenCalled();
+
+    expect(screen.getByText('0.600')).toBeTruthy();
+    expect(screen.getByText('Planaltina')).toBeTruthy();
+    expect(screen.getByText('0.110')).toBeTruthy();
+    expect(screen.getByText('UnB')).toBeTruthy();
+  });
+
+  it('Deve filtrar as linhas pelo número', async () => {
+    renderizarTela();
+
+    await screen.findByText('0.600');
+
+    const input = screen.getByPlaceholderText(
       'Pesquisar por número ou nome...'
     );
 
-    fireEvent.changeText(inputBusca, '0.110');
+    fireEvent.changeText(input, '0.110');
 
     expect(screen.queryByText('0.600')).toBeNull();
     expect(screen.getByText('0.110')).toBeTruthy();
+    expect(screen.getByText('UnB')).toBeTruthy();
   });
 
-  it('Deve exibir a mensagem de vazio quando a busca não encontrar nenhuma linha', async () => {
-    render(<LinhasScreen navigation={mockNavigation} />);
+  it('Deve filtrar as linhas pelo nome', async () => {
+    renderizarTela();
 
-    await waitFor(() => {
-      expect(screen.getByText('0.600')).toBeTruthy();
-    });
+    await screen.findByText('0.600');
 
-    const inputBusca = screen.getByPlaceholderText(
+    const input = screen.getByPlaceholderText(
       'Pesquisar por número ou nome...'
     );
 
-    fireEvent.changeText(inputBusca, 'Linha Fantasma');
+    fireEvent.changeText(input, 'Planaltina');
 
-    expect(
-      screen.getByText('Nenhuma linha encontrada para "Linha Fantasma"')
-    ).toBeTruthy();
+    expect(screen.getByText('0.600')).toBeTruthy();
+    expect(screen.getByText('Planaltina')).toBeTruthy();
+    expect(screen.queryByText('0.110')).toBeNull();
   });
 
-  it('Deve navegar para a tela de Horários ao clicar no card de uma linha', async () => {
-    render(<LinhasScreen navigation={mockNavigation} />);
+  it('Deve exibir uma mensagem quando não encontrar resultados', async () => {
+    renderizarTela();
+
+    await screen.findByText('0.600');
+
+    const input = screen.getByPlaceholderText(
+      'Pesquisar por número ou nome...'
+    );
+
+    fireEvent.changeText(input, 'Linha Fantasma');
+
+    expect(
+      screen.getByText(
+        'Nenhuma linha encontrada para "Linha Fantasma"'
+      )
+    ).toBeTruthy();
+
+    expect(screen.queryByText('0.600')).toBeNull();
+    expect(screen.queryByText('0.110')).toBeNull();
+  });
+
+  it('Deve restaurar a lista ao limpar a pesquisa', async () => {
+    renderizarTela();
+
+    await screen.findByText('0.600');
+
+    const input = screen.getByPlaceholderText(
+      'Pesquisar por número ou nome...'
+    );
+
+    fireEvent.changeText(input, '0.110');
+
+    expect(screen.queryByText('0.600')).toBeNull();
+
+    fireEvent.changeText(input, '');
+
+    expect(screen.getByText('0.600')).toBeTruthy();
+    expect(screen.getByText('0.110')).toBeTruthy();
+  });
+
+  it('Deve solicitar a navegação para a tela de horários', async () => {
+    renderizarTela();
+
+    const linha = await screen.findByText('0.600');
+
+    fireEvent.press(linha);
 
     await waitFor(() => {
-      expect(screen.getByText('0.600')).toBeTruthy();
-    });
-
-    const linhaCard = screen.getByText('0.600');
-
-    fireEvent.press(linhaCard);
-
-    await waitFor(() => {
-      expect(mockNavigate).toHaveBeenCalledWith('Horarios', {
-        linhaId: '1',
-      });
+      expect(mockNavigate).toHaveBeenCalledWith(
+        'Horarios',
+        { linhaId: '1' }
+      );
     });
   });
 });
