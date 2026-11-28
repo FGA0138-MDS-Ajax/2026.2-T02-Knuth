@@ -166,7 +166,7 @@ describe('ConfiguracoesScreen', () => {
       expect(navigation.navigate).toHaveBeenCalledWith('Favoritos');
     });
 
-    it('"Tema do aplicativo" alterna entre Escuro e Claro', async () => {
+    it('"Tema do aplicativo" alterna entre Claro e Escuro', async () => {
       const tela = render(
         <TemaProvider>
           <ConfiguracoesScreen navigation={navigation} />
@@ -174,9 +174,9 @@ describe('ConfiguracoesScreen', () => {
       );
       await waitFor(() => expect(AsyncStorage.getItem).toHaveBeenCalledWith(USUARIO_KEY));
 
-      expect(tela.getByText('Escuro')).toBeTruthy();
-      fireEvent.press(tela.getByText('Tema do aplicativo'));
       expect(tela.getByText('Claro')).toBeTruthy();
+      fireEvent.press(tela.getByText('Tema do aplicativo'));
+      expect(tela.getByText('Escuro')).toBeTruthy();
     });
   });
 

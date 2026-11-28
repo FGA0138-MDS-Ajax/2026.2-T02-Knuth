@@ -26,14 +26,14 @@ describe('TemaProvider e useTema', () => {
     AsyncStorage.setItem.mockResolvedValue();
   });
 
-  it('retorna TEMA_ESCURO como fallback seguro fora do provider', () => {
+  it('retorna TEMA_CLARO (Concreto Solar) como padrão fora do provider', () => {
     const { getByTestId } = render(<ConsumidorTema />);
-    expect(getByTestId('modo-atual').children[0]).toBe('ESCURO');
-    expect(getByTestId('cor-fundo').children[0]).toBe(TEMA_ESCURO.cores.fundo);
+    expect(getByTestId('modo-atual').children[0]).toBe('CLARO');
+    expect(getByTestId('cor-fundo').children[0]).toBe(TEMA_CLARO.cores.fundo);
   });
 
   it('carrega o tema salvo do AsyncStorage e alterna entre ESCURO e CLARO', async () => {
-    AsyncStorage.getItem.mockResolvedValue('CLARO');
+    AsyncStorage.getItem.mockResolvedValue('ESCURO');
 
     const { getByTestId } = render(
       <TemaProvider>
@@ -42,12 +42,12 @@ describe('TemaProvider e useTema', () => {
     );
 
     await waitFor(() =>
-      expect(getByTestId('modo-atual').children[0]).toBe('CLARO')
+      expect(getByTestId('modo-atual').children[0]).toBe('ESCURO')
     );
-    expect(getByTestId('cor-fundo').children[0]).toBe(TEMA_CLARO.cores.fundo);
+    expect(getByTestId('cor-fundo').children[0]).toBe(TEMA_ESCURO.cores.fundo);
 
     fireEvent.press(getByTestId('alternar-tema'));
-    expect(getByTestId('modo-atual').children[0]).toBe('ESCURO');
-    expect(AsyncStorage.setItem).toHaveBeenCalledWith('@rotasdf_tema', 'ESCURO');
+    expect(getByTestId('modo-atual').children[0]).toBe('CLARO');
+    expect(AsyncStorage.setItem).toHaveBeenCalledWith('@rotasdf_tema', 'CLARO');
   });
 });
