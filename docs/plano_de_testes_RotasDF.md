@@ -330,7 +330,8 @@ As indicações `RFxx` associadas aos componentes e às suítes são referência
 
 | Tela / Componente | Caso / cenário | Resultado esperado |
 |---|---|---|
-| `theme` (`TemaProvider` e `useTema`) | Fallback seguro fora do provider, carregamento da preferência em `AsyncStorage` (`@rotasdf_tema`) e alternância entre `ESCURO` e `CLARO`. | Retorna `TEMA_ESCURO` por padrão, aplica o tema salvo ao inicializar e persiste o modo escolhido ao chamar `alternarTema`. |
+| `theme` (`TemaProvider` e `useTema`) | Fallback seguro fora do provider, carregamento da preferência em `AsyncStorage` (`@rotasdf_tema`) e alternância entre `CLARO` (Concreto Solar) e `ESCURO` (Noite no Eixo). | Retorna `TEMA_CLARO` por padrão, aplica o tema salvo ao inicializar e persiste o modo escolhido ao chamar `alternarTema`. |
+| `LogoRotasDF` e `BarraProporcionalViagem` | Renderização da marca `Rotas [DF]` (variantes padrão, shell e somente símbolo) e barra proporcional de etapas de trajeto. | Exibe símbolo em S e wordmark `Rotas`/`DF` com subtítulo opcional, oculta texto em `somenteSimbolo`, renderiza segmentos proporcionais de ônibus/caminhada e retorna nulo quando não há etapas. |
 | `HomeEspacialScreen` e `MenuLateralConfiguracoes` | Mapa espacial inicial, botão de menu lateral (`3 tracinhos`) no canto superior esquerdo, sino de alertas no canto superior direito, gaveta *"Para onde vamos?"*, atalhos rápidos (`Favoritos` / destinos) e `FavoritosSecao`. | Exibe mapa inicial sem bloco de estimativa GPS, abre o *drawer* lateral com opções de configurações/tema/navegação ao tocar no menu, navega para `BuscarTrajeto`, `Favoritos` e `Alertas` e exibe os favoritos salvos do passageiro. |
 | `AlertaBanner` e `AlertaBadge` (RF14) | Renderização de banners e badges de sinalização de alertas (RF14). | Exibe cores e rótulos por tipo (`Desvio`, `Suspensão`, `Paralisação`, `Alteração de Horário`), contagem de múltiplos alertas, oculta quando não há alertas e aciona `onPress` para detalhes. |
 | `LinhasScreen` (RF07, RF14, RF18) | Carregamento, filtro, listagem frameless, navegação (ação rápida e dock), sinalização de alertas (RF14) e buscas recentes de linhas (RF18). | Exibe indicador de carregamento, permite filtrar por código ou nome, destaca linhas com `afetadaPorAlerta` (`AlertaBadge`), navega para `Alertas` e exibe chips clicáveis de buscas recentes para repetir a consulta ou abrir horários. |
@@ -371,6 +372,10 @@ As indicações `RFxx` associadas aos componentes e às suítes são referência
 ---
 
 ## 6. Testes de integração
+
+A estratégia de integração contempla duas suítes distintas: uma da API, com PostgreSQL real via Testcontainers, e outra de componentes do Mobile, com dependências externas simuladas. A reformulação amplia os cenários positivos e negativos do módulo de linhas, passando de 7 para 15 casos de teste distribuídos entre as duas suítes.
+
+**Data de referência da atualização:** 28/11/2026. A quantidade de casos descritos não corresponde necessariamente à quantidade de casos aprovados.
 
 ### 6.1. Integração da API com PostgreSQL usando Testcontainers (RF07, RF08, RF10)
 
@@ -431,19 +436,28 @@ Após a execução:
 
 - O container PostgreSQL é interrompido **depois** do encerramento das conexões, evitando o erro `57P01` de conexão terminada durante a parada do banco.
 
-#### 6.1.5. Resultado observado na execução local
+#### 6.1.5. Resultados de execução e situação atual
 
-Na versão anterior, em **22/11/2026**, a suíte `api/src/tests/Integração/linhas.integration.test.js` foi executada com Jest, Supertest e PostgreSQL temporário via Testcontainers. O resultado informado pelo Jest foi **PASS**, com tempo de aproximadamente **5,152 segundos**.
+Em **22/11/2026**, a versão anterior da suíte `api/src/tests/Integração/linhas.integration.test.js` foi executada localmente com Jest, Supertest e PostgreSQL via Testcontainers, obtendo `PASS` nos três casos existentes, em aproximadamente 5,152 segundos.
 
-| Caso de teste | Resultado |
+| Caso da versão anterior | Resultado histórico |
 |---|---|
 | `GET /api/v1/linhas?busca=0.600` | Aprovado |
 | `GET /api/v1/linhas/1/itinerario` | Aprovado |
 | `GET /api/v1/linhas/1/horarios` | Aprovado |
 
-**Resultado histórico:** 1 suíte aprovada e 3 casos de teste aprovados na versão anterior. A mensagem informativa do `dotenv` exibida no console não altera o resultado `PASS`. Este resultado comprova a execução **local** daquela versão, não uma aprovação no GitHub Actions.
+Na versão reformulada, em 28/11/2026, foi realizada uma nova tentativa de execução local. O Jest registrou `FAIL` em 5,391 segundos devido ao erro `Could not find a working container runtime strategy`, ocorrido no `beforeAll()`, durante a inicialização do PostgreSQL pelo Testcontainers.
 
-Na tentativa de execução da versão reformulada, o Jest registrou `FAIL` (5,391 segundos) para os 8 casos, devido à falha de inicialização do container no `beforeAll()`: `Could not find a working container runtime strategy`. Nenhuma requisição HTTP dos casos foi executada. A validação funcional dos 8 casos permanece pendente de nova execução com o Docker acessível.
+| Versão | Suítes | Casos | Resultado observado |
+|---|---:|---:|---|
+| Anterior | 1 | 3 | 3 aprovados localmente |
+| Reformulada | 1 | 8 | Execução bloqueada na preparação do ambiente |
+
+Embora o Jest tenha indicado falha nos oito casos, nenhuma requisição HTTP foi executada. Assim, o resultado não comprova uma falha funcional da API nem a aprovação dos novos cenários.
+
+**Situação atual:** a validação dos oito casos depende de uma nova execução com o Docker acessível. O resultado histórico da versão anterior não deve ser contabilizado como aprovação da versão reformulada ou do CI.
+
+Para repetir a validação, recomenda-se iniciar o Docker Desktop (ou outro runtime compatível), verificar a disponibilidade do Docker com `docker info` e executar `npm run test:integracao` no diretório `api`. Registrar a data, o commit e o resultado do Jest após a execução.
 
 ### 6.2. Integração de componentes do Mobile — `LinhasScreen` (RF07, RF10 — parcial)
 
@@ -461,13 +475,13 @@ O teste de integração do Mobile, apresentado no arquivo `linhas.integration.te
 | 6. Limpeza da pesquisa | Filtrar por `0.110` e limpar o campo de busca (RF07). | Restaura a exibição das duas linhas. |
 | 7. Navegação | Pressionar o card da linha `0.600` (RF10 — parcial). | Solicita a navegação para `Horarios`, com `{ linhaId: '1' }`. |
 
-**Escopo e limitações:** são 7 casos escritos para a integração de componentes da interface, **não** para integração real Mobile–API–PostgreSQL. A navegação é simulada e não verifica a renderização da tela de horários. Nenhum banco de dados ou Docker é necessário nessa suíte. A aprovação dos 7 casos da versão reformulada ainda não foi demonstrada por um log de execução.
+**Escopo e limitações:** são 7 casos escritos para a integração de componentes da interface, **não** para integração real Mobile–API–PostgreSQL. A navegação é simulada e não verifica a renderização da tela de horários. Nenhum banco de dados ou Docker é necessário nessa suíte. A suíte foi ampliada de 4 para 7 casos. Até a data de referência desta atualização, não há log de execução que comprove a aprovação dos sete casos da versão reformulada. Para validá-los, executar `npm run test:integracao` no diretório `mobile` e registrar o resultado do Jest, a data e o commit correspondente.
 
 Os caminhos relativos dos imports e mocks precisam corresponder à estrutura real do projeto Mobile. O diretório `Integração` e o padrão de nome `*.integration.test.js` devem coincidir com a configuração do Jest.
 
 ### 6.3. Separação de execução por tipo de teste
 
-A execução isolada facilita o diagnóstico e evita que testes dependentes de PostgreSQL/Docker sejam iniciados durante a suíte unitária. Abaixo estão os **scripts sugeridos** para os respectivos arquivos `package.json`; a aplicação efetiva dessas alterações deve ser conferida no repositório.
+A execução isolada facilita o diagnóstico e evita que testes dependentes de PostgreSQL/Docker sejam iniciados durante a suíte unitária. Abaixo estão os **scripts de referência** para os respectivos arquivos `package.json`. O comando `npm run test:integracao` já foi utilizado na API; a configuração completa dos scripts e sua aplicação no Mobile ainda devem ser conferidas no repositório.
 
 **API — seção `scripts` do `api/package.json`:**
 
@@ -500,25 +514,43 @@ Os comandos foram separados por diretório: executar o script de integração da
 
 ### 6.4. Estado da integração com CI/CD
 
-- **Testes comuns:** os workflows que usam `npm test` passam a executar apenas os testes não excluídos quando os scripts acima estiverem aplicados.
+A execução automatizada das suítes de integração deve ser avaliada separadamente dos testes comuns e dos testes de sistema.
 
-- **Testes de sistema da API:** há configuração documentada em `ci-sistema-api.yml`, que utiliza `npm run test:sistema` e um serviço PostgreSQL.
+| Conjunto | Comando | Situação / condição de execução |
+|---|---|---|
+| Integração da API | `npm run test:integracao` | Execução local da versão reformulada bloqueada no Testcontainers; job e resultado no GitHub Actions ainda não confirmados. Requer Docker acessível. |
+| Integração do Mobile | `npm run test:integracao` | Resultado local e execução no GitHub Actions ainda não confirmados para os sete casos. Não requer Docker. |
 
-- **Integração da API:** a versão anterior (3 casos) foi aprovada localmente; a versão reformulada (8 casos) teve a execução bloqueada pela falha de inicialização do container e requer nova validação. Ainda é necessário **confirmar ou configurar** no GitHub Actions um job que execute `npm run test:integracao` em ambiente com Docker e as dependências instaladas com `npm ci`.
+Para incorporar ou conferir as suítes nos workflows, recomenda-se:
 
-- **Integração do Mobile:** ainda é necessário executar os sete casos localmente e adicionar ou confirmar sua execução no CI com `npm run test:integracao` no diretório `mobile`.
+1. Configurar uma versão do Node.js compatível com as dependências de cada módulo e instalar as dependências com `npm ci`.
+2. Na API, disponibilizar um runtime Docker compatível com Testcontainers e executar o script no diretório `api`.
+3. No Mobile, executar o script no diretório `mobile`, utilizando a configuração Jest do projeto.
+4. Confirmar que os filtros dos testes comuns não excluem as suítes sem que elas sejam executadas separadamente no CI.
+5. Registrar o resultado dos jobs, incluindo o commit, o total de suítes e os casos aprovados ou reprovados.
 
-**Não se deve registrar aprovação no CI de nenhuma dessas suítes de integração sem o respectivo resultado do workflow.**
+Os testes de sistema da API possuem configuração documentada em `ci-sistema-api.yml`, utilizando `npm run test:sistema` e um serviço PostgreSQL. Essa configuração não comprova, por si só, a execução das suítes de integração.
+
+**Situação do CI:** não há evidência disponível de aprovação no GitHub Actions para as duas suítes reformuladas. A confirmação depende dos logs dos respectivos workflows.
 
 ### 6.5. Quantitativo de casos de integração
 
-| Módulo | Suítes | Casos anteriores | Casos após reformulação | Situação da versão reformulada |
-|---|---:|---:|---:|---|
-| API | 1 | 3 | 8 | Validação bloqueada pela inicialização do container |
-| Mobile | 1 | 4 | 7 | Aprovação pendente de confirmação |
-| **Total** | **2** | **7** | **15** | **Pendente de validação completa** |
+| Módulo | Suítes | Casos anteriores | Casos reformulados | Casos acrescentados | Situação da versão reformulada |
+|---|---:|---:|---:|---:|---|
+| API | 1 | 3 | 8 | 5 | Validação bloqueada pela inicialização do container |
+| Mobile | 1 | 4 | 7 | 3 | Aprovação pendente de confirmação |
+| **Total** | **2** | **7** | **15** | **8** | **Pendente de validação completa** |
 
-A ampliação contempla novos cenários dos requisitos RF07, RF08 e RF10, sem representar cobertura integral desses requisitos ou aumento percentual de cobertura de código já medido.
+A ampliação corresponde à inclusão de oito casos nos dois conjuntos de integração, contemplando cenários positivos e negativos relacionados aos requisitos RF07, RF08 e RF10. Não representa uma nova medição de cobertura de código nem cobertura integral dos requisitos.
+
+#### 6.5.1. Critérios de conclusão da validação
+
+- API: os oito casos devem ser executados com PostgreSQL real e apresentar os resultados HTTP esperados.
+- Mobile: os sete casos devem validar os comportamentos descritos na seção 6.2, mantendo explícito o uso de mocks da API e da navegação.
+- Evidências: registrar separadamente os resultados locais e do CI, identificando a versão ou o commit testado.
+
+A validação de ponta a ponta entre o aplicativo instalado, a API e o PostgreSQL não faz parte dessas duas suítes. Portanto, a conclusão dos 15 casos não comprova, isoladamente, o funcionamento de toda a arquitetura.
+
 
 ---
 
