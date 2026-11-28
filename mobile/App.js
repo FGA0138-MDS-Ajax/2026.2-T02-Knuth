@@ -6,6 +6,7 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { TemaProvider, useTema } from './src/theme';
 
+import HomeEspacialScreen from './src/screens/HomeEspacialScreen';
 import LoginScreen from './src/screens/LoginScreen';
 import CadastroScreen from './src/screens/CadastroScreen';
 import RecuperarSenhaScreen from './src/screens/RecuperarSenhaScreen';
@@ -45,7 +46,7 @@ function NavegadorApp() {
       <StatusBar style={modo === 'CLARO' ? 'dark' : 'light'} />
       <NavigationContainer>
         <Stack.Navigator
-          initialRouteName="Linhas"
+          initialRouteName="HomeEspacial"
           screenOptions={{
             headerStyle: { backgroundColor: tema.cores.fundo },
             headerTintColor: tema.cores.textoPrincipal,
@@ -54,6 +55,11 @@ function NavegadorApp() {
             contentStyle: { backgroundColor: tema.cores.fundo },
           }}
         >
+        <Stack.Screen
+          name="HomeEspacial"
+          component={HomeEspacialScreen}
+          options={{ headerShown: false }}
+        />
         <Stack.Screen
           name="Linhas"
           component={LinhasScreen}

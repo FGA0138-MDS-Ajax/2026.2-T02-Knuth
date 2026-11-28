@@ -13,6 +13,8 @@ import AlertaBanner from '../components/AlertaBanner';
 import FavoritoEstrela from '../components/FavoritoEstrela';
 import FavoritosCarregador from '../components/FavoritosCarregador';
 import { formatarDuracao } from '../utils/formatarDuracao';
+import { obterCorLinha } from '../utils/formatarMetadadosLinha';
+import { useTema } from '../theme';
 
 const ROTULO_TIPO_DIA = {
   DIA_UTIL: 'Dia útil',
@@ -30,6 +32,7 @@ function formatarTempoRestante(minutos) {
 
 // RF11 - Consulta próximas partidas programadas em uma parada em ordem cronológica
 export default function ProximasPartidasScreen({ route, navigation }) {
+  const { tema } = useTema();
   const { paradaId, paradaNome, paradaCodigo } = route?.params || {};
   const [dados, setDados] = useState(null);
   const [carregando, setCarregando] = useState(true);
@@ -75,47 +78,74 @@ export default function ProximasPartidasScreen({ route, navigation }) {
   const partidas = Array.isArray(dados?.partidas) ? dados.partidas : [];
   const rotuloDia = dados?.tipoDia ? ROTULO_TIPO_DIA[dados.tipoDia] || dados.tipoDia : null;
 
-  const renderPartida = ({ item }) => {
+  const renderPartida = ({ item, index }) => {
     const sentidoTexto = item.sentido === 'VOLTA' ? 'Volta' : 'Ida';
     const tempoRestante = formatarTempoRestante(item.minutosRestantes);
+    const corBarra = obterCorLinha(item.cor);
+    const urgente = Number(item.minutosRestantes) <= 10;
+    const ultima = index === partidas.length - 1;
 
     return (
       <TouchableOpacity
-        style={styles.partidaCard}
+        style={[
+          styles.partidaItem,
+          !ultima && { borderBottomWidth: 1, borderBottomColor: tema.cores.divisor },
+        ]}
         onPress={() => navigation?.navigate('Horarios', { linhaId: item.linhaId })}
       >
-        <View style={styles.linhaBadge}>
-          <Text style={styles.linhaCodigo}>{item.linhaCodigo}</Text>
-        </View>
+        <View style={[styles.filete, { backgroundColor: corBarra }]} />
+        <Text style={[styles.linhaCodigo, { color: tema.cores.textoPrincipal }]}>
+          {item.linhaCodigo}
+        </Text>
 
         <View style={styles.partidaInfo}>
-          <Text style={styles.linhaNome} numberOfLines={2}>
+          <Text style={[styles.linhaNome, { color: tema.cores.textoPrincipal }]} numberOfLines={2}>
             {item.linhaNome}
           </Text>
-          <Text style={styles.sentidoTexto} numberOfLines={1}>
+          <Text style={[styles.sentidoTexto, { color: tema.cores.textoSecundario }]} numberOfLines={1}>
             Sentido {sentidoTexto}
             {item.destino ? ` • ${item.destino}` : ''}
           </Text>
         </View>
 
         <View style={styles.horarioColuna}>
-          <Text style={styles.horarioTexto}>{item.horario}</Text>
-          {tempoRestante ? <Text style={styles.restanteTexto}>{tempoRestante}</Text> : null}
+          <Text style={[styles.horarioTexto, { color: tema.cores.textoPrincipal }]}>
+            {item.horario}
+          </Text>
+          {tempoRestante ? (
+            <Text
+              style={[
+                styles.restanteTexto,
+                { color: urgente ? tema.cores.ambarDestaque : tema.cores.primariaSuaveTexto },
+              ]}
+            >
+              {tempoRestante}
+            </Text>
+          ) : null}
         </View>
       </TouchableOpacity>
     );
   };
 
   return (
-    <View style={styles.container}>
+    <View style={[styles.container, { backgroundColor: tema.cores.fundo }]}>
       <FavoritosCarregador navigation={navigation} />
 
-      <View style={styles.headerCard}>
+      <View
+        style={[
+          styles.headerCard,
+          { backgroundColor: tema.cores.superficie, borderColor: tema.cores.borda },
+        ]}
+      >
         <View style={styles.headerTopo}>
           <View style={styles.headerTextos}>
-            <Text style={styles.paradaNome}>{nomeExibido}</Text>
+            <Text style={[styles.paradaNome, { color: tema.cores.textoPrincipal }]}>
+              {nomeExibido}
+            </Text>
             {codigoExibido ? (
-              <Text style={styles.paradaCodigo}>Parada {codigoExibido}</Text>
+              <Text style={[styles.paradaCodigo, { color: tema.cores.textoSecundario }]}>
+                Parada {codigoExibido}
+              </Text>
             ) : null}
           </View>
           {paradaId ? (
@@ -123,19 +153,21 @@ export default function ProximasPartidasScreen({ route, navigation }) {
           ) : null}
         </View>
 
-        <View style={styles.headerRodape}>
-          <Text style={styles.referenciaTexto}>
+        <View style={[styles.headerRodape, { borderTopColor: tema.cores.divisor }]}>
+          <Text style={[styles.referenciaTexto, { color: tema.cores.textoSecundario }]}>
             {dados?.horarioReferencia
               ? `A partir de ${dados.horarioReferencia}${rotuloDia ? ` • ${rotuloDia}` : ''}`
               : 'Consultando horário atual...'}
           </Text>
           <TouchableOpacity
-            style={styles.botaoAtualizar}
+            style={[styles.botaoAtualizar, { backgroundColor: tema.cores.primariaSuave }]}
             onPress={() => carregarPartidas(true)}
             disabled={carregando || atualizando}
           >
-            <Ionicons name="refresh" size={14} color="#006666" />
-            <Text style={styles.botaoAtualizarTexto}>Atualizar</Text>
+            <Ionicons name="refresh" size={14} color={tema.cores.primariaSuaveTexto} />
+            <Text style={[styles.botaoAtualizarTexto, { color: tema.cores.primariaSuaveTexto }]}>
+              Atualizar
+            </Text>
           </TouchableOpacity>
         </View>
       </View>
@@ -148,19 +180,36 @@ export default function ProximasPartidasScreen({ route, navigation }) {
 
       {carregando ? (
         <View style={styles.centralizado}>
-          <ActivityIndicator size="large" color="#006666" />
+          <ActivityIndicator size="large" color={tema.cores.primariaViva} />
         </View>
       ) : erro ? (
-        <View style={styles.estadoCaixa}>
-          <Text style={styles.erroTexto}>{erro}</Text>
-          <TouchableOpacity style={styles.botaoTentar} onPress={() => carregarPartidas(false)}>
-            <Text style={styles.botaoTentarTexto}>Tentar novamente</Text>
+        <View
+          style={[
+            styles.estadoCaixa,
+            { backgroundColor: tema.cores.superficie, borderColor: tema.cores.borda },
+          ]}
+        >
+          <Text style={[styles.erroTexto, { color: tema.cores.perigoTexto }]}>{erro}</Text>
+          <TouchableOpacity
+            style={[styles.botaoTentar, { backgroundColor: tema.cores.primaria }]}
+            onPress={() => carregarPartidas(false)}
+          >
+            <Text style={[styles.botaoTentarTexto, { color: tema.cores.primariaTextoNoBotao }]}>
+              Tentar novamente
+            </Text>
           </TouchableOpacity>
         </View>
       ) : partidas.length === 0 ? (
-        <View style={styles.estadoCaixa}>
-          <Ionicons name="time-outline" size={36} color="#666" style={styles.iconeVazio} />
-          <Text style={styles.vazioTexto}>{dados?.mensagem || MENSAGEM_SEM_PARTIDAS}</Text>
+        <View
+          style={[
+            styles.estadoCaixa,
+            { backgroundColor: tema.cores.superficie, borderColor: tema.cores.borda },
+          ]}
+        >
+          <Ionicons name="time-outline" size={36} color={tema.cores.textoSecundario} style={styles.iconeVazio} />
+          <Text style={[styles.vazioTexto, { color: tema.cores.textoSecundario }]}>
+            {dados?.mensagem || MENSAGEM_SEM_PARTIDAS}
+          </Text>
         </View>
       ) : (
         <FlatList
@@ -177,13 +226,12 @@ export default function ProximasPartidasScreen({ route, navigation }) {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#F5F5F5', padding: 16 },
+  container: { flex: 1, padding: 16 },
   headerCard: {
-    backgroundColor: '#FFF',
-    borderRadius: 10,
+    borderRadius: 16,
+    borderWidth: 1,
     padding: 14,
     marginBottom: 14,
-    elevation: 2,
   },
   headerTopo: {
     flexDirection: 'row',
@@ -191,8 +239,8 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   headerTextos: { flex: 1, marginRight: 10 },
-  paradaNome: { fontSize: 18, fontWeight: 'bold', color: '#006666' },
-  paradaCodigo: { fontSize: 13, color: '#666', marginTop: 2 },
+  paradaNome: { fontSize: 18, fontWeight: '700' },
+  paradaCodigo: { fontSize: 13, marginTop: 2 },
   headerRodape: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -200,66 +248,62 @@ const styles = StyleSheet.create({
     marginTop: 10,
     paddingTop: 10,
     borderTopWidth: 1,
-    borderTopColor: '#EEE',
   },
-  referenciaTexto: { fontSize: 12, color: '#555', flex: 1, marginRight: 8 },
+  referenciaTexto: { fontSize: 12, flex: 1, marginRight: 8 },
   botaoAtualizar: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingVertical: 4,
+    paddingVertical: 5,
     paddingHorizontal: 10,
-    borderRadius: 14,
-    backgroundColor: '#E6F2F2',
+    borderRadius: 999,
   },
   botaoAtualizarTexto: {
     fontSize: 12,
     fontWeight: '600',
-    color: '#006666',
     marginLeft: 4,
   },
   centralizado: { flex: 1, justifyContent: 'center', alignItems: 'center' },
   estadoCaixa: {
-    backgroundColor: '#FFF',
-    borderRadius: 10,
+    borderRadius: 16,
+    borderWidth: 1,
     padding: 24,
     alignItems: 'center',
     marginTop: 12,
-    elevation: 1,
   },
   iconeVazio: { marginBottom: 10 },
-  vazioTexto: { fontSize: 15, color: '#555', textAlign: 'center', lineHeight: 22 },
-  erroTexto: { fontSize: 14, color: '#B00020', textAlign: 'center', marginBottom: 14 },
+  vazioTexto: { fontSize: 15, textAlign: 'center', lineHeight: 22 },
+  erroTexto: { fontSize: 14, textAlign: 'center', marginBottom: 14 },
   botaoTentar: {
-    backgroundColor: '#006666',
-    paddingVertical: 8,
+    paddingVertical: 9,
     paddingHorizontal: 18,
-    borderRadius: 20,
+    borderRadius: 999,
   },
-  botaoTentarTexto: { color: '#FFF', fontWeight: 'bold', fontSize: 14 },
+  botaoTentarTexto: { fontWeight: '700', fontSize: 14 },
   listaConteudo: { paddingBottom: 16 },
-  partidaCard: {
+  partidaItem: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#FFF',
-    padding: 12,
-    borderRadius: 8,
-    marginBottom: 10,
-    elevation: 2,
+    paddingVertical: 14,
+    paddingHorizontal: 4,
   },
-  linhaBadge: {
-    backgroundColor: '#006666',
-    paddingVertical: 6,
-    paddingHorizontal: 10,
-    borderRadius: 6,
+  filete: {
+    width: 5,
+    alignSelf: 'stretch',
+    minHeight: 34,
+    borderRadius: 3,
     marginRight: 12,
-    minWidth: 64,
-    alignItems: 'center',
   },
-  linhaCodigo: { color: '#FFF', fontWeight: 'bold', fontSize: 14 },
+  linhaCodigo: {
+    fontWeight: '700',
+    fontSize: 18,
+    marginRight: 12,
+    minWidth: 54,
+    fontVariant: ['tabular-nums'],
+  },
   partidaInfo: { flex: 1, marginRight: 10 },
-  linhaNome: { fontSize: 14, fontWeight: '600', color: '#333' },
-  sentidoTexto: { fontSize: 12, color: '#666', marginTop: 2 },
+  linhaNome: { fontSize: 14, fontWeight: '600' },
+  sentidoTexto: { fontSize: 12, marginTop: 2 },
   horarioColuna: { alignItems: 'flex-end' },
-  horarioTexto: { fontSize: 18, fontWeight: 'bold', color: '#006666' },
-  restanteTexto: { fontSize: 12, color: '#0F766E', fontWeight: '600', marginTop: 2 },
+  horarioTexto: { fontSize: 18, fontWeight: '700', fontVariant: ['tabular-nums'] },
+  restanteTexto: { fontSize: 12, fontWeight: '700', marginTop: 2 },
 });

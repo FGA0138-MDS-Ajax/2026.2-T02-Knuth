@@ -163,9 +163,9 @@ describe('LinhasScreen', () => {
     });
 
     it('"Alertas" leva para a tela de Alertas', async () => {
-      const { getByText } = await renderCarregada();
+      const { getAllByText } = await renderCarregada();
 
-      fireEvent.press(getByText('Alertas'));
+      fireEvent.press(getAllByText('Alertas')[0]);
 
       expect(navigation.navigate).toHaveBeenCalledWith('Alertas');
     });
