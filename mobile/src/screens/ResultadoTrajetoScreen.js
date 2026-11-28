@@ -9,6 +9,7 @@ import {
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { AlertaBadge } from '../components/AlertaBanner';
+import BarraProporcionalViagem from '../components/BarraProporcionalViagem';
 import FavoritoEstrela from '../components/FavoritoEstrela';
 import { formatarDuracao } from '../utils/formatarDuracao';
 import { formatarResumoPlanejamento } from '../utils/planejamentoHorario';
@@ -117,46 +118,48 @@ export default function ResultadoTrajetoScreen({ route, navigation }) {
         </View>
 
         {etapas.length > 0 ? (
-          <View style={[styles.trechosRow, { borderTopColor: tema.cores.divisor }]}>
-            {etapas.slice(0, 4).map((etapa, idx) => {
-              const isOnibus = etapa.tipo === 'ONIBUS';
-              const corTrecho = obterCorLinha(etapa.cor);
-              return (
-                <React.Fragment key={`${etapa.ordem || idx}-${idx}`}>
-                  {idx > 0 ? (
-                    <Text style={[styles.setaTrecho, { color: tema.cores.textoSecundario }]}>
-                      ›
-                    </Text>
-                  ) : null}
-                  {isOnibus ? (
-                    <View
-                      style={[
-                        styles.pilulaLinha,
-                        { backgroundColor: tema.cores.pill, borderColor: tema.cores.borda },
-                      ]}
-                    >
-                      <View style={[styles.fileteLinha, { backgroundColor: corTrecho }]} />
-                      <Text style={[styles.pilulaLinhaTexto, { color: tema.cores.textoPrincipal }]}>
-                        {etapa.linhaCodigo || 'Ônibus'}
+          <>
+            <BarraProporcionalViagem etapas={etapas} duracaoTotal={item.duracaoMinutos} />
+            <View style={[styles.trechosRow, { borderTopColor: tema.cores.divisor }]}>
+              {etapas.slice(0, 4).map((etapa, idx) => {
+                const isOnibus = etapa.tipo === 'ONIBUS';
+                const corTrecho = obterCorLinha(etapa.cor);
+                return (
+                  <React.Fragment key={`${etapa.ordem || idx}-${idx}`}>
+                    {idx > 0 ? (
+                      <Text style={[styles.setaTrecho, { color: tema.cores.textoSecundario }]}>
+                        ›
                       </Text>
-                    </View>
-                  ) : (
-                    <View
-                      style={[
-                        styles.pilulaPe,
-                        { backgroundColor: tema.cores.pill, borderColor: tema.cores.borda },
-                      ]}
-                    >
-                      <Ionicons name="walk" size={12} color={tema.cores.textoSecundario} />
-                      <Text style={[styles.pilulaPeTexto, { color: tema.cores.textoSecundario }]}>
-                        {formatarDuracao(etapa.duracaoMinutos)}
-                      </Text>
-                    </View>
-                  )}
-                </React.Fragment>
-              );
-            })}
-          </View>
+                    ) : null}
+                    {isOnibus ? (
+                      <View
+                        style={[
+                          styles.pilulaLinha,
+                          { backgroundColor: corTrecho, borderColor: corTrecho },
+                        ]}
+                      >
+                        <Text style={styles.pilulaLinhaTexto}>
+                          {etapa.linhaCodigo || 'Ônibus'}
+                        </Text>
+                      </View>
+                    ) : (
+                      <View
+                        style={[
+                          styles.pilulaPe,
+                          { backgroundColor: tema.cores.pill, borderColor: tema.cores.borda },
+                        ]}
+                      >
+                        <Ionicons name="walk" size={12} color={tema.cores.textoSecundario} />
+                        <Text style={[styles.pilulaPeTexto, { color: tema.cores.textoSecundario }]}>
+                          {formatarDuracao(etapa.duracaoMinutos)}
+                        </Text>
+                      </View>
+                    )}
+                  </React.Fragment>
+                );
+              })}
+            </View>
+          </>
         ) : null}
 
         <AlertaBadge
@@ -390,14 +393,13 @@ const styles = StyleSheet.create({
   pilulaLinha: {
     flexDirection: 'row',
     alignItems: 'center',
-    borderRadius: 8,
+    justifyContent: 'center',
+    borderRadius: 6,
     borderWidth: 1,
-    paddingRight: 9,
-    paddingLeft: 5,
+    paddingHorizontal: 9,
     paddingVertical: 4,
   },
-  fileteLinha: { width: 4, height: 14, borderRadius: 2, marginRight: 6 },
-  pilulaLinhaTexto: { fontSize: 12, fontWeight: '700', fontVariant: ['tabular-nums'] },
+  pilulaLinhaTexto: { color: '#FFFFFF', fontSize: 12, fontWeight: '800', fontVariant: ['tabular-nums'] },
   alertaResumo: { fontSize: 12, marginTop: 6, fontWeight: '600' },
   estadoVazioFiltro: {
     borderRadius: 16,

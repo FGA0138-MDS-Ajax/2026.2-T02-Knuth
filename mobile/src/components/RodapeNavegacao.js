@@ -18,17 +18,18 @@ export default function RodapeNavegacao({ navigation, ativa, onPressAtiva }) {
   const paddingBottom = Math.max(insets?.bottom || 0, 8) + 6;
 
   return (
-    <View testID="rodape-navegacao" style={[styles.envoltorio, { paddingBottom }]}>
-      <View
-        style={[
-          styles.dock,
-          {
-            backgroundColor: tema.cores.dockFundo,
-            borderColor: tema.cores.dockBorda,
-            borderRadius: tema.raios.dock,
-          },
-        ]}
-      >
+    <View
+      testID="rodape-navegacao"
+      style={[
+        styles.envoltorio,
+        {
+          backgroundColor: tema.cores.dockFundo,
+          borderTopColor: tema.cores.dockBorda,
+          paddingBottom,
+        },
+      ]}
+    >
+      <View style={styles.dock}>
         {ABAS.map((aba) => {
           const selecionada = aba.nome === ativa;
           const cor = selecionada ? tema.cores.primariaViva : tema.cores.textoSecundario;
@@ -47,6 +48,12 @@ export default function RodapeNavegacao({ navigation, ativa, onPressAtiva }) {
                 }
               }}
             >
+              <View
+                style={[
+                  styles.fileteAtivo,
+                  { backgroundColor: selecionada ? tema.cores.primaria : 'transparent' },
+                ]}
+              />
               <Ionicons name={selecionada ? aba.iconeAtivo : aba.icone} size={21} color={cor} />
               <Text style={[styles.texto, { color: cor }, selecionada && styles.textoAtivo]}>
                 {aba.rotulo}
@@ -64,25 +71,27 @@ export default function RodapeNavegacao({ navigation, ativa, onPressAtiva }) {
 
 const styles = StyleSheet.create({
   envoltorio: {
-    paddingHorizontal: 14,
-    paddingTop: 6,
+    borderTopWidth: 1,
+    paddingHorizontal: 6,
   },
   dock: {
     flexDirection: 'row',
-    borderWidth: 1,
-    paddingVertical: 8,
-    paddingHorizontal: 6,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 6 },
-    shadowOpacity: 0.25,
-    shadowRadius: 12,
-    elevation: 8,
+    paddingBottom: 4,
   },
   aba: {
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
     position: 'relative',
+    paddingTop: 6,
+  },
+  fileteAtivo: {
+    position: 'absolute',
+    top: -1,
+    width: 36,
+    height: 3,
+    borderBottomLeftRadius: 2,
+    borderBottomRightRadius: 2,
   },
   texto: {
     fontSize: 11,

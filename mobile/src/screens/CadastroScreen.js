@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { View, Text, TextInput, TouchableOpacity, StyleSheet, ActivityIndicator } from 'react-native';
 import { cadastrarUsuario } from '../services/api';
 import { mostrarAviso } from '../utils/dialogos';
+import LogoRotasDF from '../components/LogoRotasDF';
 import { useTema } from '../theme';
 
 export default function CadastroScreen({ navigation }) {
@@ -47,6 +48,10 @@ export default function CadastroScreen({ navigation }) {
           { backgroundColor: tema.cores.superficie, borderColor: tema.cores.borda },
         ]}
       >
+        <View style={styles.logoTopo}>
+          <LogoRotasDF tamanho="medio" mostrarSubtitulo centralizado />
+        </View>
+
         <Text style={[styles.titulo, { color: tema.cores.textoPrincipal }]}>Criar Conta</Text>
 
         <TextInput
@@ -100,8 +105,9 @@ export default function CadastroScreen({ navigation }) {
 
 const styles = StyleSheet.create({
   container: { flex: 1, padding: 20, justifyContent: 'center' },
-  card: { padding: 24, borderRadius: 20, borderWidth: 1 },
-  titulo: { fontSize: 24, fontWeight: '700', marginBottom: 22, textAlign: 'center' },
+  card: { padding: 24, borderRadius: 16, borderWidth: 1 },
+  logoTopo: { marginBottom: 18, alignItems: 'center' },
+  titulo: { fontSize: 21, fontWeight: '700', marginBottom: 20, textAlign: 'center' },
   input: { padding: 14, borderRadius: 12, borderWidth: 1, fontSize: 15, marginBottom: 14 },
   botao: { padding: 16, borderRadius: 12, alignItems: 'center', marginTop: 8 },
   botaoTexto: { fontSize: 16, fontWeight: '700' },
