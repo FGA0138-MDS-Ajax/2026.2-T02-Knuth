@@ -135,10 +135,11 @@ export default function ResultadoTrajetoScreen({ route, navigation }) {
                       <View
                         style={[
                           styles.pilulaLinha,
-                          { backgroundColor: corTrecho, borderColor: corTrecho },
+                          { backgroundColor: tema.cores.pill, borderColor: tema.cores.borda },
                         ]}
                       >
-                        <Text style={styles.pilulaLinhaTexto}>
+                        <View style={[styles.fileteLinha, { backgroundColor: corTrecho }]} />
+                        <Text style={[styles.pilulaLinhaTexto, { color: tema.cores.textoPrincipal }]}>
                           {etapa.linhaCodigo || 'Ônibus'}
                         </Text>
                       </View>
@@ -393,13 +394,14 @@ const styles = StyleSheet.create({
   pilulaLinha: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'center',
-    borderRadius: 6,
+    borderRadius: 8,
     borderWidth: 1,
-    paddingHorizontal: 9,
+    paddingRight: 9,
+    paddingLeft: 5,
     paddingVertical: 4,
   },
-  pilulaLinhaTexto: { color: '#FFFFFF', fontSize: 12, fontWeight: '800', fontVariant: ['tabular-nums'] },
+  fileteLinha: { width: 4, height: 14, borderRadius: 2, marginRight: 6 },
+  pilulaLinhaTexto: { fontSize: 12, fontWeight: '700', fontVariant: ['tabular-nums'] },
   alertaResumo: { fontSize: 12, marginTop: 6, fontWeight: '600' },
   estadoVazioFiltro: {
     borderRadius: 16,
