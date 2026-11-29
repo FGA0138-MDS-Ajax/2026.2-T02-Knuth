@@ -32,8 +32,8 @@ cd 2026.2-T02-Knuth
 Utilize a branch main para executar a versão final:
 
 ```powershell
-git switch developer
-git pull origin developer
+git switch main
+git pull origin main
 ```
 
 Caso o repositório já esteja clonado, não é necessário cloná-lo novamente. Verifique as alterações locais com `git status` antes de atualizar a branch.
