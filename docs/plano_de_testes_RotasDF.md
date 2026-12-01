@@ -904,15 +904,18 @@ Os arquivos fornecidos contêm os testes e seus resultados esperados. A aprovaç
 
 ## 10. Cobertura de testes
 
-A cobertura foi medida com `npx jest --coverage` nas pastas `api` e `mobile`, sobre a branch `developer` no commit `ae272234` (21/11/2026). A meta definida na seção 6.1 do Documento de Visão é de 80%.
+A cobertura mais recente foi medida com `npm test -- --coverage` na pasta `api` e `npx jest --coverage` na pasta `mobile`, sobre a branch `main` no commit `ce4c6097` (que integra a `developer` em `ecd4a700`, 01/12/2026). A meta definida na seção 6.1 do Documento de Visão é de 80%.
 
 | Módulo | Suítes | Testes | Statements | Branches | Funções | Linhas |
 |---|---|---|---|---|---|---|
-| API | 49 | 513 | 94,84% | 91,83% | 94,11% | 95,38% |
-| Mobile | 28 | 344 | 89,32% | 83,23% | 81,96% | 89,84% |
+| API | 59 | 797 | 96,46% | 90,99% | 96,40% | 96,85% |
+| Mobile | 47 | 498 | 89,10% | 81,58% | 83,54% | 89,57% |
+| **Total** | **106** | **1.295** | — | — | — | — |
 
-Os dois módulos atendem à meta de 80% em todas as métricas. A medição é feita manualmente: o workflow de CI executa `npm test` sem a opção `--coverage`.
+Os dois módulos atendem à meta mínima de 80% em todas as métricas (`Statements`, `Branches`, `Funções` e `Linhas`). A medição é feita manualmente: o workflow de CI executa `npm test` sem a opção `--coverage`. Na pasta `api`, o script `npm test` executa as 59 suítes unitárias (ignorando as suítes `sistema` e `Integração`, que possuem workflows dedicados com PostgreSQL).
 
-Os valores apresentados correspondem ao commit e à data informados. A inclusão das suítes de sistema e de integração neste plano não altera retroativamente essa medição. Para atualizar as quantidades e os percentuais de cobertura, é necessária uma nova execução com os testes incorporados à branch avaliada.
+Como **referência histórica da medição anterior** (commit `ae272234` da `developer`, em 21/11/2026), o projeto contava com:
+- **API:** 49 suítes, 513 testes aprovados (`94,84%` statements, `91,83%` branches, `94,11%` funções, `95,38%` linhas);
+- **Mobile:** 28 suítes, 344 testes aprovados (`89,32%` statements, `83,23%` branches, `81,96%` funções, `89,84%` linhas).
 
-Como referência histórica de execução, houve **49 suítes e 513 testes aprovados** nos testes comuns da API, além da versão anterior da **suíte de integração da API com 3 casos aprovados**. São conjuntos distintos e não uma nova medição consolidada de cobertura. A reformulação prevê **8 casos de integração da API e 7 casos de integração de componentes do Mobile**, totalizando **15 casos em 2 suítes**. A validação da versão reformulada permanece pendente, conforme a seção 6. Os percentuais históricos de cobertura foram mantidos até nova medição.
+A evolução entre 21/11/2026 e 01/12/2026 representa um acréscimo de **+284 testes na API** e **+154 testes no Mobile** (**+438 testes** no total), mantendo ambos os módulos acima da meta de 80% após a entrega das funcionalidades finais da Sprint 5.
