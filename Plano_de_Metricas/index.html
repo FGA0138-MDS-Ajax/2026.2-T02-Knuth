@@ -1,0 +1,1770 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../Defeitos_KNUTH/">
+      
+      
+        <link rel="next" href="../metricas/relatorio-tch/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Plano de Métricas - RotasDF - Documentação</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#plano-de-métricas--rotasdf" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="RotasDF - Documentação" class="md-header__button md-logo" aria-label="RotasDF - Documentação" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            RotasDF - Documentação
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Plano de Métricas
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="RotasDF - Documentação" class="md-nav__button md-logo" aria-label="RotasDF - Documentação" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    RotasDF - Documentação
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Início
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Documento_de_Visao_do_Produto/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Visão do Produto
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Documento_de_Arquitetura/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Arquitetura
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Guia_de_Execucao_RotasDF/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guia de execução
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Pol%C3%ADtica_de_Commits/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Política de commits
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Testes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Testes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../plano_de_testes_RotasDF/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plano de Testes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Defeitos_KNUTH/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Defeitos da inspeção
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Métricas
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Métricas
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plano de Métricas
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plano de Métricas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#integrantes-do-grupo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Integrantes do Grupo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#histórico-de-revisões" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Histórico de Revisões
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-introdução" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Introdução
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-métrica-de-negócio--cobertura-da-informação-ao-passageiro-cip" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Métrica de negócio — Cobertura da Informação ao Passageiro (CIP)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Métrica de negócio — Cobertura da Informação ao Passageiro (CIP)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-objetivo-de-medição-gqm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 Objetivo de medição (GQM)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-esquema-gqm-objetivo-questões-e-métricas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 Esquema GQM: objetivo, questões e métricas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-modelo-de-coleta--ficha-de-definição" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 Modelo de coleta — ficha de definição
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-modelo-de-análise-e-tomada-de-decisão" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4 Modelo de análise e tomada de decisão
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25-substituição-da-tstp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5 Substituição da TSTP
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-métrica-de-projeto--taxa-de-conclusão-de-histórias-por-sprint-tch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Métrica de projeto — Taxa de Conclusão de Histórias por Sprint (TCH)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Métrica de projeto — Taxa de Conclusão de Histórias por Sprint (TCH)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-objetivo-de-medição-gqm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Objetivo de medição (GQM)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-esquema-gqm-objetivo-questões-e-métricas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Esquema GQM: objetivo, questões e métricas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-modelo-de-coleta--ficha-de-definição" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 Modelo de coleta — ficha de definição
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-modelo-de-análise-e-tomada-de-decisão" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 Modelo de análise e tomada de decisão
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35-aplicação-da-definição-de-pronto-dod-aos-requisitos-do-backlog" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.5 Aplicação da Definição de Pronto (DoD) aos Requisitos do Backlog
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.5 Aplicação da Definição de Pronto (DoD) aos Requisitos do Backlog">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#regra-de-contabilização-por-tipo-de-requisito" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Regra de contabilização por tipo de requisito:
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-registro-das-medições" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Registro das medições
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Registro das medições">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-síntese" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Síntese
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-referências-bibliográficas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Referências bibliográficas
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../metricas/relatorio-tch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Relatório da TCH
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../metricas/relatorio-cip/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Relatório da CIP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../metricas/registro-escopo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Registro de escopo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../atas-reuniao/ata-reuniao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atas de Reunião
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#integrantes-do-grupo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Integrantes do Grupo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#histórico-de-revisões" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Histórico de Revisões
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-introdução" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Introdução
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-métrica-de-negócio--cobertura-da-informação-ao-passageiro-cip" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Métrica de negócio — Cobertura da Informação ao Passageiro (CIP)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Métrica de negócio — Cobertura da Informação ao Passageiro (CIP)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-objetivo-de-medição-gqm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 Objetivo de medição (GQM)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-esquema-gqm-objetivo-questões-e-métricas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 Esquema GQM: objetivo, questões e métricas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-modelo-de-coleta--ficha-de-definição" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 Modelo de coleta — ficha de definição
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-modelo-de-análise-e-tomada-de-decisão" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4 Modelo de análise e tomada de decisão
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25-substituição-da-tstp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5 Substituição da TSTP
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-métrica-de-projeto--taxa-de-conclusão-de-histórias-por-sprint-tch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Métrica de projeto — Taxa de Conclusão de Histórias por Sprint (TCH)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Métrica de projeto — Taxa de Conclusão de Histórias por Sprint (TCH)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-objetivo-de-medição-gqm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Objetivo de medição (GQM)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-esquema-gqm-objetivo-questões-e-métricas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Esquema GQM: objetivo, questões e métricas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-modelo-de-coleta--ficha-de-definição" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 Modelo de coleta — ficha de definição
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-modelo-de-análise-e-tomada-de-decisão" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 Modelo de análise e tomada de decisão
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35-aplicação-da-definição-de-pronto-dod-aos-requisitos-do-backlog" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.5 Aplicação da Definição de Pronto (DoD) aos Requisitos do Backlog
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.5 Aplicação da Definição de Pronto (DoD) aos Requisitos do Backlog">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#regra-de-contabilização-por-tipo-de-requisito" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Regra de contabilização por tipo de requisito:
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-registro-das-medições" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Registro das medições
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Registro das medições">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-síntese" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Síntese
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-referências-bibliográficas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Referências bibliográficas
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="plano-de-métricas--rotasdf">Plano de Métricas — RotasDF</h1>
+<p><strong>Equipe Knuth (T02_KNUTH)</strong> — Métodos de Desenvolvimento de Software, UnB/FCTE, 2026/2<br />
+<strong>Versão:</strong> 1.3</p>
+<h2 id="integrantes-do-grupo">Integrantes do Grupo</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Matrícula</th>
+<th style="text-align: left;">Nome</th>
+<th style="text-align: left;">Função (responsabilidade)</th>
+<th style="text-align: center;">Pontos de participação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">252014223</td>
+<td style="text-align: left;">Gabriel Sakai e Silva</td>
+<td style="text-align: left;">Analista de qualidade / desenvolvedor</td>
+<td style="text-align: center;">16,67</td>
+</tr>
+<tr>
+<td style="text-align: left;">242015601</td>
+<td style="text-align: left;">Emanuele Victor Santos</td>
+<td style="text-align: left;">Scrum master / Líder do grupo / desenvolvedor</td>
+<td style="text-align: center;">16,67</td>
+</tr>
+<tr>
+<td style="text-align: left;">232013990</td>
+<td style="text-align: left;">Gabriel Felix Mota Soares</td>
+<td style="text-align: left;">Dono do produto / desenvolvedor</td>
+<td style="text-align: center;">16,67</td>
+</tr>
+<tr>
+<td style="text-align: left;">190128160</td>
+<td style="text-align: left;">Guilherme Maciel de Meneses</td>
+<td style="text-align: left;">Desenvolvedor</td>
+<td style="text-align: center;">16,67</td>
+</tr>
+<tr>
+<td style="text-align: left;">222024819</td>
+<td style="text-align: left;">Gabriela Xavier Rodrigues</td>
+<td style="text-align: left;">Desenvolvedor</td>
+<td style="text-align: center;">16,66</td>
+</tr>
+<tr>
+<td style="text-align: left;">242015460</td>
+<td style="text-align: left;">Denilson Lima Santos</td>
+<td style="text-align: left;">Desenvolvedor</td>
+<td style="text-align: center;">16,66</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><strong>Total</strong></td>
+<td style="text-align: center;"><strong>100</strong></td>
+</tr>
+</tbody>
+</table>
+<h2 id="histórico-de-revisões">Histórico de Revisões</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Data</th>
+<th style="text-align: center;">Versão</th>
+<th style="text-align: left;">Descrição</th>
+<th style="text-align: left;">Autor(es)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">15/11/2026</td>
+<td style="text-align: center;">1.0</td>
+<td style="text-align: left;">Plano de Métricas (GQM) com uma métrica de negócio (TSTP) e uma métrica de projeto (TCH)</td>
+<td style="text-align: left;">Emanuele Victor Santos</td>
+</tr>
+<tr>
+<td style="text-align: left;">15/11/2026</td>
+<td style="text-align: center;">1.1</td>
+<td style="text-align: left;">Inclusão da tabela de integrantes do grupo</td>
+<td style="text-align: left;">Emanuele Victor Santos</td>
+</tr>
+<tr>
+<td style="text-align: left;">22/11/2026</td>
+<td style="text-align: center;">1.2</td>
+<td style="text-align: left;">Alinha DoD com a Visão (v1.3.1), detalha aplicação do DoD aos requisitos, preenche histórico de medições (S1–S3) e ajusta cronograma da TSTP (reparo dos DEF-018, DEF-034, DEF-035, DEF-036 e DEF-037)</td>
+<td style="text-align: left;">Emanuele Victor Santos</td>
+</tr>
+<tr>
+<td style="text-align: left;">30/11/2026</td>
+<td style="text-align: center;">1.3</td>
+<td style="text-align: left;">Substitui a TSTP pela Cobertura da Informação ao Passageiro (CIP) como métrica de negócio, com justificativa; corrige a linha de base da TCH segundo a Tabela 7 da Visão e as datas de merge do GitHub; registra as medições finais (TCH de S1 a S5 e CIP) com faixa, análise e decisão; publica dados e relatórios em <code>docs/metricas/</code> (reparo dos DEF-018, DEF-034, DEF-035, DEF-036, DEF-037, DEF-038 e, para este Plano, DEF-010)</td>
+<td style="text-align: left;">Gabriel Felix Mota Soares</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="1-introdução">1. Introdução</h2>
+<p>Este documento define as métricas do projeto <strong>RotasDF</strong>, seguindo a abordagem <strong>GQM</strong> (<em>Goal–Question–Metric</em>) (BASILI; CALDIERA; ROMBACH, 1994). As métricas acompanham a disponibilidade das informações de transporte de que o passageiro precisa para planejar viagens e a capacidade de entrega da equipe ao longo das Sprints. A <strong>CIP</strong> operacionaliza o objetivo do produto de facilitar o acesso às informações de linhas, horários e paradas (Visão, seções 1.3 e 4), enquanto a <strong>TCH</strong> operacionaliza o objetivo GQM de cumprimento do planejamento e aderência à Definição de Pronto (Visão, seções 3 e 5.1). Para as duas métricas, este Plano estabelece a meta operacional de <strong>80%</strong>.</p>
+<p>Os dados coletados e os relatórios de medição ficam versionados em <code>docs/metricas/</code> e são publicados no site da documentação:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Métrica</th>
+<th style="text-align: left;">Dados</th>
+<th style="text-align: left;">Relatórios</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">CIP (negócio)</td>
+<td style="text-align: left;"><a href="../metricas/cip.csv"><code>cip.csv</code></a></td>
+<td style="text-align: left;"><a href="../metricas/relatorio-cip/">Relatório da CIP</a></td>
+</tr>
+<tr>
+<td style="text-align: left;">TCH (projeto)</td>
+<td style="text-align: left;"><a href="../metricas/tch.csv"><code>tch.csv</code></a></td>
+<td style="text-align: left;"><a href="../metricas/relatorio-tch/">Relatório da TCH</a> e <a href="../metricas/registro-escopo/">Registro de escopo</a></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="2-métrica-de-negócio--cobertura-da-informação-ao-passageiro-cip">2. Métrica de negócio — Cobertura da Informação ao Passageiro (CIP)</h2>
+<h3 id="21-objetivo-de-medição-gqm">2.1 Objetivo de medição (GQM)</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Elemento</th>
+<th style="text-align: left;">Definição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Objeto</strong></td>
+<td style="text-align: left;">Informações de transporte (linhas, itinerários, quadros de horários e paradas) disponibilizadas pelo RotasDF ao passageiro.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Finalidade</strong></td>
+<td style="text-align: left;">Avaliar se o produto oferece as informações necessárias para o passageiro planejar suas viagens.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Foco</strong></td>
+<td style="text-align: left;">Cobertura das linhas com itinerário e quadro de horários vigente e das paradas ativas atendidas por pelo menos uma linha.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Ponto de vista</strong></td>
+<td style="text-align: left;">Passageiros e Dono do Produto.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Contexto</strong></td>
+<td style="text-align: left;">Base de dados do RotasDF carregada pelo importador (RF20) a partir dos arquivos oficiais de transporte do DF (<code>gtfs/data</code>) e corrigida pelo administrador (RF23), consumida pela API e pelo aplicativo.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="22-esquema-gqm-objetivo-questões-e-métricas">2.2 Esquema GQM: objetivo, questões e métricas</h3>
+<p><strong>Objetivo (Goal):</strong> avaliar se o RotasDF disponibiliza ao passageiro as informações de transporte necessárias ao planejamento de suas viagens.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Questão</th>
+<th style="text-align: left;">Métrica</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Q1.</strong> Qual proporção das linhas cadastradas tem itinerário e quadro de horários consultáveis?</td>
+<td style="text-align: left;">CIP de linhas (%).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Q2.</strong> Qual proporção das paradas ativas é atendida por pelo menos uma linha?</td>
+<td style="text-align: left;">CIP de paradas (%).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Q3.</strong> Em quais tipos de dia o passageiro encontra horários?</td>
+<td style="text-align: left;">Proporção de linhas com horário em dia útil, sábado e domingo/feriado (%), de caráter informativo.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="23-modelo-de-coleta--ficha-de-definição">2.3 Modelo de coleta — ficha de definição</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Campo</th>
+<th style="text-align: left;">Definição operacional</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Nome</strong></td>
+<td style="text-align: left;">Cobertura da Informação ao Passageiro (CIP).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Processo de medição</strong></td>
+<td style="text-align: left;">Após cada execução do importador (RF20) ou lote de correções manuais (RF23), contar no banco do ambiente as linhas com itinerário e horários e as paradas atendidas, conforme as fórmulas desta ficha, e registrar a linha correspondente em <code>docs/metricas/cip.csv</code>, com a data e a origem dos dados. Registrar também as linhas sem horário e a quantidade de paradas sem linha, que orientam as correções.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Fórmulas</strong></td>
+<td style="text-align: left;">CIP de linhas = (linhas com ao menos uma viagem com horários ÷ linhas cadastradas) × 100. CIP de paradas = (paradas presentes em ao menos um itinerário ÷ paradas ativas) × 100. Cobertura por tipo de dia = (linhas com ao menos uma viagem no calendário do tipo ÷ linhas cadastradas) × 100.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Responsável</strong></td>
+<td style="text-align: left;">Gabriel Felix Mota Soares (Dono do Produto), com apoio de Gabriel Sakai e Silva (Analista de Qualidade).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Periodicidade</strong></td>
+<td style="text-align: left;">A cada importação de dados e no fechamento de cada Sprint, a partir da S5.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Armazenamento no Git</strong></td>
+<td style="text-align: left;"><code>docs/metricas/cip.csv</code> e <code>docs/metricas/relatorio-cip.md</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Unidade / escala</strong></td>
+<td style="text-align: left;">Percentual de 0% a 100%.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Agregações</strong></td>
+<td style="text-align: left;">CIP de linhas, CIP de paradas e cobertura por tipo de dia; tabela e gráfico de barras.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="24-modelo-de-análise-e-tomada-de-decisão">2.4 Modelo de análise e tomada de decisão</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Item</th>
+<th style="text-align: left;">Critério e encaminhamento</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Faixa esperada</strong></td>
+<td style="text-align: left;">80% a 100% para a CIP de linhas e a CIP de paradas. A Q3 é informativa e não tem faixa, porque nem toda linha opera aos sábados, domingos e feriados.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Valores limite</strong></td>
+<td style="text-align: left;">Satisfatório: a partir de 80%. Atenção: 60% a 79,99%. Crítico: abaixo de 60%.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Decisão ao atingir o limite</strong></td>
+<td style="text-align: left;">A partir de 80%: manter, corrigir os casos pontuais pelo RF23 e reportar divergências à fonte oficial. Entre 60% e 79,99%: revisar o importador (cruzamento das paradas com os traçados e filtro de vigência) antes da próxima entrega. Abaixo de 60%: tratar como defeito crítico do RF20 e priorizar a correção na Sprint seguinte.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Ações sugeridas</strong></td>
+<td style="text-align: left;">Conferir na fonte oficial as linhas sem horário, cadastrar horários pelo RF23 quando a linha estiver em operação, revisar a tolerância do cruzamento entre paradas e traçados e repetir a medição após cada correção.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="25-substituição-da-tstp">2.5 Substituição da TSTP</h3>
+<p>A versão 1.2 deste Plano definia como métrica de negócio a Taxa de Sucesso de Tarefas de Planejamento (TSTP), medida em duas rodadas de testes de usabilidade com no mínimo cinco participantes cada, previstas para 25/11 e 29/11/2026. As rodadas dependiam da integração completa dos fluxos de trajeto, linhas e alertas no aplicativo e não foram realizadas até o encerramento da Sprint 5, o que mantinha aberto o DEF-035 da inspeção. Para não publicar valores sem coleta, a métrica de negócio passou a ser a CIP, que acompanha o mesmo objetivo do produto (acesso às informações para planejar viagens) com dados objetivos, verificáveis e reproduzíveis a cada importação. A definição da TSTP e o seu roteiro de tarefas permanecem no histórico do repositório (versão 1.2) como recomendação para a evolução do produto.</p>
+<hr />
+<h2 id="3-métrica-de-projeto--taxa-de-conclusão-de-histórias-por-sprint-tch">3. Métrica de projeto — Taxa de Conclusão de Histórias por Sprint (TCH)</h2>
+<h3 id="31-objetivo-de-medição-gqm">3.1 Objetivo de medição (GQM)</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Elemento</th>
+<th style="text-align: left;">Definição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Objeto</strong></td>
+<td style="text-align: left;">Histórias de usuário assumidas no Sprint Backlog.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Finalidade</strong></td>
+<td style="text-align: left;">Avaliar o cumprimento do planejamento e a capacidade de entrega da equipe.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Foco</strong></td>
+<td style="text-align: left;">Percentual de histórias concluídas conforme a Definição de Pronto (DoD).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Ponto de vista</strong></td>
+<td style="text-align: left;">Equipe de desenvolvimento, Scrum Master e Dono do Produto.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Contexto</strong></td>
+<td style="text-align: left;">Cinco Sprints semanais do RotasDF, de 26/10/2026 a 29/11/2026, com Scrum e XP.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="32-esquema-gqm-objetivo-questões-e-métricas">3.2 Esquema GQM: objetivo, questões e métricas</h3>
+<p><strong>Objetivo (Goal):</strong> avaliar o cumprimento do planejamento e a capacidade de entrega da equipe do RotasDF em cada Sprint.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Questão</th>
+<th style="text-align: left;">Métrica</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Q1.</strong> Qual percentual das histórias planejadas é concluído em cada Sprint?</td>
+<td style="text-align: left;">Taxa de conclusão de histórias (%).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Q2.</strong> Como varia o cumprimento do planejamento entre as Sprints?</td>
+<td style="text-align: left;">Taxa por Sprint e evolução em pontos percentuais.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Q3.</strong> O desempenho difere entre histórias <em>Must</em>, <em>Should</em> e <em>Could</em>?</td>
+<td style="text-align: left;">Taxa de conclusão por prioridade do backlog (%).</td>
+</tr>
+</tbody>
+</table>
+<h3 id="33-modelo-de-coleta--ficha-de-definição">3.3 Modelo de coleta — ficha de definição</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Campo</th>
+<th style="text-align: left;">Definição operacional</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Nome</strong></td>
+<td style="text-align: left;">Taxa de Conclusão de Histórias por Sprint (TCH).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Processo de medição</strong></td>
+<td style="text-align: left;">No <em>Sprint Planning</em>, congelar uma lista-base das histórias planejadas no início da Sprint, com ID e prioridade (conforme Tabela 7 do Documento de Visão). Ao final de cada Sprint, verificar cumulativamente a <strong>Definição de Pronto (DoD)</strong> definida na Seção 3 do Documento de Visão: <strong>(a)</strong> testes unitários implementados; <strong>(b)</strong> código implementado atendendo aos critérios de aceitação verificáveis da história (Visão, Tabela 8); e <strong>(c)</strong> revisão e <em>merge</em> via Pull Request na branch <code>developer</code> dentro do prazo da Sprint. História parcialmente implementada ou mergeada fora da janela temporal da Sprint conta como não concluída (<code>0</code>) naquela Sprint. História incluída no meio da Sprint é registrada separadamente como mudança de escopo e não altera o denominador da linha de base.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Fórmula</strong></td>
+<td style="text-align: left;">TCH = (histórias planejadas no início da Sprint e concluídas integralmente conforme a DoD dentro da janela da Sprint ÷ histórias planejadas no início da Sprint) × 100. Sem histórias planejadas, registrar "não aplicável", sem dividir por zero.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Responsável</strong></td>
+<td style="text-align: left;">Emanuele Victor Santos (Scrum Master), com validação de Gabriel Felix Mota Soares (Dono do Produto).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Periodicidade</strong></td>
+<td style="text-align: left;">Ao final de cada Sprint, antes da <em>Sprint Review</em>. <em>(Nota de rastreabilidade: as medições das Sprints S1 e S2 foram reconstruídas retroativamente em 15/11/2026 com base no cronograma do Documento de Visão e no histórico de merges do GitHub; a S3 foi medida em 15/11/2026 e revisada em 29/11/2026 para corrigir a linha de base; a S4 foi registrada em 21/11/2026 e conferida em 29/11/2026; a S5 foi medida no encerramento, em 29/11/2026.)</em></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Armazenamento no Git</strong></td>
+<td style="text-align: left;"><code>docs/metricas/tch.csv</code> (um requisito por linha), <code>docs/metricas/relatorio-tch.md</code> e <code>docs/metricas/registro-escopo.md</code>, versionados no repositório GitHub da equipe e publicados no site. O GitHub Projects serve como fonte de acompanhamento, não como substituto do arquivo no Git.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Unidade / escala</strong></td>
+<td style="text-align: left;">Percentual de 0% a 100%.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Agregações</strong></td>
+<td style="text-align: left;">Por Sprint e prioridade <em>Must</em>/<em>Should</em>/<em>Could</em>; tabela, gráfico de barras e evolução temporal.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="34-modelo-de-análise-e-tomada-de-decisão">3.4 Modelo de análise e tomada de decisão</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Item</th>
+<th style="text-align: left;">Critério e encaminhamento</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Faixa esperada</strong></td>
+<td style="text-align: left;">80% a 100% das histórias planejadas concluídas (meta operacional definida neste Plano para atendimento ao objetivo GQM da seção 5.1 do Documento de Visão).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Valores limite</strong></td>
+<td style="text-align: left;">Satisfatório: a partir de 80%. Atenção: 60% a 79,99%. Crítico: abaixo de 60%.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Decisão ao atingir o limite</strong></td>
+<td style="text-align: left;">A partir de 80%: manter e monitorar. Entre 60% e 79,99%: analisar causas e ajustar a capacidade da Sprint seguinte. Abaixo de 60%: realizar replanejamento formal com o Dono do Produto, priorizando itens <em>Must</em> (critérios de replanejamento da Visão, seção 2.5).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Ações sugeridas</strong></td>
+<td style="text-align: left;">Identificar impedimentos, reduzir trabalho em andamento, redistribuir tarefas, adotar programação em pares, renegociar escopo e registrar histórias pendentes no backlog.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="35-aplicação-da-definição-de-pronto-dod-aos-requisitos-do-backlog">3.5 Aplicação da Definição de Pronto (DoD) aos Requisitos do Backlog</h3>
+<p>Para eliminar subjetividade na apuração da <strong>TCH</strong> e garantir rastreabilidade direta entre o código entregue e o backlog (Visão, Seções 3 e 4.4), cada requisito funcional (<code>RF01</code> a <code>RF24</code> / <code>US01</code> a <code>US24</code>) é submetido a um protocolo objetivo de verificação em quatro etapas antes de ser contabilizado como concluído (<code>no_prazo = 1</code>) no arquivo <code>docs/metricas/tch.csv</code>:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Critério da DoD (Visão, Seção 3)</th>
+<th style="text-align: left;">Como é aplicado aos requisitos (<code>RF01</code>–<code>RF24</code>)</th>
+<th style="text-align: left;">Evidência auditável exigida no repositório</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>(b) Código implementado e aderente aos critérios de aceitação</strong></td>
+<td style="text-align: left;">Todos os fluxos principais, validações de entrada e mensagens de erro/estado vazio especificados para o requisito na <strong>Tabela 8 da Visão (Seção 4.4.1)</strong> devem estar funcionalmente implementados nas camadas aplicáveis (API REST em <code>api/src/</code> e/ou interface mobile em <code>mobile/src/</code>).</td>
+<td style="text-align: left;">Arquivos de rotas, controladores, serviços e telas correspondentes ao RF integrados na branch <code>developer</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>(a) Testes unitários implementados</strong></td>
+<td style="text-align: left;">Cada requisito funcional deve possuir suíte de testes unitários automatizados cobrindo suas regras de negócio e condições de borda descritas nos critérios de aceitação (ex.: validações de parâmetros, filtros, permissões por perfil JWT e tratamento de ausência de dados).</td>
+<td style="text-align: left;">Arquivos <code>*.test.js</code> (Jest) ou <code>test_*.py</code> (Pytest) do módulo do requisito, incluídos no Pull Request.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>(c) Revisão por pares (<em>Code Review</em>)</strong></td>
+<td style="text-align: left;">O Pull Request contendo a implementação e os testes do requisito deve ser revisado por outro integrante da equipe (preferencialmente o Analista de Qualidade), verificando aderência aos critérios de aceitação da Tabela 8 e padrões de código.</td>
+<td style="text-align: left;">Registro de revisão/aprovação formal no Pull Request antes do fechamento.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>(c) Integração (<em>merge</em>) na <code>developer</code> dentro do prazo da Sprint</strong></td>
+<td style="text-align: left;">O Pull Request aprovado deve ser mesclado na branch <code>developer</code> até as 23h59 do domingo de encerramento da respectiva Sprint. Entregas mescladas após o fechamento da janela são contabilizadas como passivo entregue na Sprint em que o merge efetivamente ocorreu.</td>
+<td style="text-align: left;">Data e hora do <em>merge</em> do PR na branch <code>developer</code>, registradas no histórico do GitHub e em <code>docs/metricas/tch.csv</code>.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="regra-de-contabilização-por-tipo-de-requisito">Regra de contabilização por tipo de requisito:</h4>
+<ul>
+<li><strong>Requisitos de Back-end + Front-end (ex.: <code>RF01</code>, <code>RF07</code>, <code>RF10</code>, <code>RF13</code>, <code>RF14</code>, <code>RF16</code>, <code>RF17</code>, <code>RF22</code>):</strong> só atingem a DoD completa quando tanto os endpoints da API quanto a integração na interface mobile (ou painel administrativo) estão mesclados e testados. Enquanto apenas uma camada estiver integrada, o requisito permanece com status <code>parcial (0)</code> na TCH.</li>
+<li><strong>Requisitos exclusivamente de Back-end/Infraestrutura (ex.: <code>RF20</code> – Importação GTFS; <code>RF21</code> – Autenticação Admin via middleware/API):</strong> atingem a DoD quando o serviço/endpoint, as validações de integridade/segurança e os respectivos testes automatizados estão mesclados na <code>developer</code>.</li>
+</ul>
+<hr />
+<h2 id="4-registro-das-medições">4. Registro das medições</h2>
+<p>Cada linha registra o valor medido, a faixa e a análise com a decisão tomada. As medições das Sprints S1 e S2 foram reconstruídas em 15/11/2026, como indicado na seção 3.3. O detalhamento por requisito, com os Pull Requests e as datas de merge, está no <a href="../metricas/relatorio-tch/">Relatório da TCH</a>; o detalhamento da CIP, no <a href="../metricas/relatorio-cip/">Relatório da CIP</a>.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Medição</th>
+<th style="text-align: left;">Data da coleta</th>
+<th style="text-align: left;">Valor medido</th>
+<th style="text-align: left;">Faixa</th>
+<th style="text-align: left;">Análise e decisão</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>TCH — S1</strong> <em>(reconstruída)</em></td>
+<td style="text-align: left;">15/11/2026</td>
+<td style="text-align: left;"><strong>0%</strong> (0/4)</td>
+<td style="text-align: left;">Crítico (&lt; 60%)</td>
+<td style="text-align: left;">Atraso inicial na configuração do ambiente Docker/PostgreSQL e na estruturação da base de dados impediu entregas dentro da janela (26/10 a 01/11). A API do <code>RF08</code> e do <code>RF10</code> entrou na S2 (PR <code>#7</code>, 05/11); a busca do <code>RF07</code> e as telas entraram na S3 (PRs <code>#10</code> e <code>#22</code>, 10 e 11/11). <strong>Decisão:</strong> priorizar a conclusão da base de consulta de linhas e isolar o risco do importador <code>RF20</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>TCH — S2</strong> <em>(reconstruída)</em></td>
+<td style="text-align: left;">15/11/2026</td>
+<td style="text-align: left;"><strong>0%</strong> (0/5)</td>
+<td style="text-align: left;">Crítico (&lt; 60%)</td>
+<td style="text-align: left;">O passivo da S1 ocupou a S2 (02/11 a 08/11). Nenhuma história planejada para a S2 (<code>RF01</code>, <code>RF02</code>, <code>RF03</code>, <code>RF09</code>, <code>RF18</code>) foi integrada dentro da janela; o desenvolvimento de <code>RF01</code>, <code>RF02</code>, <code>RF03</code> e <code>RF18</code> começou em 10/11, já na S3. <strong>Decisão:</strong> concentrar a integração via Pull Requests na S3 para absorver o passivo acumulado.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>TCH — S3</strong></td>
+<td style="text-align: left;">15/11/2026, revisada em 29/11/2026</td>
+<td style="text-align: left;"><strong>0%</strong> (0/4)</td>
+<td style="text-align: left;">Crítico (&lt; 60%)</td>
+<td style="text-align: left;">Linha de base corrigida para os quatro requisitos da Tabela 7 (<code>RF13</code>, <code>RF21</code>, <code>RF22</code>, <code>RF23</code>). A S3 integrou o passivo de S1 e S2 (<code>RF07</code> e <code>RF08</code> em 10/11; <code>RF10</code>, <code>RF01</code>, <code>RF02</code> e <code>RF03</code> em 11/11; <code>RF20</code> em 12/11); a API do <code>RF18</code> entrou em 12/11, e a parte do aplicativo, na S4. Das histórias da S3, o <code>RF21</code> teve o último commit no domingo, às 18h07, e o <code>RF13</code> recebeu commits até 2h38 de 16/11; os dois foram mesclados em 16/11, por volta de 2h30 (PRs <code>#30</code> e <code>#31</code>). <code>RF22</code> e <code>RF23</code> ficaram para as Sprints seguintes. <strong>Decisão:</strong> replanejamento formal com o Dono do Produto (<a href="../metricas/registro-escopo/">registro de escopo</a>, seção 3), priorizando os requisitos <em>Must</em> na S4.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>TCH — S4</strong></td>
+<td style="text-align: left;">21/11/2026, conferida em 29/11/2026</td>
+<td style="text-align: left;"><strong>100%</strong> (5/5)</td>
+<td style="text-align: left;">Satisfatório (≥ 80%)</td>
+<td style="text-align: left;"><code>RF14</code>, <code>RF16</code>, <code>RF17</code>, <code>RF19</code> e <code>RF24</code> integrados entre 20/11 e 21/11. O passivo <code>RF13</code> e <code>RF21</code> (16/11), <code>RF22</code> e <code>RF18</code> (21/11) também entrou na S4. <strong>Decisão:</strong> manter o ritmo e a integração por Pull Request; levar à S5 o passivo <code>RF23</code> e a pendência <code>RF09</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>TCH — S5</strong></td>
+<td style="text-align: left;">29/11/2026</td>
+<td style="text-align: left;"><strong>83,3%</strong> (5/6)</td>
+<td style="text-align: left;">Satisfatório (≥ 80%)</td>
+<td style="text-align: left;"><code>RF04</code>, <code>RF05</code>, <code>RF06</code> e <code>RF11</code> integrados em 25/11 e <code>RF15</code> em 27/11; <code>RF12</code> (<em>Could</em>) não foi iniciado. O passivo <code>RF23</code> entrou em 26/11 (PR <code>#69</code>). <strong>Decisão:</strong> encerrar o projeto com <code>RF09</code> e <code>RF12</code> registrados como pendências do backlog.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>CIP — linhas</strong></td>
+<td style="text-align: left;">29/11/2026</td>
+<td style="text-align: left;"><strong>98,7%</strong> (915/927)</td>
+<td style="text-align: left;">Satisfatório (≥ 80%)</td>
+<td style="text-align: left;">12 linhas cadastradas não têm horário vigente (lista no relatório). <strong>Decisão:</strong> manter; conferir essas linhas na fonte oficial e cadastrar os horários pelo <code>RF23</code> quando estiverem em operação.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>CIP — paradas</strong></td>
+<td style="text-align: left;">29/11/2026</td>
+<td style="text-align: left;"><strong>94,9%</strong> (5.104/5.376)</td>
+<td style="text-align: left;">Satisfatório (≥ 80%)</td>
+<td style="text-align: left;">272 paradas ativas não aparecem em nenhum itinerário. <strong>Decisão:</strong> manter; revisar no importador o cruzamento das paradas com os traçados das linhas.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>CIP — por tipo de dia</strong></td>
+<td style="text-align: left;">29/11/2026</td>
+<td style="text-align: left;">Dia útil 96,2%; sábado 57,5%; domingo e feriado 42,5%</td>
+<td style="text-align: left;">Informativa</td>
+<td style="text-align: left;">Coerente com a redução da operação nos fins de semana. Sem decisão associada.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="41-síntese">4.1 Síntese</h3>
+<p><strong>TCH (Q1 e Q2).</strong> 10 dos 24 requisitos planejados (41,7%) foram concluídos dentro da Sprint prevista. As três primeiras Sprints ficaram em 0%; após o replanejamento, a TCH subiu 100 pontos percentuais na S4 e recuou 16,7 pontos na S5, mantendo-se acima da meta.</p>
+<p><img alt="TCH por Sprint" src="../metricas/graficos/tch-por-sprint.svg" /></p>
+<p><strong>TCH (Q3).</strong> Os requisitos <em>Must</em> concentravam-se nas três primeiras Sprints e foram os mais atrasados:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Prioridade</th>
+<th style="text-align: center;">Planejados</th>
+<th style="text-align: center;">No prazo</th>
+<th style="text-align: center;">TCH</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><em>Must</em></td>
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">10,0%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>Should</em></td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">62,5%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>Could</em></td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">66,7%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>CIP (Q1 a Q3).</strong> As duas medidas principais estão na faixa satisfatória, e a cobertura por tipo de dia acompanha a operação reduzida nos fins de semana.</p>
+<p><img alt="CIP em 29/11/2026" src="../metricas/graficos/cip.svg" /></p>
+<hr />
+<h2 id="5-referências-bibliográficas">5. Referências bibliográficas</h2>
+<p>BASILI, Victor R.; CALDIERA, Gianluigi; ROMBACH, H. Dieter. The Goal Question Metric Approach. In: MARCINIAK, John J. (ed.). <strong>Encyclopedia of Software Engineering</strong>. New York: Wiley, 1994.</p>
+<p>EQUIPE KNUTH (T02_KNUTH). <strong>RotasDF: Visão do Produto e do Projeto</strong>. Versão 1.3.1. Brasília, 21 nov. 2026. Seções 1, 2, 3, 4, 5 e 6.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": [], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

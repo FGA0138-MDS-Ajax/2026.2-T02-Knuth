@@ -1,0 +1,1282 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../Documento_de_Arquitetura/">
+      
+      
+        <link rel="next" href="../Pol%C3%ADtica_de_Commits/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Guia de execução - RotasDF - Documentação</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#guia-de-execução-do-rotasdf--expo-go" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="RotasDF - Documentação" class="md-header__button md-logo" aria-label="RotasDF - Documentação" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            RotasDF - Documentação
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Guia de execução
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="RotasDF - Documentação" class="md-nav__button md-logo" aria-label="RotasDF - Documentação" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    RotasDF - Documentação
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Início
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Documento_de_Visao_do_Produto/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Visão do Produto
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Documento_de_Arquitetura/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Arquitetura
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guia de execução
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guia de execução
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-objetivo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Objetivo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-pré-requisitos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Pré-requisitos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-clonagem-do-repositório" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Clonagem do repositório
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-configuração-do-banco-de-dados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Configuração do banco de dados
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Configuração do banco de dados">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-variáveis-de-ambiente" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1. Variáveis de ambiente
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-inicialização-do-postgresql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2. Inicialização do PostgreSQL
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-importação-dos-dados-de-transporte-público" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3. Importação dos dados de transporte público
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-execução-do-backend" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Execução do backend
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-configuração-da-comunicação-com-o-celular" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Configuração da comunicação com o celular
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-execução-do-aplicativo-pelo-expo-go" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Execução do aplicativo pelo Expo Go
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Execução do aplicativo pelo Expo Go">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-instalação-das-dependências-do-frontend" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1. Instalação das dependências do frontend
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-inicialização-do-expo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2. Inicialização do Expo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#73-acesso-pelo-dispositivo-móvel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.3. Acesso pelo dispositivo móvel
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-encerramento-da-execução" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Encerramento da execução
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-limitações-do-ambiente-local" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Limitações do ambiente local
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Pol%C3%ADtica_de_Commits/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Política de commits
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Testes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Testes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../plano_de_testes_RotasDF/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plano de Testes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Defeitos_KNUTH/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Defeitos da inspeção
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Métricas
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Métricas
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Plano_de_Metricas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plano de Métricas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../metricas/relatorio-tch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Relatório da TCH
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../metricas/relatorio-cip/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Relatório da CIP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../metricas/registro-escopo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Registro de escopo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../atas-reuniao/ata-reuniao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atas de Reunião
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-objetivo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Objetivo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-pré-requisitos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Pré-requisitos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-clonagem-do-repositório" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Clonagem do repositório
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-configuração-do-banco-de-dados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Configuração do banco de dados
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Configuração do banco de dados">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-variáveis-de-ambiente" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1. Variáveis de ambiente
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-inicialização-do-postgresql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2. Inicialização do PostgreSQL
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-importação-dos-dados-de-transporte-público" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3. Importação dos dados de transporte público
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-execução-do-backend" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Execução do backend
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-configuração-da-comunicação-com-o-celular" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Configuração da comunicação com o celular
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-execução-do-aplicativo-pelo-expo-go" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Execução do aplicativo pelo Expo Go
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Execução do aplicativo pelo Expo Go">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-instalação-das-dependências-do-frontend" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1. Instalação das dependências do frontend
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-inicialização-do-expo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2. Inicialização do Expo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#73-acesso-pelo-dispositivo-móvel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.3. Acesso pelo dispositivo móvel
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-encerramento-da-execução" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Encerramento da execução
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-limitações-do-ambiente-local" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Limitações do ambiente local
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="guia-de-execução-do-rotasdf--expo-go">Guia de execução do RotasDF — Expo Go</h1>
+<h2 id="1-objetivo">1. Objetivo</h2>
+<p>Este documento apresenta as instruções para instalar, configurar e executar o RotasDF em um dispositivo móvel Android ou iOS por meio do Expo Go, utilizando a API e o banco de dados localmente.</p>
+<p>A execução não exige a geração de um APK, a publicação em uma loja de aplicativos ou a contratação de um serviço de hospedagem. O computador responsável pelo ambiente local deve permanecer ligado durante a utilização do aplicativo.</p>
+<h2 id="2-pré-requisitos">2. Pré-requisitos</h2>
+<table>
+<thead>
+<tr>
+<th>Ferramenta</th>
+<th>Finalidade</th>
+<th>Instalação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Git</td>
+<td>Clonar e atualizar o repositório</td>
+<td><a href="https://git-scm.com/downloads">git-scm.com</a></td>
+</tr>
+<tr>
+<td>Node.js e npm</td>
+<td>Executar a API e o frontend</td>
+<td><a href="https://nodejs.org/">nodejs.org</a></td>
+</tr>
+<tr>
+<td>Docker Desktop (com Docker Compose)</td>
+<td>Executar o PostgreSQL localmente</td>
+<td><a href="https://www.docker.com/products/docker-desktop/">docker.com</a></td>
+</tr>
+<tr>
+<td>Python e pip</td>
+<td>Importar os dados de transporte público, quando necessário</td>
+<td><a href="https://www.python.org/downloads/">python.org</a></td>
+</tr>
+<tr>
+<td>Expo Go</td>
+<td>Executar o aplicativo no celular</td>
+<td><a href="https://expo.dev/go">expo.dev/go</a></td>
+</tr>
+</tbody>
+</table>
+<p>Recomenda-se utilizar a versão do Node.js definida pelo projeto ou pelo pipeline de CI. Caso não exista uma versão definida, utilize uma versão LTS compatível com as dependências do Expo (por exemplo, Node.js 22, em versão atualizada). Utilize também uma versão estável do Python compatível com as dependências do importador.</p>
+<p>Os comandos deste guia foram escritos para o PowerShell do Windows. Em Linux ou macOS, utilize <code>npm</code> e <code>npx</code> no lugar de <code>npm.cmd</code> e <code>npx.cmd</code>.</p>
+<h2 id="3-clonagem-do-repositório">3. Clonagem do repositório</h2>
+<p>Abra um terminal e execute:</p>
+<pre><code class="language-powershell">git clone https://github.com/FGA0138-MDS-Ajax/2026.2-T02-Knuth.git
+cd 2026.2-T02-Knuth
+</code></pre>
+<p>Utilize a branch main para executar a versão final:</p>
+<pre><code class="language-powershell">git switch main
+git pull origin main
+</code></pre>
+<p>Caso o repositório já esteja clonado, não é necessário cloná-lo novamente. Verifique as alterações locais com <code>git status</code> antes de atualizar a branch.</p>
+<p>Estrutura de referência:</p>
+<pre><code class="language-text">2026.2-T02-Knuth/
+├── api/                 # Backend Node.js / Express
+├── mobile/              # Frontend React Native / Expo
+├── infrastructure/      # Docker Compose e init.sql
+├── gtfs/                # Importador Python e arquivos de dados
+│   ├── importador.py
+│   └── data/
+└── .env                 # Configuração local, não versionada
+</code></pre>
+<h2 id="4-configuração-do-banco-de-dados">4. Configuração do banco de dados</h2>
+<h3 id="41-variáveis-de-ambiente">4.1. Variáveis de ambiente</h3>
+<p>Na raiz do repositório, crie um arquivo <code>.env</code>:</p>
+<pre><code class="language-ini">DB_HOST=127.0.0.1
+DB_PORT=5432
+DB_USER=admin
+DB_PASSWORD=adminpassword
+DB_NAME=rotasdf
+JWT_SECRET=
+RECUPERACAO_SENHA_EXPOR_CODIGO=false
+</code></pre>
+<p>Os valores <code>admin</code> e <code>adminpassword</code> correspondem à configuração de desenvolvimento do Docker Compose apresentada para o projeto. Não devem ser reutilizados em produção.</p>
+<p>Para gerar uma chave JWT local, execute:</p>
+<pre><code class="language-powershell">node -e &quot;console.log(require('crypto').randomBytes(64).toString('hex'))&quot;
+</code></pre>
+<p>Substitua o valor de <code>JWT_SECRET</code> pelo resultado. O backend e o importador também podem ler o arquivo <code>api/.env</code>; evite configurações conflitantes entre os dois arquivos. Para utilizar o PostgreSQL local, remova ou comente eventuais variáveis <code>DATABASE_URL</code> de bancos remotos nos arquivos de ambiente e verifique se não estão definidas no terminal.</p>
+<blockquote>
+<p><strong>Segurança:</strong> mantenha o <code>.env</code> no <code>.gitignore</code>. Não compartilhe senhas ou chaves JWT. Se houver configuração de SMTP, utilize apenas credenciais próprias para desenvolvimento e não as coloque no frontend.</p>
+</blockquote>
+<h3 id="42-inicialização-do-postgresql">4.2. Inicialização do PostgreSQL</h3>
+<p>Abra o Docker Desktop e, em um terminal na raiz do repositório, execute:</p>
+<pre><code class="language-powershell">cd infrastructure
+docker compose up -d
+docker compose ps
+</code></pre>
+<p>O container <code>rotasdf_db</code>, configurado com PostgreSQL 15, deverá estar em execução.</p>
+<p>O arquivo <code>init.sql</code> é executado automaticamente pelo PostgreSQL na primeira inicialização de um volume vazio. Se o volume já existir, o script não será executado novamente automaticamente. Não apague o volume para corrigir erros sem verificar a necessidade de backup.</p>
+<h3 id="43-importação-dos-dados-de-transporte-público">4.3. Importação dos dados de transporte público</h3>
+<p>O <code>init.sql</code> cria a estrutura das tabelas, mas não popula as linhas, paradas, viagens e horários. Para verificar se os dados já existem:</p>
+<pre><code class="language-powershell">docker exec rotasdf_db psql -U admin -d rotasdf -c &quot;SELECT COUNT(*) FROM linhas;&quot;
+docker exec rotasdf_db psql -U admin -d rotasdf -c &quot;SELECT COUNT(*) FROM horarios_paradas;&quot;
+</code></pre>
+<p>Se o banco ainda não estiver populado, volte à raiz do projeto e confirme que os arquivos <code>paradas.csv</code>, <code>viagens.csv</code>, <code>horarios.csv</code> e <code>percursos.csv</code> estão em <code>gtfs/data/</code>.</p>
+<p>Instale as dependências do importador. As dependências identificadas no importador são:</p>
+<pre><code class="language-powershell">cd ..
+python -m pip install pandas psycopg2-binary pyproj &quot;shapely&gt;=2&quot; sqlalchemy
+python -u gtfs/importador.py
+</code></pre>
+<p>A importação deve ser concluída antes de utilizar as funcionalidades de consulta de transporte. Confira a quantidade de registros e a mensagem de sucesso do importador.</p>
+<blockquote>
+<p><strong>Atenção:</strong> o importador atual remove viagens e horários anteriores para reimportá-los. Não o execute desnecessariamente em um banco já preenchido; uma falha durante a importação pode deixar a base incompleta.</p>
+</blockquote>
+<h2 id="5-execução-do-backend">5. Execução do backend</h2>
+<p>Abra um segundo terminal na raiz do repositório:</p>
+<pre><code class="language-powershell">cd api
+npm.cmd ci
+node src/server.js
+</code></pre>
+<p>O comando <code>npm ci</code> pressupõe um <code>package-lock.json</code> válido. Caso não exista um lockfile, utilize <code>npm.cmd install</code>.</p>
+<p>Mantenha esse terminal aberto. A API deverá iniciar na porta 3000, salvo configuração diferente do projeto.</p>
+<p>Teste o endpoint de linhas no navegador do computador:</p>
+<pre><code class="language-text">http://localhost:3000/api/v1/linhas
+</code></pre>
+<p>O retorno esperado é uma resposta JSON com os dados de linhas cadastradas. Se houver erro HTTP 500, consulte o terminal da API e confira a conexão com o PostgreSQL antes de iniciar o frontend.</p>
+<h2 id="6-configuração-da-comunicação-com-o-celular">6. Configuração da comunicação com o celular</h2>
+<p>O celular e o computador devem estar conectados à mesma rede local, preferencialmente uma rede Wi-Fi privada.</p>
+<h2 id="7-execução-do-aplicativo-pelo-expo-go">7. Execução do aplicativo pelo Expo Go</h2>
+<h3 id="71-instalação-das-dependências-do-frontend">7.1. Instalação das dependências do frontend</h3>
+<p>Abra um terceiro terminal na raiz do repositório:</p>
+<pre><code class="language-powershell">cd mobile
+npm.cmd ci
+</code></pre>
+<p>Caso não exista um lockfile, utilize <code>npm.cmd install</code>.</p>
+<p>Para diagnosticar incompatibilidades de dependências, se necessário:</p>
+<pre><code class="language-powershell">npx.cmd expo-doctor
+</code></pre>
+<h3 id="72-inicialização-do-expo">7.2. Inicialização do Expo</h3>
+<p>Ainda na pasta <code>mobile</code>, execute:</p>
+<pre><code class="language-powershell">npx.cmd expo start --go
+</code></pre>
+<p>O Expo iniciará o servidor de desenvolvimento (Metro Bundler) e exibirá um QR Code no terminal.</p>
+<h3 id="73-acesso-pelo-dispositivo-móvel">7.3. Acesso pelo dispositivo móvel</h3>
+<ol>
+<li>Instale o Expo Go pela Google Play Store (Android) ou App Store (iOS).</li>
+<li>Conecte o celular à mesma rede do computador.</li>
+<li>No Android, abra o Expo Go e utilize a opção de leitura do QR Code. No iOS, utilize a câmera do dispositivo para abrir o QR Code no Expo Go.</li>
+<li>Se necessário, faça login no Expo CLI com <code>npx.cmd expo login</code> e no Expo Go com a mesma conta (especialmente no iOS físico).</li>
+<li>Aguarde o carregamento do RotasDF e conceda a permissão de localização quando solicitada, caso deseje utilizar a busca por GPS.</li>
+</ol>
+<p>Mantenha o servidor Expo, a API e o PostgreSQL em execução durante o uso.</p>
+<p>O Expo Go instalado deve ser compatível com o SDK do projeto. Consulte <a href="https://expo.dev/go">expo.dev/go</a> e a versão do pacote <code>expo</code> em <code>mobile/package.json</code> caso seja informado um erro de incompatibilidade. A disponibilidade de versões antigas do Expo Go é limitada em iPhones físicos.</p>
+<h2 id="8-encerramento-da-execução">8. Encerramento da execução</h2>
+<p>Para encerrar o Expo e a API, pressione <code>Ctrl + C</code> nos respectivos terminais. Para parar o PostgreSQL, abra um terminal na pasta <code>infrastructure</code> e execute:</p>
+<pre><code class="language-powershell">docker compose stop
+</code></pre>
+<p>Esse comando preserva o volume de dados. Evite utilizar <code>docker compose down -v</code>, pois a opção <code>-v</code> pode excluir o banco persistido.</p>
+<h2 id="9-limitações-do-ambiente-local">9. Limitações do ambiente local</h2>
+<p>A execução via Expo Go é destinada ao desenvolvimento, aos testes e à demonstração do projeto. O aplicativo depende da disponibilidade do computador hospedeiro, da API, do banco de dados e do servidor Expo. A execução em redes diferentes exige uma API acessível remotamente e uma forma adequada de disponibilizar o frontend.</p>
+<p>Optou-se pela execução do aplicativo por meio do Expo Go devido às dificuldades encontradas durante a implantação da infraestrutura necessária para a distribuição de um APK independente. O principal impedimento foi o tamanho do banco de dados, superior a 1 GB, que ultrapassou os limites de armazenamento de algumas plataformas de hospedagem gratuita. Dessa forma, a execução local permite preservar a integridade dos dados e disponibilizar todas as funcionalidades do RotasDF, sem custos adicionais de hospedagem.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": [], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

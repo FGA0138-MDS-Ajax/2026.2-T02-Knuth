@@ -1,0 +1,2 @@
+data_medicao,fonte,linhas_cadastradas,linhas_com_itinerario_e_horarios,cip_linhas_pct,paradas_ativas,paradas_atendidas,cip_paradas_pct,linhas_dia_util,linhas_sabado,linhas_domingo_feriado,faixa,responsavel
+29/11/2026,"importador gtfs/importador.py da developer (ecd4a700) sobre gtfs/data, vigencia em 29/11/2026",927,915,98.7,5376,5104,94.9,892,533,394,Satisfatorio,Gabriel Felix Mota Soares

@@ -1,0 +1,1290 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../../Plano_de_Metricas/">
+      
+      
+        <link rel="next" href="../relatorio-cip/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Relatório da TCH - RotasDF - Documentação</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#relatório-de-medição--taxa-de-conclusão-de-histórias-tch" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="RotasDF - Documentação" class="md-header__button md-logo" aria-label="RotasDF - Documentação" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            RotasDF - Documentação
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Relatório da TCH
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="RotasDF - Documentação" class="md-nav__button md-logo" aria-label="RotasDF - Documentação" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    RotasDF - Documentação
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Início
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Documento_de_Visao_do_Produto/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Visão do Produto
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Documento_de_Arquitetura/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Arquitetura
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Guia_de_Execucao_RotasDF/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guia de execução
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Pol%C3%ADtica_de_Commits/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Política de commits
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Testes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Testes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plano_de_testes_RotasDF/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plano de Testes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Defeitos_KNUTH/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Defeitos da inspeção
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Métricas
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Métricas
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Plano_de_Metricas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plano de Métricas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Relatório da TCH
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Relatório da TCH
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-resultado-por-sprint" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Resultado por Sprint
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-detalhamento-por-requisito" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Detalhamento por requisito
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-tch-por-prioridade" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. TCH por prioridade
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-análise-e-decisões-por-sprint" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Análise e decisões por Sprint
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-como-os-dados-foram-coletados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Como os dados foram coletados
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../relatorio-cip/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Relatório da CIP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../registro-escopo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Registro de escopo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../atas-reuniao/ata-reuniao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atas de Reunião
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-resultado-por-sprint" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Resultado por Sprint
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-detalhamento-por-requisito" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Detalhamento por requisito
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-tch-por-prioridade" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. TCH por prioridade
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-análise-e-decisões-por-sprint" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Análise e decisões por Sprint
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-como-os-dados-foram-coletados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Como os dados foram coletados
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="relatório-de-medição--taxa-de-conclusão-de-histórias-tch">Relatório de Medição — Taxa de Conclusão de Histórias (TCH)</h1>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"></th>
+<th style="text-align: left;"></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Projeto</strong></td>
+<td style="text-align: left;">RotasDF (Turma T02 – Knuth, UnB/FCTE)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Plano de referência</strong></td>
+<td style="text-align: left;"><a href="../../Plano_de_Metricas/">Plano de Métricas</a>, seção 3</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Linha de base</strong></td>
+<td style="text-align: left;">Tabela 7 do Documento de Visão (versão 1.3.1)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Fontes dos dados</strong></td>
+<td style="text-align: left;">Histórico de merges da branch <code>developer</code> no GitHub e <a href="../tch.csv"><code>tch.csv</code></a></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Consolidação</strong></td>
+<td style="text-align: left;">Gabriel Felix Mota Soares (Dono do Produto)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Data do registro</strong></td>
+<td style="text-align: left;">29/11/2026</td>
+</tr>
+</tbody>
+</table>
+<h2 id="1-resultado-por-sprint">1. Resultado por Sprint</h2>
+<p>10 dos 24 requisitos planejados (41,7%) foram concluídos dentro da Sprint prevista. As Sprints 1 a 3 ficaram na faixa crítica; depois do replanejamento, as Sprints 4 e 5 passaram da meta de 80%.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Sprint</th>
+<th style="text-align: left;">Período</th>
+<th style="text-align: center;">Planejados</th>
+<th style="text-align: center;">Concluídos no prazo</th>
+<th style="text-align: center;">TCH</th>
+<th style="text-align: left;">Faixa</th>
+<th style="text-align: center;">Variação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">S1 <em>(reconstruída)</em></td>
+<td style="text-align: left;">26/10 a 01/11</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0%</td>
+<td style="text-align: left;">Crítico</td>
+<td style="text-align: center;">—</td>
+</tr>
+<tr>
+<td style="text-align: left;">S2 <em>(reconstruída)</em></td>
+<td style="text-align: left;">02/11 a 08/11</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0%</td>
+<td style="text-align: left;">Crítico</td>
+<td style="text-align: center;">0 p.p.</td>
+</tr>
+<tr>
+<td style="text-align: left;">S3</td>
+<td style="text-align: left;">09/11 a 15/11</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0%</td>
+<td style="text-align: left;">Crítico</td>
+<td style="text-align: center;">0 p.p.</td>
+</tr>
+<tr>
+<td style="text-align: left;">S4</td>
+<td style="text-align: left;">16/11 a 22/11</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">100%</td>
+<td style="text-align: left;">Satisfatório</td>
+<td style="text-align: center;">+100 p.p.</td>
+</tr>
+<tr>
+<td style="text-align: left;">S5</td>
+<td style="text-align: left;">23/11 a 29/11</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">83,3%</td>
+<td style="text-align: left;">Satisfatório</td>
+<td style="text-align: center;">−16,7 p.p.</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="TCH por Sprint" src="../graficos/tch-por-sprint.svg" /></p>
+<h2 id="2-detalhamento-por-requisito">2. Detalhamento por requisito</h2>
+<p>Cada requisito aparece na Sprint em que estava planejado. "Entrou na <code>developer</code>" é a data e a hora do merge do último Pull Request necessário (fuso de Brasília).</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Sprint</th>
+<th style="text-align: left;">Requisito</th>
+<th style="text-align: left;">Prioridade</th>
+<th style="text-align: left;">Entrou na <code>developer</code></th>
+<th style="text-align: left;">Pull Requests</th>
+<th style="text-align: left;">Mesclado por</th>
+<th style="text-align: center;">No prazo</th>
+<th style="text-align: left;">Observação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">S1</td>
+<td style="text-align: left;"><code>RF07</code> Buscar linha por número ou nome</td>
+<td style="text-align: left;">Must</td>
+<td style="text-align: left;">10/11/2026 01:37 (S3)</td>
+<td style="text-align: left;"><a href="https://github.com/FGA0138-MDS-Ajax/2026.2-T02-Knuth/pull/10">#10</a></td>
+<td style="text-align: left;">Gabriel Sakai e Silva (também autor)</td>
+<td style="text-align: center;">Não</td>
+<td style="text-align: left;">busca e tela de linhas no PR <a href="https://github.com/FGA0138-MDS-Ajax/2026.2-T02-Knuth/pull/10">#10</a></td>
+</tr>
+<tr>
+<td style="text-align: left;">S1</td>
+<td style="text-align: left;"><code>RF08</code> Consultar itinerário da linha</td>
+<td style="text-align: left;">Must</td>
+<td style="text-align: left;">10/11/2026 01:37 (S3)</td>
+<td style="text-align: left;"><a href="https://github.com/FGA0138-MDS-Ajax/2026.2-T02-Knuth/pull/7">#7</a>, <a href="https://github.com/FGA0138-MDS-Ajax/2026.2-T02-Knuth/pull/10">#10</a></td>
+<td style="text-align: left;">Emanuele Victor Santos (também autor); Gabriel Sakai e Silva (também autor)</td>
+<td style="text-align: center;">Não</td>
+<td style="text-align: left;">API em 05/11 (<a href="https://github.com/FGA0138-MDS-Ajax/2026.2-T02-Knuth/pull/7">#7</a>); tela do itinerário em 10/11 (<a href="https://github.com/FGA0138-MDS-Ajax/2026.2-T02-Knuth/pull/10">#10</a>)</td>
+</tr>
+<tr>
+<td style="text-align: left;">S1</td>
+<td style="text-align: left;"><code>RF10</code> Consultar quadro de horários da linha</td>
+<td style="text-align: left;">Must</td>
+<td style="text-align: left;">11/11/2026 05:21 (S3)</td>
+<td style="text-align: left;"><a href="https://github.com/FGA0138-MDS-Ajax/2026.2-T02-Knuth/pull/7">#7</a>, <a href="https://github.com/FGA0138-MDS-Ajax/2026.2-T02-Knuth/pull/10">#10</a>, <a href="https://github.com/FGA0138-MDS-Ajax/2026.2-T02-Knuth/pull/15">#15</a>, <a href="https://github.com/FGA0138-MDS-Ajax/2026.2-T02-Knuth/pull/22">#22</a></td>
+<td style="text-align: left;">Emanuele Victor Santos (também autor); Gabriel Sakai e Silva (também autor)</td>
+<td style="text-align: center;">Não</td>
+<td style="text-align: left;">API em 05/11 (<a href="https://github.com/FGA0138-MDS-Ajax/2026.2-T02-Knuth/pull/7">#7</a>); tela em 10/11 (<a href="https://github.com/FGA0138-MDS-Ajax/2026.2-T02-Knuth/pull/10">#10</a> e <a href="https://github.com/FGA0138-MDS-Ajax/2026.2-T02-Knuth/pull/15">#15</a>); separação por sentido em 11/11 (<a href="https://github.com/FGA0138-MDS-Ajax/2026.2-T02-Knuth/pull/22">#22</a>)</td>
+</tr>
+<tr>
+<td style="text-align: left;">S1</td>
+<td style="text-align: left;"><code>RF20</code> Importar dados de transporte</td>
+<td style="text-align: left;">Must</td>
+<td style="text-align: left;">12/11/2026 10:32 (S3)</td>
+<td style="text-align: left;"><a href="https://github.com/FGA0138-MDS-Ajax/2026.2-T02-Knuth/pull/11">#11</a>, <a href="https://github.com/FGA0138-MDS-Ajax/2026.2-T02-Knuth/pull/14">#14</a>, <a href="https://github.com/FGA0138-MDS-Ajax/2026.2-T02-Knuth/pull/23">#23</a></td>
+<td style="text-align: left;">Gabriel Sakai e Silva (também autor); Emanuele Victor Santos (também autor)</td>
+<td style="text-align: center;">Não</td>
+<td style="text-align: left;">complementado pelos PRs <a href="https://github.com/FGA0138-MDS-Ajax/2026.2-T02-Knuth/pull/53">#53</a> (21/11) e <a href="https://github.com/FGA0138-MDS-Ajax/2026.2-T02-Knuth/pull/64">#64</a> (25/11)</td>
+</tr>
+<tr>
+<td style="text-align: left;">S2</td>
+<td style="text-align: left;"><code>RF01</code> Buscar trajeto entre origem e destino</td>
+<td style="text-align: left;">Must</td>
+<td style="text-align: left;">11/11/2026 05:15 (S3)</td>
+<td style="text-align: left;"><a href="https://github.com/FGA0138-MDS-Ajax/2026.2-T02-Knuth/pull/20">#20</a>, <a href="https://github.com/FGA0138-MDS-Ajax/2026.2-T02-Knuth/pull/21">#21</a></td>
+<td style="text-align: left;">Gabriel Sakai e Silva (também autor)</td>
+<td style="text-align: center;">Não</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">S2</td>
+<td style="text-align: left;"><code>RF02</code> Exibir trajeto detalhado em etapas</td>
+<td style="text-align: left;">Must</td>
+<td style="text-align: left;">11/11/2026 05:15 (S3)</td>
+<td style="text-align: left;"><a href="https://github.com/FGA0138-MDS-Ajax/2026.2-T02-Knuth/pull/20">#20</a>, <a href="https://github.com/FGA0138-MDS-Ajax/2026.2-T02-Knuth/pull/21">#21</a></td>
+<td style="text-align: left;">Gabriel Sakai e Silva (também autor)</td>
+<td style="text-align: center;">Não</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">S2</td>
+<td style="text-align: left;"><code>RF03</code> Usar localização atual como origem</td>
+<td style="text-align: left;">Should</td>
+<td style="text-align: left;">11/11/2026 05:15 (S3)</td>
+<td style="text-align: left;"><a href="https://github.com/FGA0138-MDS-Ajax/2026.2-T02-Knuth/pull/20">#20</a>, <a href="https://github.com/FGA0138-MDS-Ajax/2026.2-T02-Knuth/pull/21">#21</a></td>
+<td style="text-align: left;">Gabriel Sakai e Silva (também autor)</td>
+<td style="text-align: center;">Não</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">S2</td>
+<td style="text-align: left;"><code>RF09</code> Consultar linhas que atendem uma parada</td>
+<td style="text-align: left;">Should</td>
+<td style="text-align: left;">não entregue</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: center;">Não</td>
+<td style="text-align: left;">branch feature/rf09-linhas-parada sem merge</td>
+</tr>
+<tr>
+<td style="text-align: left;">S2</td>
+<td style="text-align: left;"><code>RF18</code> Consultar buscas recentes</td>
+<td style="text-align: left;">Could</td>
+<td style="text-align: left;">21/11/2026 17:39 (S4)</td>
+<td style="text-align: left;"><a href="https://github.com/FGA0138-MDS-Ajax/2026.2-T02-Knuth/pull/17">#17</a>, <a href="https://github.com/FGA0138-MDS-Ajax/2026.2-T02-Knuth/pull/59">#59</a>, <a href="https://github.com/FGA0138-MDS-Ajax/2026.2-T02-Knuth/pull/60">#60</a></td>
+<td style="text-align: left;">Emanuele Victor Santos (também autor); Gabriel Sakai e Silva</td>
+<td style="text-align: center;">Não</td>
+<td style="text-align: left;">API em 12/11 (<a href="https://github.com/FGA0138-MDS-Ajax/2026.2-T02-Knuth/pull/17">#17</a>); parte do aplicativo em 21/11 (<a href="https://github.com/FGA0138-MDS-Ajax/2026.2-T02-Knuth/pull/59">#59</a> e <a href="https://github.com/FGA0138-MDS-Ajax/2026.2-T02-Knuth/pull/60">#60</a>)</td>
+</tr>
+<tr>
+<td style="text-align: left;">S3</td>
+<td style="text-align: left;"><code>RF13</code> Consultar alertas de alteração vigentes</td>
+<td style="text-align: left;">Must</td>
+<td style="text-align: left;">16/11/2026 02:38 (S4)</td>
+<td style="text-align: left;"><a href="https://github.com/FGA0138-MDS-Ajax/2026.2-T02-Knuth/pull/30">#30</a></td>
+<td style="text-align: left;">Gabriel Sakai e Silva (também autor)</td>
+<td style="text-align: center;">Não</td>
+<td style="text-align: left;">merge direto sem PR em 15/11 16:01, revertido às 16:43</td>
+</tr>
+<tr>
+<td style="text-align: left;">S3</td>
+<td style="text-align: left;"><code>RF21</code> Autenticar administrador</td>
+<td style="text-align: left;">Must</td>
+<td style="text-align: left;">16/11/2026 02:34 (S4)</td>
+<td style="text-align: left;"><a href="https://github.com/FGA0138-MDS-Ajax/2026.2-T02-Knuth/pull/31">#31</a></td>
+<td style="text-align: left;">Gabriel Sakai e Silva</td>
+<td style="text-align: center;">Não</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">S3</td>
+<td style="text-align: left;"><code>RF22</code> Cadastrar e gerenciar alertas</td>
+<td style="text-align: left;">Must</td>
+<td style="text-align: left;">21/11/2026 11:33 (S4)</td>
+<td style="text-align: left;"><a href="https://github.com/FGA0138-MDS-Ajax/2026.2-T02-Knuth/pull/32">#32</a></td>
+<td style="text-align: left;">Gabriel Sakai e Silva (também autor)</td>
+<td style="text-align: center;">Não</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">S3</td>
+<td style="text-align: left;"><code>RF23</code> Manter linhas, paradas e horários</td>
+<td style="text-align: left;">Should</td>
+<td style="text-align: left;">26/11/2026 19:24 (S5)</td>
+<td style="text-align: left;"><a href="https://github.com/FGA0138-MDS-Ajax/2026.2-T02-Knuth/pull/69">#69</a></td>
+<td style="text-align: left;">Gabriel Sakai e Silva</td>
+<td style="text-align: center;">Não</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">S4</td>
+<td style="text-align: left;"><code>RF14</code> Sinalizar alterações nos itens afetados</td>
+<td style="text-align: left;">Must</td>
+<td style="text-align: left;">21/11/2026 11:57 (S4)</td>
+<td style="text-align: left;"><a href="https://github.com/FGA0138-MDS-Ajax/2026.2-T02-Knuth/pull/47">#47</a></td>
+<td style="text-align: left;">Gabriel Sakai e Silva (também autor)</td>
+<td style="text-align: center;">Sim</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">S4</td>
+<td style="text-align: left;"><code>RF16</code> Cadastrar e autenticar passageiro</td>
+<td style="text-align: left;">Should</td>
+<td style="text-align: left;">20/11/2026 21:58 (S4)</td>
+<td style="text-align: left;"><a href="https://github.com/FGA0138-MDS-Ajax/2026.2-T02-Knuth/pull/24">#24</a>, <a href="https://github.com/FGA0138-MDS-Ajax/2026.2-T02-Knuth/pull/48">#48</a></td>
+<td style="text-align: left;">Gabriel Sakai e Silva (também autor)</td>
+<td style="text-align: center;">Sim</td>
+<td style="text-align: left;">cadastro em 15/11 (<a href="https://github.com/FGA0138-MDS-Ajax/2026.2-T02-Knuth/pull/24">#24</a>); recuperação e exclusão de conta em 20/11 (<a href="https://github.com/FGA0138-MDS-Ajax/2026.2-T02-Knuth/pull/48">#48</a>)</td>
+</tr>
+<tr>
+<td style="text-align: left;">S4</td>
+<td style="text-align: left;"><code>RF17</code> Salvar linhas, paradas e trajetos favoritos</td>
+<td style="text-align: left;">Should</td>
+<td style="text-align: left;">21/11/2026 15:22 (S4)</td>
+<td style="text-align: left;"><a href="https://github.com/FGA0138-MDS-Ajax/2026.2-T02-Knuth/pull/50">#50</a>, <a href="https://github.com/FGA0138-MDS-Ajax/2026.2-T02-Knuth/pull/57">#57</a></td>
+<td style="text-align: left;">Gabriel Sakai e Silva (também autor)</td>
+<td style="text-align: center;">Sim</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">S4</td>
+<td style="text-align: left;"><code>RF19</code> Reportar divergência na informação</td>
+<td style="text-align: left;">Could</td>
+<td style="text-align: left;">21/11/2026 12:34 (S4)</td>
+<td style="text-align: left;"><a href="https://github.com/FGA0138-MDS-Ajax/2026.2-T02-Knuth/pull/49">#49</a>, <a href="https://github.com/FGA0138-MDS-Ajax/2026.2-T02-Knuth/pull/52">#52</a></td>
+<td style="text-align: left;">Gabriel Sakai e Silva (também autor)</td>
+<td style="text-align: center;">Sim</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">S4</td>
+<td style="text-align: left;"><code>RF24</code> Analisar reportes de usuários</td>
+<td style="text-align: left;">Could</td>
+<td style="text-align: left;">21/11/2026 11:17 (S4)</td>
+<td style="text-align: left;"><a href="https://github.com/FGA0138-MDS-Ajax/2026.2-T02-Knuth/pull/51">#51</a></td>
+<td style="text-align: left;">Gabriel Sakai e Silva</td>
+<td style="text-align: center;">Sim</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">S5</td>
+<td style="text-align: left;"><code>RF04</code> Visualizar trajeto no mapa</td>
+<td style="text-align: left;">Should</td>
+<td style="text-align: left;">25/11/2026 18:16 (S5)</td>
+<td style="text-align: left;"><a href="https://github.com/FGA0138-MDS-Ajax/2026.2-T02-Knuth/pull/65">#65</a></td>
+<td style="text-align: left;">Gabriel Sakai e Silva</td>
+<td style="text-align: center;">Sim</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">S5</td>
+<td style="text-align: left;"><code>RF05</code> Comparar e ordenar opções de trajeto</td>
+<td style="text-align: left;">Should</td>
+<td style="text-align: left;">25/11/2026 20:59 (S5)</td>
+<td style="text-align: left;"><a href="https://github.com/FGA0138-MDS-Ajax/2026.2-T02-Knuth/pull/66">#66</a></td>
+<td style="text-align: left;">Gabriel Sakai e Silva (também autor)</td>
+<td style="text-align: center;">Sim</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">S5</td>
+<td style="text-align: left;"><code>RF06</code> Planejar viagem por horário de partida ou chegada</td>
+<td style="text-align: left;">Could</td>
+<td style="text-align: left;">25/11/2026 22:32 (S5)</td>
+<td style="text-align: left;"><a href="https://github.com/FGA0138-MDS-Ajax/2026.2-T02-Knuth/pull/67">#67</a></td>
+<td style="text-align: left;">Gabriel Sakai e Silva (também autor)</td>
+<td style="text-align: center;">Sim</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">S5</td>
+<td style="text-align: left;"><code>RF11</code> Consultar próximas partidas em uma parada</td>
+<td style="text-align: left;">Should</td>
+<td style="text-align: left;">25/11/2026 19:01 (S5)</td>
+<td style="text-align: left;"><a href="https://github.com/FGA0138-MDS-Ajax/2026.2-T02-Knuth/pull/63">#63</a></td>
+<td style="text-align: left;">Gabriel Sakai e Silva (também autor)</td>
+<td style="text-align: center;">Sim</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">S5</td>
+<td style="text-align: left;"><code>RF12</code> Exibir previsão de chegada em tempo real</td>
+<td style="text-align: left;">Could</td>
+<td style="text-align: left;">não entregue</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: center;">Não</td>
+<td style="text-align: left;">não iniciado</td>
+</tr>
+<tr>
+<td style="text-align: left;">S5</td>
+<td style="text-align: left;"><code>RF15</code> Notificar alterações em itens favoritos</td>
+<td style="text-align: left;">Could</td>
+<td style="text-align: left;">27/11/2026 17:05 (S5)</td>
+<td style="text-align: left;"><a href="https://github.com/FGA0138-MDS-Ajax/2026.2-T02-Knuth/pull/70">#70</a></td>
+<td style="text-align: left;">Gabriel Sakai e Silva</td>
+<td style="text-align: center;">Sim</td>
+<td style="text-align: left;"></td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-tch-por-prioridade">3. TCH por prioridade</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Prioridade</th>
+<th style="text-align: center;">Planejados</th>
+<th style="text-align: center;">No prazo</th>
+<th style="text-align: center;">TCH</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><em>Must</em></td>
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">10,0%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>Should</em></td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">62,5%</td>
+</tr>
+<tr>
+<td style="text-align: left;"><em>Could</em></td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">66,7%</td>
+</tr>
+</tbody>
+</table>
+<p>Os requisitos <em>Must</em> estavam concentrados nas Sprints 1 a 3, que atrasaram com a montagem do ambiente e da importação dos dados. Por isso, a prioridade mais alta teve a menor taxa no prazo, embora todos os requisitos <em>Must</em> tenham sido integrados até a S4.</p>
+<h2 id="4-análise-e-decisões-por-sprint">4. Análise e decisões por Sprint</h2>
+<ul>
+<li><strong>S1 (0%, crítico):</strong> a configuração do ambiente e da base de dados ocupou a janela. A API do <code>RF08</code> e do <code>RF10</code> entrou na S2 (PR <a href="https://github.com/FGA0138-MDS-Ajax/2026.2-T02-Knuth/pull/7">#7</a>, 05/11); a busca do <code>RF07</code> e as telas dos três requisitos entraram no início da S3 (PRs <a href="https://github.com/FGA0138-MDS-Ajax/2026.2-T02-Knuth/pull/10">#10</a> e <a href="https://github.com/FGA0138-MDS-Ajax/2026.2-T02-Knuth/pull/22">#22</a>, 10 e 11/11). <strong>Decisão:</strong> priorizar a base de consulta de linhas e isolar o risco do importador (<code>RF20</code>).</li>
+<li><strong>S2 (0%, crítico):</strong> o passivo da S1 ocupou a Sprint, e nenhuma história da S2 foi integrada até 08/11. O desenvolvimento de <code>RF01</code>, <code>RF02</code>, <code>RF03</code> e <code>RF18</code> começou em 10/11, já na S3. <strong>Decisão:</strong> concentrar a integração na S3.</li>
+<li><strong>S3 (0%, crítico):</strong> a S3 integrou o passivo de S1 e S2 (<code>RF07</code>, <code>RF08</code>, <code>RF10</code>, <code>RF20</code>, <code>RF01</code>, <code>RF02</code> e <code>RF03</code>); a API do <code>RF18</code> entrou em 12/11, e a parte do aplicativo, na S4. Das histórias da própria S3, o <code>RF21</code> teve o último commit no domingo, às 18h07, e o <code>RF13</code> recebeu commits até 2h38 de 16/11; os dois foram mesclados em 16/11, por volta de 2h30. <code>RF22</code> e <code>RF23</code> ficaram para depois. <strong>Decisão:</strong> replanejamento formal com o Dono do Produto, priorizando os <em>Must</em> na S4 (<a href="../registro-escopo/">registro de escopo</a>, seção 3).</li>
+<li><strong>S4 (100%, satisfatório):</strong> as cinco histórias planejadas entraram entre 20/11 e 21/11, junto com o passivo <code>RF13</code>, <code>RF21</code>, <code>RF22</code> e <code>RF18</code>. <strong>Decisão:</strong> manter o ritmo e a integração por Pull Request.</li>
+<li><strong>S5 (83,3%, satisfatório):</strong> <code>RF04</code>, <code>RF05</code>, <code>RF06</code>, <code>RF11</code> e <code>RF15</code> entraram entre 25/11 e 27/11; <code>RF12</code> (<em>Could</em>) não foi iniciado. O passivo <code>RF23</code> entrou em 26/11. <strong>Decisão:</strong> encerrar o projeto com <code>RF09</code> e <code>RF12</code> registrados como pendências do backlog.</li>
+</ul>
+<h2 id="5-como-os-dados-foram-coletados">5. Como os dados foram coletados</h2>
+<ol>
+<li>A lista-base de cada Sprint é a coluna <em>Sprint</em> da Tabela 7 do Documento de Visão, que não mudou desde 28/10/2026.</li>
+<li>A data de entrega é a do merge do Pull Request na <code>developer</code>, conforme o histórico de merges do repositório no GitHub.</li>
+<li>Um requisito conta como concluído na Sprint quando o último Pull Request necessário foi mesclado até 23h59 do domingo de fechamento. Para requisitos com API e aplicativo, vale o último PR das duas partes (Plano de Métricas, seção 3.5). Merge direto na <code>developer</code>, sem Pull Request, não atende ao critério de revisão da DoD.</li>
+</ol>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": [], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

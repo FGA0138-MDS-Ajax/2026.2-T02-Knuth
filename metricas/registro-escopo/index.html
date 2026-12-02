@@ -1,0 +1,969 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../relatorio-cip/">
+      
+      
+        <link rel="next" href="../../atas-reuniao/ata-reuniao/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Registro de escopo - RotasDF - Documentação</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#registro-de-escopo-e-rastreabilidade-de-entregas--rotasdf" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="RotasDF - Documentação" class="md-header__button md-logo" aria-label="RotasDF - Documentação" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            RotasDF - Documentação
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Registro de escopo
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="RotasDF - Documentação" class="md-nav__button md-logo" aria-label="RotasDF - Documentação" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    RotasDF - Documentação
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Início
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Documento_de_Visao_do_Produto/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Visão do Produto
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Documento_de_Arquitetura/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Arquitetura
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Guia_de_Execucao_RotasDF/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guia de execução
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Pol%C3%ADtica_de_Commits/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Política de commits
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Testes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Testes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plano_de_testes_RotasDF/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plano de Testes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Defeitos_KNUTH/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Defeitos da inspeção
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Métricas
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Métricas
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Plano_de_Metricas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plano de Métricas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../relatorio-tch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Relatório da TCH
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../relatorio-cip/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Relatório da CIP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Registro de escopo
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Registro de escopo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-linha-de-base-por-sprint" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Linha de Base por Sprint
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-histórico-consolidado-da-taxa-de-conclusão-de-histórias-tch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Histórico Consolidado da Taxa de Conclusão de Histórias (TCH)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Histórico Consolidado da Taxa de Conclusão de Histórias (TCH)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#nota-técnica-de-rastreabilidade--rf20-importador-gtfs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nota Técnica de Rastreabilidade — RF20 (Importador GTFS)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-decisões-de-replanejamento-de-escopo-sprint-3--sprints-4-e-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Decisões de Replanejamento de Escopo (Sprint 3 → Sprints 4 e 5)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../atas-reuniao/ata-reuniao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atas de Reunião
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-linha-de-base-por-sprint" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Linha de Base por Sprint
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-histórico-consolidado-da-taxa-de-conclusão-de-histórias-tch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Histórico Consolidado da Taxa de Conclusão de Histórias (TCH)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Histórico Consolidado da Taxa de Conclusão de Histórias (TCH)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#nota-técnica-de-rastreabilidade--rf20-importador-gtfs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nota Técnica de Rastreabilidade — RF20 (Importador GTFS)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-decisões-de-replanejamento-de-escopo-sprint-3--sprints-4-e-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Decisões de Replanejamento de Escopo (Sprint 3 → Sprints 4 e 5)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="registro-de-escopo-e-rastreabilidade-de-entregas--rotasdf">Registro de Escopo e Rastreabilidade de Entregas — RotasDF</h1>
+<p><strong>Projeto:</strong> RotasDF (Turma T02 - Knuth — UnB/FCTE)<br />
+<strong>Data de Atualização:</strong> 30/11/2026 (fechamento da Sprint 5 e correção da linha de base, reparo do DEF-038)<br />
+<strong>Scrum Master:</strong> Emanuele Victor Santos<br />
+<strong>Product Owner (PO):</strong> Gabriel Felix Mota Soares  </p>
+<hr />
+<h2 id="1-linha-de-base-por-sprint">1. Linha de Base por Sprint</h2>
+<p>A linha de base de cada Sprint é a distribuição definida na <strong>Tabela 7 (Seção 4.4) do Documento de Visão</strong> (<code>docs/Documento_de_Visao_do_Produto.md</code>, v1.3.1). A coluna <em>Sprint</em> dessa tabela não mudou desde a primeira versão do documento (28/10/2026). Como as Sprints 1, 2 e 3 não contaram com atas isoladas de <em>Sprint Planning</em>, a linha de base dessas Sprints foi reconstruída em <strong>15/11/2026</strong> e revisada em <strong>29/11/2026</strong>:</p>
+<ul>
+<li><strong>Sprint 1 (26/10/2026 a 01/11/2026):</strong> 4 histórias planejadas (<code>RF07</code>, <code>RF08</code>, <code>RF10</code>, <code>RF20</code>).</li>
+<li><strong>Sprint 2 (02/11/2026 a 08/11/2026):</strong> 5 histórias planejadas (<code>RF01</code>, <code>RF02</code>, <code>RF03</code>, <code>RF09</code>, <code>RF18</code>).</li>
+<li><strong>Sprint 3 (09/11/2026 a 15/11/2026):</strong> 4 histórias planejadas (<code>RF13</code>, <code>RF21</code>, <code>RF22</code>, <code>RF23</code>).</li>
+<li><strong>Sprint 4 (16/11/2026 a 22/11/2026):</strong> 5 histórias planejadas (<code>RF14</code>, <code>RF16</code>, <code>RF17</code>, <code>RF19</code>, <code>RF24</code>).</li>
+<li><strong>Sprint 5 (23/11/2026 a 29/11/2026):</strong> 6 histórias planejadas (<code>RF04</code>, <code>RF05</code>, <code>RF06</code>, <code>RF11</code>, <code>RF12</code>, <code>RF15</code>).</li>
+</ul>
+<hr />
+<h2 id="2-histórico-consolidado-da-taxa-de-conclusão-de-histórias-tch">2. Histórico Consolidado da Taxa de Conclusão de Histórias (TCH)</h2>
+<p>Conforme a <em>Definition of Done</em> (DoD) estabelecida na Seção 3 do Documento de Visão e detalhada na Seção 3.5 do Plano de Métricas, uma história só é contabilizada como concluída na Sprint após implementação completa dos critérios de aceitação (Visão, Tabela 8), testes unitários implementados, revisão por pares e integração (<em>merge</em>) via Pull Request na branch <code>developer</code> dentro da janela temporal da respectiva Sprint. O detalhamento por requisito, com datas e Pull Requests, está em <a href="../tch.csv"><code>tch.csv</code></a> e no <a href="../relatorio-tch/">Relatório da TCH</a>.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Sprint</th>
+<th style="text-align: left;">Período</th>
+<th style="text-align: center;">Planejadas</th>
+<th style="text-align: center;">Concluídas na Janela</th>
+<th style="text-align: center;">TCH (%)</th>
+<th style="text-align: left;">Situação e Rastreabilidade de PRs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>S1</strong> <em>(reconstruída)</em></td>
+<td style="text-align: left;">26/10 a 01/11</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"><strong>0%</strong></td>
+<td style="text-align: left;">Atraso na configuração inicial do ambiente Docker/PostgreSQL e estruturação do banco. Nenhuma história foi mesclada até 01/11. A API do <code>RF08</code> e do <code>RF10</code> foi mesclada na <strong>S2</strong> pelo PR <code>#7</code> (05/11/2026); a busca do <code>RF07</code> e as telas dos três requisitos entraram na <strong>S3</strong> pelos PRs <code>#10</code> (10/11) e <code>#22</code> (11/11). <code>RF20</code> entrou na <strong>S3</strong> pelos PRs <code>#11</code>, <code>#14</code> (10/11) e <code>#23</code> (12/11).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>S2</strong> <em>(reconstruída)</em></td>
+<td style="text-align: left;">02/11 a 08/11</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"><strong>0%</strong></td>
+<td style="text-align: left;">A absorção do passivo da S1 (PR <code>#7</code>, 05/11/2026) deslocou as entregas novas da S2. <code>RF01</code>, <code>RF02</code> e <code>RF03</code> foram mesclados na <strong>S3</strong> pelos PRs <code>#20</code> e <code>#21</code> (11/11). A API do <code>RF18</code> entrou na S3 (PR <code>#17</code>, 12/11) e a parte do aplicativo na <strong>S4</strong> (PRs <code>#59</code> e <code>#60</code>, 21/11). <code>RF09</code> não foi entregue.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>S3</strong></td>
+<td style="text-align: left;">09/11 a 15/11</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"><strong>0%</strong></td>
+<td style="text-align: left;">A Sprint integrou o passivo de S1 e S2. <code>RF13</code> (PR <code>#30</code>) e <code>RF21</code> (PR <code>#31</code>) foram mesclados em 16/11, poucas horas após o fechamento da janela; houve ainda um merge direto de <code>RF13</code> na <code>developer</code> em 15/11, sem Pull Request, revertido 42 minutos depois. <code>RF22</code> (PR <code>#32</code>) entrou na S4 e <code>RF23</code> (PR <code>#69</code>) na S5.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>S4</strong></td>
+<td style="text-align: left;">16/11 a 22/11</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;"><strong>100%</strong></td>
+<td style="text-align: left;"><code>RF14</code> (PR <code>#47</code>), <code>RF16</code> (PRs <code>#24</code> e <code>#48</code>), <code>RF17</code> (PRs <code>#50</code> e <code>#57</code>), <code>RF19</code> (PRs <code>#49</code> e <code>#52</code>) e <code>RF24</code> (PR <code>#51</code>) mesclados entre 20/11 e 21/11. Passivo integrado na Sprint: <code>RF13</code>, <code>RF21</code>, <code>RF22</code> e <code>RF18</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>S5</strong></td>
+<td style="text-align: left;">23/11 a 29/11</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;"><strong>83,3%</strong></td>
+<td style="text-align: left;"><code>RF04</code> (PR <code>#65</code>), <code>RF05</code> (PR <code>#66</code>), <code>RF06</code> (PR <code>#67</code>) e <code>RF11</code> (PR <code>#63</code>) mesclados em 25/11; <code>RF15</code> (PR <code>#70</code>) em 27/11. <code>RF12</code> não foi iniciado. Passivo integrado na Sprint: <code>RF23</code> (26/11).</td>
+</tr>
+</tbody>
+</table>
+<h3 id="nota-técnica-de-rastreabilidade--rf20-importador-gtfs">Nota Técnica de Rastreabilidade — RF20 (Importador GTFS)</h3>
+<p>O script de ingestão GTFS (<code>gtfs/importador.py</code>, <code>RF20</code>) foi criado em 09/11 na branch <code>feature/modelo-banco</code> e entrou na <code>developer</code> pelo PR <strong><code>#11</code></strong> (10/11), com ajustes nos PRs <strong><code>#14</code></strong> e <strong><code>#23</code></strong>, todos mesclados na <strong>Sprint 3</strong>. O importador foi complementado pelos PRs <strong><code>#53</code></strong> (21/11, correção de importação) e <strong><code>#64</code></strong> (25/11, enriquecimento dos dados). A cobertura dos dados que o importador entrega ao passageiro passou a ser acompanhada pela métrica de negócio CIP (Plano de Métricas, seção 2).</p>
+<hr />
+<h2 id="3-decisões-de-replanejamento-de-escopo-sprint-3--sprints-4-e-5">3. Decisões de Replanejamento de Escopo (Sprint 3 → Sprints 4 e 5)</h2>
+<p>Em alinhamento entre a <strong>Scrum Master</strong> (Emanuele Victor Santos) e o <strong>Product Owner</strong> (Gabriel Felix Mota Soares), diante do passivo acumulado nas Sprints 1 e 2 e da priorização da estabilidade da arquitetura (API + Mobile + Banco GTFS):</p>
+<ol>
+<li><strong>Absorção do Passivo na Sprint 3:</strong> A equipe priorizou o fechamento da base funcional planejada para S1 e S2, integrando na <code>developer</code>, dentro da janela de 09/11 a 15/11, os requisitos <code>RF07</code>, <code>RF08</code>, <code>RF10</code> e <code>RF20</code> (S1) e <code>RF01</code>, <code>RF02</code> e <code>RF03</code> (S2), além da API do <code>RF18</code>.</li>
+<li><strong>Proteção do Escopo Crítico (<em>Must Have</em>):</strong> Histórias classificadas como <em>Should Have</em> e <em>Could Have</em> previstas para o encerramento do projeto permanecem alocadas na <strong>Sprint 5</strong> (conforme Tabela 7 da Visão: <code>RF04</code>, <code>RF05</code>, <code>RF06</code>, <code>RF11</code>, <code>RF12</code>, <code>RF15</code>), garantindo capacidade da equipe na <strong>Sprint 4</strong> para consolidar os requisitos essenciais (<em>Must Have</em>) e sanar os defeitos apontados na inspeção de 16/11/2026.</li>
+<li><strong>Alocação de Entregas da Sprint 4 (16/11/2026 a 22/11/2026):</strong></li>
+<li><strong>Passivo da S3 integrado na S4:</strong> <code>RF13</code> (PR <code>#30</code>), <code>RF21</code> (PR <code>#31</code>) e <code>RF22</code> (PR <code>#32</code>).</li>
+<li><strong>Passivo da S2 integrado na S4:</strong> <code>RF18</code> (parte do aplicativo, PRs <code>#59</code> e <code>#60</code>).</li>
+<li><strong>Passivo da S2 ainda pendente:</strong> <code>RF09</code>.</li>
+<li><strong>Histórias planejadas para a S4 (Tabela 7 da Visão):</strong> <code>RF14</code> (sinalização de alertas), <code>RF16</code> (cadastro/autenticação de passageiro), <code>RF17</code> (favoritos), <code>RF19</code> (reporte de divergências) e <code>RF24</code> (análise de reportes).</li>
+<li><strong>Em acompanhamento de risco:</strong> <code>RF20</code> (Importador GTFS).</li>
+<li><strong>Alocação de Entregas da Sprint 5 (23/11/2026 a 29/11/2026):</strong></li>
+<li><strong>Histórias planejadas para a S5 (Tabela 7 da Visão):</strong> <code>RF04</code>, <code>RF05</code>, <code>RF06</code>, <code>RF11</code>, <code>RF12</code> e <code>RF15</code>.</li>
+<li><strong>Passivo da S3 integrado na S5:</strong> <code>RF23</code> (PR <code>#69</code>).</li>
+<li><strong>Encerramento do projeto (29/11/2026):</strong> <code>RF09</code> (<em>Should</em>) e <code>RF12</code> (<em>Could</em>) não foram entregues e permanecem no backlog do produto como pendências.</li>
+</ol>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": [], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

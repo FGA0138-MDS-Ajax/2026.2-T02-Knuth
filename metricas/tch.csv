@@ -1,0 +1,25 @@
+sprint_planejada,periodo,requisito,nome,prioridade,entrou_na_developer,sprint_entrega,no_prazo,prs,mesclado_por,observacao,mesclador_tambem_autor
+S1,26/10-01/11,RF07,Buscar linha por número ou nome,Must,10/11/2026 01:37,S3,0,#10,Gabriel Sakai e Silva,busca e tela de linhas no PR #10,sim
+S1,26/10-01/11,RF08,Consultar itinerário da linha,Must,10/11/2026 01:37,S3,0,#7 #10,Emanuele Victor Santos; Gabriel Sakai e Silva,API em 05/11 (#7); tela do itinerário em 10/11 (#10),sim
+S1,26/10-01/11,RF10,Consultar quadro de horários da linha,Must,11/11/2026 05:21,S3,0,#7 #10 #15 #22,Emanuele Victor Santos; Gabriel Sakai e Silva,API em 05/11 (#7); tela em 10/11 (#10 e #15); separação por sentido em 11/11 (#22),sim
+S1,26/10-01/11,RF20,Importar dados de transporte,Must,12/11/2026 10:32,S3,0,#11 #14 #23,Gabriel Sakai e Silva; Emanuele Victor Santos,complementado pelos PRs #53 (21/11) e #64 (25/11),sim
+S2,02/11-08/11,RF01,Buscar trajeto entre origem e destino,Must,11/11/2026 05:15,S3,0,#20 #21,Gabriel Sakai e Silva,,sim
+S2,02/11-08/11,RF02,Exibir trajeto detalhado em etapas,Must,11/11/2026 05:15,S3,0,#20 #21,Gabriel Sakai e Silva,,sim
+S2,02/11-08/11,RF03,Usar localização atual como origem,Should,11/11/2026 05:15,S3,0,#20 #21,Gabriel Sakai e Silva,,sim
+S2,02/11-08/11,RF09,Consultar linhas que atendem uma parada,Should,,não entregue,0,,,branch feature/rf09-linhas-parada sem merge,
+S2,02/11-08/11,RF18,Consultar buscas recentes,Could,21/11/2026 17:39,S4,0,#17 #59 #60,Emanuele Victor Santos; Gabriel Sakai e Silva,API em 12/11 (#17); parte do aplicativo em 21/11 (#59 e #60),em parte
+S3,09/11-15/11,RF13,Consultar alertas de alteração vigentes,Must,16/11/2026 02:38,S4,0,#30,Gabriel Sakai e Silva,"merge direto sem PR em 15/11 16:01, revertido às 16:43",sim
+S3,09/11-15/11,RF21,Autenticar administrador,Must,16/11/2026 02:34,S4,0,#31,Gabriel Sakai e Silva,,nao
+S3,09/11-15/11,RF22,Cadastrar e gerenciar alertas,Must,21/11/2026 11:33,S4,0,#32,Gabriel Sakai e Silva,,sim
+S3,09/11-15/11,RF23,"Manter linhas, paradas e horários",Should,26/11/2026 19:24,S5,0,#69,Gabriel Sakai e Silva,,nao
+S4,16/11-22/11,RF14,Sinalizar alterações nos itens afetados,Must,21/11/2026 11:57,S4,1,#47,Gabriel Sakai e Silva,,sim
+S4,16/11-22/11,RF16,Cadastrar e autenticar passageiro,Should,20/11/2026 21:58,S4,1,#24 #48,Gabriel Sakai e Silva,cadastro em 15/11 (#24); recuperação e exclusão de conta em 20/11 (#48),em parte
+S4,16/11-22/11,RF17,"Salvar linhas, paradas e trajetos favoritos",Should,21/11/2026 15:22,S4,1,#50 #57,Gabriel Sakai e Silva,,em parte
+S4,16/11-22/11,RF19,Reportar divergência na informação,Could,21/11/2026 12:34,S4,1,#49 #52,Gabriel Sakai e Silva,,em parte
+S4,16/11-22/11,RF24,Analisar reportes de usuários,Could,21/11/2026 11:17,S4,1,#51,Gabriel Sakai e Silva,,nao
+S5,23/11-29/11,RF04,Visualizar trajeto no mapa,Should,25/11/2026 18:16,S5,1,#65,Gabriel Sakai e Silva,,nao
+S5,23/11-29/11,RF05,Comparar e ordenar opções de trajeto,Should,25/11/2026 20:59,S5,1,#66,Gabriel Sakai e Silva,,sim
+S5,23/11-29/11,RF06,Planejar viagem por horário de partida ou chegada,Could,25/11/2026 22:32,S5,1,#67,Gabriel Sakai e Silva,,sim
+S5,23/11-29/11,RF11,Consultar próximas partidas em uma parada,Should,25/11/2026 19:01,S5,1,#63,Gabriel Sakai e Silva,,sim
+S5,23/11-29/11,RF12,Exibir previsão de chegada em tempo real,Could,,não entregue,0,,,não iniciado,
+S5,23/11-29/11,RF15,Notificar alterações em itens favoritos,Could,27/11/2026 17:05,S5,1,#70,Gabriel Sakai e Silva,,nao

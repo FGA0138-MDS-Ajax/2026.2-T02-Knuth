@@ -1,0 +1,1276 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../Guia_de_Execucao_RotasDF/">
+      
+      
+        <link rel="next" href="../plano_de_testes_RotasDF/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Política de commits - RotasDF - Documentação</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#política-de-commits-versionamento-e-coding-standards" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="RotasDF - Documentação" class="md-header__button md-logo" aria-label="RotasDF - Documentação" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            RotasDF - Documentação
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Política de commits
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="RotasDF - Documentação" class="md-nav__button md-logo" aria-label="RotasDF - Documentação" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    RotasDF - Documentação
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Início
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Documento_de_Visao_do_Produto/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Visão do Produto
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Documento_de_Arquitetura/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Arquitetura
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Guia_de_Execucao_RotasDF/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guia de execução
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Política de commits
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Política de commits
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#política-de-commits-versionamento-e-coding-standards" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Política de Commits, Versionamento e Coding Standards
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Política de Commits, Versionamento e Coding Standards">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-padrão-de-mensagens-de-commit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Padrão de Mensagens de Commit
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-commits-atômicos-e-granulares" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Commits Atômicos e Granulares
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-fluxo-de-branches-e-pull-requests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Fluxo de Branches e Pull Requests
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-segurança-e-higiene-do-repositório" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Segurança e Higiene do Repositório
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-coding-standards--padrões-de-código" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Coding Standards — Padrões de Código
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Coding Standards — Padrões de Código">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-convenções-de-nomenclatura" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1. Convenções de Nomenclatura
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-formatação-e-legibilidade" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2. Formatação e Legibilidade
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-organização-arquitetural" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3. Organização Arquitetural
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-tratamento-de-erros-e-segurança" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4. Tratamento de Erros e Segurança
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#55-padronização-de-testes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5. Padronização de Testes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#56-inspeção-e-conformidade" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.6. Inspeção e Conformidade
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Testes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Testes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../plano_de_testes_RotasDF/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plano de Testes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Defeitos_KNUTH/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Defeitos da inspeção
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Métricas
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Métricas
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Plano_de_Metricas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plano de Métricas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../metricas/relatorio-tch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Relatório da TCH
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../metricas/relatorio-cip/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Relatório da CIP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../metricas/registro-escopo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Registro de escopo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../atas-reuniao/ata-reuniao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atas de Reunião
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#política-de-commits-versionamento-e-coding-standards" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Política de Commits, Versionamento e Coding Standards
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Política de Commits, Versionamento e Coding Standards">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-padrão-de-mensagens-de-commit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Padrão de Mensagens de Commit
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-commits-atômicos-e-granulares" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Commits Atômicos e Granulares
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-fluxo-de-branches-e-pull-requests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Fluxo de Branches e Pull Requests
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-segurança-e-higiene-do-repositório" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Segurança e Higiene do Repositório
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-coding-standards--padrões-de-código" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Coding Standards — Padrões de Código
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Coding Standards — Padrões de Código">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-convenções-de-nomenclatura" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1. Convenções de Nomenclatura
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-formatação-e-legibilidade" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2. Formatação e Legibilidade
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-organização-arquitetural" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3. Organização Arquitetural
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-tratamento-de-erros-e-segurança" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4. Tratamento de Erros e Segurança
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#55-padronização-de-testes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5. Padronização de Testes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#56-inspeção-e-conformidade" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.6. Inspeção e Conformidade
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+  <h1>Política de commits</h1>
+
+<h2 id="política-de-commits-versionamento-e-coding-standards">Política de Commits, Versionamento e Coding Standards</h2>
+<p>Para garantir a rastreabilidade, a organização e a qualidade do histórico do repositório, o projeto RotasDF adota uma política de <em>commits</em>, versionamento e padronização de código. Esta política está alinhada às práticas do Extreme Programming (XP), especialmente à integração contínua e à padronização de código, sendo fundamental para os processos de inspeção, manutenção e auditoria do software.</p>
+<h3 id="1-padrão-de-mensagens-de-commit">1. Padrão de Mensagens de Commit</h3>
+<p>Todas as mensagens de <em>commit</em> devem ser claras, objetivas e descrever a finalidade da alteração realizada.</p>
+<p>A equipe adota o padrão <strong>Conventional Commits</strong>, utilizando a seguinte estrutura:</p>
+<p><code>tipo(escopo): descrição da alteração</code></p>
+<p>O escopo é opcional e identifica o módulo ou componente afetado pela alteração.</p>
+<table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Finalidade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>feat</code></td>
+<td>Adição de uma funcionalidade.</td>
+</tr>
+<tr>
+<td><code>fix</code></td>
+<td>Correção de um defeito.</td>
+</tr>
+<tr>
+<td><code>docs</code></td>
+<td>Alteração na documentação.</td>
+</tr>
+<tr>
+<td><code>style</code></td>
+<td>Alterações de formatação que não afetam o comportamento do código.</td>
+</tr>
+<tr>
+<td><code>refactor</code></td>
+<td>Reestruturação do código sem alteração de comportamento.</td>
+</tr>
+<tr>
+<td><code>test</code></td>
+<td>Adição, correção ou aprimoramento de testes.</td>
+</tr>
+<tr>
+<td><code>perf</code></td>
+<td>Melhorias de desempenho.</td>
+</tr>
+<tr>
+<td><code>build</code></td>
+<td>Alterações no processo de compilação ou nas dependências.</td>
+</tr>
+<tr>
+<td><code>ci</code></td>
+<td>Alterações nos processos de integração e entrega contínua.</td>
+</tr>
+<tr>
+<td><code>chore</code></td>
+<td>Tarefas de manutenção e configuração do projeto.</td>
+</tr>
+<tr>
+<td><code>revert</code></td>
+<td>Reversão de alterações anteriores.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Exemplos:</strong></p>
+<ul>
+<li><code>feat(trajetos): adiciona filtro por horário de partida</code></li>
+<li><code>fix(api): corrige conexão com PostgreSQL</code></li>
+<li><code>test(integracao): amplia os testes do módulo de linhas</code></li>
+<li><code>docs(testes): atualiza o plano de testes</code></li>
+<li><code>ci(github-actions): corrige execução dos testes de integração</code></li>
+<li><code>refactor(mobile): reorganiza componentes de navegação</code></li>
+</ul>
+<h3 id="2-commits-atômicos-e-granulares">2. Commits Atômicos e Granulares</h3>
+<p>A equipe adota a prática de <em>commits</em> atômicos. Cada <em>commit</em> deve representar uma única alteração lógica e completa.</p>
+<p>É expressamente proibida a realização de <em>commits</em> genéricos que misturem funcionalidades ou modificações não relacionadas em uma única alteração.</p>
+<p>A granularidade dos <em>commits</em> facilita a revisão de código, a identificação de defeitos, a rastreabilidade dos requisitos e a reversão de alterações.</p>
+<h3 id="3-fluxo-de-branches-e-pull-requests">3. Fluxo de Branches e Pull Requests</h3>
+<p>Os <em>commits</em> que adicionam funcionalidades não devem ser enviados diretamente para as branches principais (<code>developer</code>).</p>
+<p>São consideradas exceções as alterações temporárias destinadas a testes, posteriormente removidas, e as correções de natureza organizacional, como estrutura de pastas, indentação e formatação.</p>
+<p>Quando as alterações não se enquadrarem nessas exceções, o fluxo obrigatório será:</p>
+<ul>
+<li>Todo trabalho deve ser realizado em branches isoladas (<code>feature/nome-da-tarefa</code>).</li>
+<li>Os <em>commits</em> devem ser enviados via <code>push</code> para a respectiva branch remota.</li>
+<li>A integração com a branch <code>developer</code> deve ocorrer exclusivamente por meio de um <strong>Pull Request (PR)</strong>, submetido à revisão de código do Analista de Qualidade.</li>
+<li>Os <em>commits</em> enviados à branch <code>docs</code> não necessitam de revisão pelo Analista de Qualidade.</li>
+</ul>
+<h3 id="4-segurança-e-higiene-do-repositório">4. Segurança e Higiene do Repositório</h3>
+<p>É terminantemente proibido o envio de credenciais, senhas, chaves de API, chaves privadas ou arquivos de ambiente contendo informações sensíveis em qualquer <em>commit</em>.</p>
+<p>O arquivo <code>.gitignore</code> deve ser rigorosamente mantido para evitar o versionamento de dependências, arquivos temporários, pastas desnecessárias, artefatos de compilação e arquivos locais de configuração.</p>
+<p>Arquivos de exemplo, como <code>.env.example</code>, podem ser versionados, desde que não contenham credenciais reais.</p>
+<h3 id="5-coding-standards--padrões-de-código">5. Coding Standards — Padrões de Código</h3>
+<p>Em conformidade com a prática de <em>Coding Standards</em> do Extreme Programming (XP), todos os integrantes da equipe devem seguir convenções de desenvolvimento comuns, garantindo a legibilidade, a consistência, a manutenibilidade e a qualidade do código-fonte.</p>
+<h4 id="51-convenções-de-nomenclatura">5.1. Convenções de Nomenclatura</h4>
+<table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Padrão</th>
+<th>Exemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Variáveis JavaScript</td>
+<td><code>camelCase</code></td>
+<td><code>linhaSelecionada</code></td>
+</tr>
+<tr>
+<td>Funções JavaScript</td>
+<td><code>camelCase</code></td>
+<td><code>buscarParadas</code></td>
+</tr>
+<tr>
+<td>Classes e componentes React</td>
+<td><code>PascalCase</code></td>
+<td><code>LinhasScreen</code></td>
+</tr>
+<tr>
+<td>Constantes globais</td>
+<td><code>UPPER_SNAKE_CASE</code></td>
+<td><code>API_URL</code></td>
+</tr>
+<tr>
+<td>Variáveis e funções Python</td>
+<td><code>snake_case</code></td>
+<td><code>importar_dados</code></td>
+</tr>
+<tr>
+<td>Tabelas e colunas SQL</td>
+<td><code>snake_case</code></td>
+<td><code>horarios_paradas</code></td>
+</tr>
+<tr>
+<td>Arquivos de testes</td>
+<td>Sufixo <code>.test.js</code></td>
+<td><code>linhasService.test.js</code></td>
+</tr>
+</tbody>
+</table>
+<p>Os nomes devem representar claramente a responsabilidade do elemento, evitando abreviações desnecessárias e nomenclaturas genéricas.</p>
+<h4 id="52-formatação-e-legibilidade">5.2. Formatação e Legibilidade</h4>
+<ul>
+<li>Utilizar indentação consistente de dois espaços em JavaScript e quatro espaços em Python.</li>
+<li>Manter a organização e a formatação do código de acordo com a linguagem utilizada.</li>
+<li>Remover imports, variáveis e funções não utilizados.</li>
+<li>Evitar duplicação desnecessária de código.</li>
+<li>Utilizar comentários para explicar decisões técnicas e comportamentos não evidentes.</li>
+<li>Evitar comentários redundantes e trechos de código obsoletos.</li>
+</ul>
+<h4 id="53-organização-arquitetural">5.3. Organização Arquitetural</h4>
+<p>O código deve respeitar a arquitetura estabelecida no Documento de Arquitetura do RotasDF, mantendo a separação de responsabilidades entre os componentes.</p>
+<table>
+<thead>
+<tr>
+<th>Camada</th>
+<th>Responsabilidade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Routes</td>
+<td>Definição das rotas da API.</td>
+</tr>
+<tr>
+<td>Controllers</td>
+<td>Tratamento das requisições e respostas HTTP.</td>
+</tr>
+<tr>
+<td>Services</td>
+<td>Implementação das regras de negócio.</td>
+</tr>
+<tr>
+<td>Repositories</td>
+<td>Acesso e persistência de dados.</td>
+</tr>
+<tr>
+<td>Middlewares</td>
+<td>Autenticação, autorização e processamento intermediário.</td>
+</tr>
+<tr>
+<td>Screens</td>
+<td>Implementação das telas do aplicativo.</td>
+</tr>
+<tr>
+<td>Components</td>
+<td>Componentes reutilizáveis da interface.</td>
+</tr>
+<tr>
+<td>Utils</td>
+<td>Funções auxiliares e utilitários.</td>
+</tr>
+</tbody>
+</table>
+<p>A implementação de funcionalidades deve preservar a modularidade, o baixo acoplamento e a alta coesão entre os componentes.</p>
+<h4 id="54-tratamento-de-erros-e-segurança">5.4. Tratamento de Erros e Segurança</h4>
+<ul>
+<li>Tratar adequadamente exceções e falhas de comunicação.</li>
+<li>Validar os dados recebidos pela aplicação.</li>
+<li>Utilizar consultas SQL parametrizadas para prevenir SQL Injection.</li>
+<li>Evitar a exposição de informações sensíveis em mensagens de erro e logs.</li>
+<li>Utilizar variáveis de ambiente para configurações específicas de cada ambiente.</li>
+<li>Respeitar os mecanismos de autenticação e autorização do sistema.</li>
+</ul>
+<h4 id="55-padronização-de-testes">5.5. Padronização de Testes</h4>
+<p>Os testes automatizados devem seguir as convenções de organização e nomenclatura estabelecidas no Plano de Testes do RotasDF.</p>
+<p>Sempre que aplicável, os testes devem:</p>
+<ul>
+<li>Possuir descrições claras sobre os comportamentos verificados.</li>
+<li>Contemplar cenários positivos e negativos.</li>
+<li>Utilizar mocks nos testes unitários para isolar dependências.</li>
+<li>Utilizar dependências reais nos testes de integração quando necessárias ao objetivo do cenário.</li>
+<li>Ser independentes e reproduzíveis.</li>
+<li>Evitar dependência do banco de dados de produção.</li>
+<li>Ser executados antes da integração de novas funcionalidades à branch <code>developer</code>.</li>
+</ul>
+<h4 id="56-inspeção-e-conformidade">5.6. Inspeção e Conformidade</h4>
+<p>A conformidade com os Coding Standards deve ser observada durante a implementação e a revisão dos Pull Requests.</p>
+<p>O Analista de Qualidade deve verificar a aderência às convenções estabelecidas, a organização arquitetural, a legibilidade, a segurança e a presença dos testes aplicáveis.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": [], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
