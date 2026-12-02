@@ -17,7 +17,7 @@ Extraído do Relatório de Inspeção do Grupo HOPPER (FGA0312 – Métodos de D
 | ID | Sev. | Tema | Tipo | Descrição | Prazo | Evidência de correção |
 | --- | --- | --- | --- | --- | --- | --- |
 | DEF-041 | Crítico | Visão | Omissão | Backlog sem critérios de aceitação suficientemente operacionalizados | Antes de prosseguir (condição de reprovação) | docs/Documento_de_Visao_do_Produto.md, versão 1.3.0 – seção 4.4.1 (Tabela 8: critérios de aceitação verificáveis para US01–US24) |
-| DEF-010 | Alto | Outros | Inconsistência | PDFs publicados divergem dos arquivos Markdown atuais | Até a entrega final, com rechecagem | Não há evidência |
+| DEF-010 | Alto | Outros | Inconsistência | PDFs publicados divergem dos arquivos Markdown atuais | Até a entrega final, com rechecagem | Plano de Métricas: docs/Plano_de_Metricas_RotasDF.pdf gerado a partir da versão 1.3 do .md (PDFs da Visão e da Arquitetura não tratados nesta correção) |
 | DEF-013 | Alto | Visão | Inconsistência | Documentos indicam ramos diferentes para integração do código | Até a entrega final, com rechecagem | Não há evidência |
 | DEF-015 | Alto | Outros | Omissão | Faltam registros rastreáveis das cerimônias para S1 a S3 | Até a entrega final, com rechecagem | Não há evidência |
 | DEF-017 | Alto | Visão | Inconsistência | Planejamento da Visão não reflete o replanejamento registrado separadamente | Até a entrega final, com rechecagem | Não há evidência |
@@ -29,8 +29,8 @@ Extraído do Relatório de Inspeção do Grupo HOPPER (FGA0312 – Métodos de D
 | DEF-027 | Alto | Arquitetura | Inconsistência | Uso de ORM declarado na arquitetura diverge do acesso a dados implementado | Até a entrega final, com rechecagem | docs/Documento_de_Arquitetura.md, linhas 141, 148 e 358 — persistência descrita como driver pg com SQL direto |
 | DEF-029 | Alto | Código | Inconsistência | Arquivo de ambiente versionado em desacordo com a política | Até a entrega final, com rechecagem | Não há evidência |
 | DEF-030 | Alto | Outros | Inconsistência | Revisão de código exigida pela política sem registro nos PRs integrados | Até a entrega final, com rechecagem | Não há evidência |
-| DEF-035 | Alto | Outros | Omissão | Coleta TSTP vencida sem dados publicados | Até a entrega final, com rechecagem | Não há evidência |
-| DEF-038 | Alto | Outros | Inconsistência | Base e análise TCH contradizem backlog e datas de integração | Até a entrega final, com rechecagem | Não há evidência |
+| DEF-035 | Alto | Outros | Omissão | Coleta TSTP vencida sem dados publicados | Até a entrega final, com rechecagem | docs/Plano_de_Metricas.md, versão 1.3 – seção 2.5 registra com justificativa a substituição da TSTP pela CIP, medida em 29/11/2026 (docs/metricas/relatorio-cip.md e cip.csv) |
+| DEF-038 | Alto | Outros | Inconsistência | Base e análise TCH contradizem backlog e datas de integração | Até a entrega final, com rechecagem | docs/metricas/registro-escopo.md e docs/metricas/tch.csv (30/11/2026) – linha de base igual à Tabela 7 da Visão e datas de merge conferidas no histórico da developer, considerando a API e o aplicativo de cada requisito |
 | DEF-001 | Médio | Outros | Inconsistência | Margens laterais insuficientes nos PDFs publicados | No ciclo de revisão | Não há evidência |
 | DEF-002 | Médio | Outros | Omissão | Paginação dos PDFs posicionada no rodapé | No ciclo de revisão | Não há evidência |
 | DEF-003 | Médio | Arquitetura | Omissão | Figuras 1, 2 e 7 sem indicação de fonte | No ciclo de revisão | Não há evidência |
@@ -41,7 +41,7 @@ Extraído do Relatório de Inspeção do Grupo HOPPER (FGA0312 – Métodos de D
 | DEF-011 | Médio | Outros | Inconsistência | Versões dos cabeçalhos divergem dos históricos de revisão | No ciclo de revisão | Não há evidência |
 | DEF-014 | Médio | Visão | Omissão | Figura do fluxo de Sprint não incorporada à Visão | No ciclo de revisão | Não há evidência |
 | DEF-016 | Médio | Outros | Omissão | Acompanhamento por GitHub Projects declarado sem quadro vinculado acessível | No ciclo de revisão | Não há evidência |
-| DEF-018 | Médio | Visão | Inconsistência | Plano atribui à Visão uma meta que não está no trecho citado | No ciclo de revisão | Não há evidência |
+| DEF-018 | Médio | Visão | Inconsistência | Plano atribui à Visão uma meta que não está no trecho citado | No ciclo de revisão | docs/Plano_de_Metricas.md, versão 1.3 – a meta de 80% é definida no próprio Plano (seções 1 e 3.4) |
 | DEF-023 | Médio | Arquitetura | Inconsistência | Notação de generalização de atores inconsistente no diagrama | No ciclo de revisão | Não há evidência |
 | DEF-024 | Médio | Arquitetura | Inconsistência | Extensão de gerenciamento de alertas para importação GTFS sem justificativa | No ciclo de revisão | Não há evidência |
 | DEF-026 | Médio | Arquitetura | Inconsistência | Configuração versionada de contêineres cobre apenas parte da restrição MR07 | No ciclo de revisão | Não há evidência |
@@ -49,9 +49,9 @@ Extraído do Relatório de Inspeção do Grupo HOPPER (FGA0312 – Métodos de D
 | DEF-031 | Médio | Outros | Omissão | Identificação dos itens de configuração não está consolidada | No ciclo de revisão | Não há evidência |
 | DEF-032 | Médio | Outros | Ambiguidade | Exceções ao fluxo obrigatório de PR são ambíguas | No ciclo de revisão | Não há evidência |
 | DEF-033 | Médio | Outros | Inconsistência | Mensagem de commit não representa adequadamente as alterações realizadas | No ciclo de revisão | Não há evidência |
-| DEF-034 | Médio | Outros | Omissão | Medição da TCH das Sprints 1 e 2 não realizada no prazo previsto | No ciclo de revisão | Não há evidência |
-| DEF-036 | Médio | Outros | Inconsistência | DoD usada pela métrica difere da definição da Visão | No ciclo de revisão | Não há evidência |
-| DEF-037 | Médio | Outros | Omissão | Registro de análise das medições incompleto | No ciclo de revisão | Não há evidência |
+| DEF-034 | Médio | Outros | Omissão | Medição da TCH das Sprints 1 e 2 não realizada no prazo previsto | No ciclo de revisão | docs/Plano_de_Metricas.md, versão 1.3 – seção 3.3 indica os valores reconstruídos (S1 e S2) e a data de cada medição; S5 medida no encerramento (29/11/2026) |
+| DEF-036 | Médio | Outros | Inconsistência | DoD usada pela métrica difere da definição da Visão | No ciclo de revisão | docs/Plano_de_Metricas.md, versão 1.3 – seção 3.3 usa a DoD da Visão, critérios a, b e c |
+| DEF-037 | Médio | Outros | Omissão | Registro de análise das medições incompleto | No ciclo de revisão | docs/Plano_de_Metricas.md, versão 1.3 – seção 4 preenchida com valor, faixa, análise e decisão de cada medição (TCH S1 a S5 e CIP) |
 | DEF-040 | Médio | Visão | Inconsistência | Campo de comparação da declaração de posição não identifica alternativa | No ciclo de revisão | Não há evidência |
 | DEF-004 | Baixo | Visão | Inconsistência | Linha de fonte fora de lugar ou sem ilustração associada | Na próxima edição do trecho | docs/Documento_de_Visao_do_Produto.md, versão 1.3.1 – fonte da Tabela 1 logo abaixo da tabela e linha de fonte órfã da seção 2.4 retirada |
 | DEF-009 | Baixo | Visão | Inconsistência | Referências fora da ordem alfabética | Na próxima edição do trecho | docs/Documento_de_Visao_do_Produto.md, versão 1.3.1 – referências da seção 7 em ordem alfabética (NBR 6023) |
@@ -78,6 +78,7 @@ Extraído do Relatório de Inspeção do Grupo HOPPER (FGA0312 – Métodos de D
 - **Evidência:** A Visão PDF mantém histórico até 1.1.0, sem a revisão 1.2.0 de 15/11 presente no Markdown. A Arquitetura PDF conserva MR01 de desempenho; no Markdown MR01 é responsividade e acessibilidade. Os três PDFs foram adicionados no commit 7d363535.
 - **Impacto:** Versões publicadas do mesmo documento conduzem a informações diferentes sobre decisões e referências.
 - **Reparo:** Cada PDF publicado deve corresponder à versão vigente do respectivo .md, com o mesmo histórico de revisões e o mesmo conteúdo. **Prazo:** até a entrega final, com rechecagem.
+- **Evidência de correção:** Plano de Métricas: docs/Plano_de_Metricas_RotasDF.pdf gerado a partir da versão 1.3 do .md (PDFs da Visão e da Arquitetura não tratados nesta correção)
 
 ### DEF-013 – Documentos indicam ramos diferentes para integração do código
 
@@ -174,6 +175,7 @@ Extraído do Relatório de Inspeção do Grupo HOPPER (FGA0312 – Métodos de D
 - **Evidência:** A rodada 1 está prevista para 15/11/2026. Em 16/11, metricas/negocio/relatorio-tstp.md permanece sem resultados e tstp.csv não consta da árvore. Não se cobram antecipadamente as rodadas de S4 e S5.
 - **Impacto:** Não é possível conferir a medição de negócio já prevista. A conclusão é falta de evidência publicada, não prova de ausência de sessão externa.
 - **Reparo:** Os resultados da rodada 1 da TSTP devem ser publicados no arquivo previsto pelo Plano, ou a mudança de cronograma deve ser registrada com justificativa. **Prazo:** até a entrega final, com rechecagem.
+- **Evidência de correção:** docs/Plano_de_Metricas.md, versão 1.3 – seção 2.5 registra com justificativa a substituição da TSTP pela CIP, medida em 29/11/2026 (docs/metricas/relatorio-cip.md e cip.csv)
 
 ### DEF-038 – Base e análise TCH contradizem backlog e datas de integração
 
@@ -182,6 +184,7 @@ Extraído do Relatório de Inspeção do Grupo HOPPER (FGA0312 – Métodos de D
 - **Evidência:** O registro aloca RF06/RF11 na S3, mas o backlog os situa em S5. Atribui o PR #7 à S3, embora o merge seja de 05/11 (S2). Declara 16 PRs e enumera 17. O CSV, contudo, registra TCH 0%: não se afirma inflação do numerador.
 - **Impacto:** A reconstrução da linha de base e a explicação dos desvios não são confiáveis sem conciliação das fontes.
 - **Reparo:** A linha de base e a análise da TCH devem coincidir com o backlog da Visão e com as datas de merge registradas no GitHub. **Prazo:** até a entrega final, com rechecagem.
+- **Evidência de correção:** docs/metricas/registro-escopo.md e docs/metricas/tch.csv (30/11/2026) – linha de base igual à Tabela 7 da Visão e datas de merge conferidas no histórico da developer, considerando a API e o aplicativo de cada requisito
 
 ## Defeitos médios
 
@@ -272,6 +275,7 @@ Extraído do Relatório de Inspeção do Grupo HOPPER (FGA0312 – Métodos de D
 - **Evidência:** O Plano atribui a meta de 80% da TCH à seção 5 da Visão (linhas 28 e 124) e cita a “Visão, versão 1.0.0” (linha 154). A meta existia na seção 5 da versão de 28/10/2026 (commit d3af588c, linha 369), mas foi retirada na revisão 1.2.0, de 15/11/2026; na versão vigente, a seção 5 não traz a meta.
 - **Impacto:** A referência cruzada não permite localizar a definição da meta.
 - **Reparo:** A meta de 80% da TCH deve constar do trecho da Visão para o qual o Plano remete, ou o Plano deve indicar a origem correta da meta. **Prazo:** no ciclo de revisão.
+- **Evidência de correção:** docs/Plano_de_Metricas.md, versão 1.3 – a meta de 80% é definida no próprio Plano (seções 1 e 3.4)
 
 ### DEF-023 – Notação de generalização de atores inconsistente no diagrama
 
@@ -336,6 +340,7 @@ Extraído do Relatório de Inspeção do Grupo HOPPER (FGA0312 – Métodos de D
 - **Evidência:** A Visão publicada em 28/10/2026 já previa medir as histórias concluídas “ao final de cada sprint”. As Sprints 1 e 2 terminaram em 01/11 e 08/11, mas o primeiro registro da TCH é de 15/11, quando o Plano de Métricas foi criado (commit b09dbed9). O registro-escopo informa que a linha de base dessas Sprints “foi reconstruída”.
 - **Impacto:** As medições das Sprints 1 e 2 não puderam orientar decisões no momento em que ocorreram.
 - **Reparo:** As próximas medições devem ser registradas ao final de cada Sprint, na data prevista, e o Plano deve indicar quais valores foram reconstruídos depois. **Prazo:** no ciclo de revisão.
+- **Evidência de correção:** docs/Plano_de_Metricas.md, versão 1.3 – seção 3.3 indica os valores reconstruídos (S1 e S2) e a data de cada medição; S5 medida no encerramento (29/11/2026)
 
 ### DEF-036 – DoD usada pela métrica difere da definição da Visão
 
@@ -344,6 +349,7 @@ Extraído do Relatório de Inspeção do Grupo HOPPER (FGA0312 – Métodos de D
 - **Evidência:** A Visão enumera implementação, testes unitários e revisão/merge. A coleta TCH do Plano acrescenta CI sem falhas e critérios de aceitação validados pelo PO.
 - **Impacto:** A definição operacional de história concluída não está sincronizada entre os documentos. O modelo GQM existe e não recebe desconto por esse motivo.
 - **Reparo:** A DoD usada na medição da TCH deve ser a mesma definida na Visão. **Prazo:** no ciclo de revisão.
+- **Evidência de correção:** docs/Plano_de_Metricas.md, versão 1.3 – seção 3.3 usa a DoD da Visão, critérios a, b e c
 
 ### DEF-037 – Registro de análise das medições incompleto
 
@@ -352,6 +358,7 @@ Extraído do Relatório de Inspeção do Grupo HOPPER (FGA0312 – Métodos de D
 - **Evidência:** A tabela da seção 4 do Plano está vazia. registro-escopo contém causas e decisões de replanejamento, mas não completa o registro por medição/faixa/análise previsto no plano.
 - **Impacto:** A relação entre cada medição e as decisões não está completamente registrada; não se afirma ausência total de análise.
 - **Reparo:** A tabela da seção 4 deve registrar, para cada Sprint medida, o valor, a faixa e a análise com a decisão tomada. **Prazo:** no ciclo de revisão.
+- **Evidência de correção:** docs/Plano_de_Metricas.md, versão 1.3 – seção 4 preenchida com valor, faixa, análise e decisão de cada medição (TCH S1 a S5 e CIP)
 
 ### DEF-040 – Campo de comparação da declaração de posição não identifica alternativa
 
